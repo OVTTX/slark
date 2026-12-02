@@ -62,3 +62,10 @@
  .app-content[data-page-layout=bento] .bento-day {grid-column:span 2;}
  .app-content[data-page-layout=bento] .bento-day:nth-child(-n+2) {grid-column:span 3;}
 }
+
+/* Mobile: cartões de indicador compactos, como nas telas do app. */
+@media(max-width:639px){
+ .slark-bento .slark-stat {min-height:0;padding:1.1rem 1.25rem;gap:.65rem;}
+ .slark-bento .slark-stat-value,
+ .slark-bento .slark-stat:first-child .slark-stat-value {font-size:1.95rem;line-height:1.15;}
+}

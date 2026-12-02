@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import StatCard from '../../components/StatCard'
 import SininhoNotificacoes from '../../components/SininhoNotificacoes'
-import { Rocket, GraduationCap, Flame, Clock3, Play, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Rocket, GraduationCap, Flame, Clock3, ArrowRight, CheckCircle2 } from 'lucide-react'
 
 function tempoRelativo(iso) {
   const diffMs = Date.now() - new Date(iso).getTime()
@@ -63,7 +63,7 @@ export default function AlunoInicio() {
 
     async function carregarTrilhaParaRetomar(alunoData) {
       const { data: trilhasData } = await supabase
-        .from('trilhas').select('*, trilha_blocos(*)')
+        .from('trilhas').select('*, materias(nome), trilha_blocos(*)')
         .eq('escola_id', perfil.escola_id).eq('status', 'publicado')
         .or(`sala_id.eq.${alunoData.sala_id},sala_id.is.null`)
         .order('criada_em', { ascending: false })
@@ -138,113 +138,134 @@ export default function AlunoInicio() {
     ? Math.round(valoresRecentes.reduce((s, v) => s + v, 0) / valoresRecentes.length)
     : null
 
+  const primeiroNome = aluno.nome.split(' ')[0]
+  const totalAulas = trilhaRetomar?.trilha.blocos.length || 0
+
   return (
     <div className="slark-student-dashboard slark-bento">
       <div className="slark-dashboard-heading flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-texto/45">Boas-vindas à Slark, a nova educação.</p>
-          <h1 className="mt-1 text-4xl font-bold text-white tracking-tight">Olá, {aluno.nome.split(' ')[0]}!</h1>
+          <p className="text-[13px] text-texto/45">Boas-vindas à Slark, a nova educação.</p>
+          <h1 className="mt-1 !text-[2.1rem] font-bold text-white tracking-tight leading-[1.1] sm:!text-4xl">
+            Olá, {primeiroNome}!
+          </h1>
         </div>
         <SininhoNotificacoes />
       </div>
 
       <div className="slark-dashboard-grid">
-      <div className="slark-dashboard-stats mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <StatCard icon={Rocket} label="Sua Pontuação" value={aluno.pontos} sub="Pontos acumulados" />
-        <StatCard
-          icon={GraduationCap}
-          label="Progresso médio das matérias"
-          value={progressoMedio != null ? `${progressoMedio}%` : '—'}
-          sub={materiaDestaque ? `${Math.round(materiaDestaque.media)}% é de ${materiaDestaque.nome}` : 'Ainda sem avaliações lançadas'}
-        />
-        <StatCard
-          icon={Flame}
-          label="PIA"
-          value={pia != null ? `${pia}%` : '—'}
-          sub="Porcentagem Imediata de Aprendizado"
-        />
-        <StatCard
-          icon={Clock3}
-          label="Sua característica"
-          value={aluno.caracteristicas?.nome || '—'}
-          sub="Este mês"
-        />
-      </div>
-
-      <div className="slark-dashboard-details mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="slark-dashboard-trail lg:col-span-2">
-          <h2 className="text-lg font-bold text-white mb-3">Sua Trilha Recomendada</h2>
-          <div className="rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-6">
-            {trilhaRetomar ? (
-              <>
-                <span className="inline-flex items-center text-[11px] font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-white/10 text-texto/70">
-                  Módulo recomendado por IA
-                </span>
-                <h2 className="mt-3 text-2xl font-bold text-white">{trilhaRetomar.trilha.titulo}</h2>
-                {trilhaRetomar.trilha.descricao && (
-                  <p className="mt-1.5 text-sm text-texto/60 leading-relaxed">{trilhaRetomar.trilha.descricao}</p>
-                )}
-
-                <div className="mt-5 flex items-center justify-between text-xs text-texto/50">
-                  <span>A sua sala está indo bem!</span>
-                  <span className="text-white font-semibold">{trilhaRetomar.percentual}% concluído</span>
-                </div>
-                <div className="mt-2 h-2 rounded-full bg-white/5 overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{ width: `${trilhaRetomar.percentual}%`, background: 'linear-gradient(to right, #FF6FA5, #5B4CFF)' }}
-                  />
-                </div>
-
-                <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <button
-                    onClick={() => navigate(`/aluno/trilhas/${trilhaRetomar.trilha.id}`)}
-                    className="shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-profundo font-semibold hover:bg-white/90 transition"
-                  >
-                    Veja trilha teórica <Play size={14} fill="currentColor" />
-                  </button>
-                  <p className="text-xs text-texto/45 leading-relaxed">Esteja preparado antes de entrar na sala (não é obrigatório, mas é bom :))</p>
-                </div>
-              </>
-            ) : (
-              <div className="text-sm text-texto/50 py-6 text-center">Nenhuma trilha disponível pra recomendar agora.</div>
-            )}
-          </div>
+        <div className="slark-dashboard-stats mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <StatCard icon={Rocket} label="Sua Pontuação" value={aluno.pontos} sub="Pontos acumulados" />
+          <StatCard
+            icon={GraduationCap}
+            label="Progresso médio das matérias"
+            value={progressoMedio != null ? `${progressoMedio}%` : '—'}
+            sub={materiaDestaque ? `${Math.round(materiaDestaque.media)}% é de ${materiaDestaque.nome}` : 'Ainda sem avaliações lançadas'}
+          />
+          <StatCard
+            icon={Flame}
+            label="PIA"
+            value={pia != null ? `${pia}%` : '—'}
+            sub="Porcentagem Imediata de Aprendizado"
+          />
+          <StatCard
+            icon={Clock3}
+            label="Sua característica"
+            value={aluno.caracteristicas?.nome || '—'}
+            sub="Este mês"
+          />
         </div>
 
-        <div className="slark-dashboard-activity">
-          <h2 className="text-lg font-bold text-white mb-3">Atividades Recentes</h2>
-          <div className="rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-6">
-            {pontuacoesRecentes.length === 0 ? (
-              <p className="text-sm text-texto/45">Ainda sem atividades pontuadas.</p>
-            ) : (
-              <div className="space-y-3">
-                {pontuacoesRecentes.map((p, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <span className="shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/90 mt-0.5">
-                      <CheckCircle2 size={14} />
+        <div className="slark-dashboard-details mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="slark-dashboard-trail lg:col-span-2">
+            <h2 className="text-lg font-bold text-white mb-3">Sua Trilha Recomendada</h2>
+            <div className="rounded-[26px] bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
+              {trilhaRetomar ? (
+                <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider text-texto/70">
+                      Recomendada
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm text-white truncate">{p.motivo || 'Pontuação'}</div>
-                      <div className="text-xs text-texto/45">{tempoRelativo(p.criada_em)}</div>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white">
-                      {p.pontos >= 0 ? '+' : ''}{p.pontos} pts
-                    </span>
+                    {trilhaRetomar.trilha.materias?.nome && (
+                      <span className="px-2.5 py-1 rounded-full bg-[#F5A03C] text-profundo text-[10px] font-bold uppercase tracking-wider">
+                        {trilhaRetomar.trilha.materias.nome}
+                      </span>
+                    )}
                   </div>
-                ))}
-              </div>
-            )}
-            <button
-              onClick={() => navigate('/aluno/competencias')}
-              className="mt-4 flex items-center gap-1.5 text-xs font-medium hover:opacity-80 transition"
-              style={{ color: '#FF6FA5' }}
-            >
-              Ver histórico completo de pontos <ArrowRight size={12} />
-            </button>
+
+                  <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white leading-tight">
+                    {trilhaRetomar.trilha.titulo}
+                  </h3>
+                  {trilhaRetomar.trilha.descricao && (
+                    <p className="mt-2 text-sm text-texto/55 leading-relaxed line-clamp-2">
+                      {trilhaRetomar.trilha.descricao}
+                    </p>
+                  )}
+
+                  <div className="mt-5 flex items-center justify-between text-xs text-texto/50">
+                    <span>{totalAulas} aula{totalAulas === 1 ? '' : 's'}</span>
+                    <span className="text-white font-semibold">{trilhaRetomar.percentual}% concluído</span>
+                  </div>
+                  <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all"
+                      style={{ width: `${trilhaRetomar.percentual}%`, background: 'linear-gradient(to right, #0651C3, #5B4CFF)' }}
+                    />
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-4">
+                    <p className="text-[11px] text-texto/40 leading-snug max-w-[58%]">
+                      Esteja preparado antes de entrar na sala (não é obrigatório, mas é bom :))
+                    </p>
+                    <button
+                      onClick={() => navigate(`/aluno/trilhas/${trilhaRetomar.trilha.id}`)}
+                      className="shrink-0 flex items-center gap-2 pl-5 pr-1.5 py-1.5 rounded-full bg-white text-profundo font-semibold text-sm active:scale-[0.98] transition"
+                    >
+                      Continuar
+                      <span className="w-9 h-9 rounded-full bg-profundo text-white flex items-center justify-center">
+                        <ArrowRight size={15} />
+                      </span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="text-sm text-texto/50 py-6 text-center">Nenhuma trilha disponível pra recomendar agora.</div>
+              )}
+            </div>
+          </div>
+
+          <div className="slark-dashboard-activity">
+            <h2 className="text-lg font-bold text-white mb-3">Atividades Recentes</h2>
+            <div className="rounded-[26px] bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
+              {pontuacoesRecentes.length === 0 ? (
+                <p className="text-sm text-texto/45">Ainda sem atividades pontuadas.</p>
+              ) : (
+                <div className="space-y-3.5">
+                  {pontuacoesRecentes.map((p, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <span className="shrink-0 w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/90 mt-0.5">
+                        <CheckCircle2 size={14} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm text-white truncate">{p.motivo || 'Pontuação'}</div>
+                        <div className="text-xs text-texto/45">{tempoRelativo(p.criada_em)}</div>
+                      </div>
+                      <span className="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white">
+                        {p.pontos >= 0 ? '+' : ''}{p.pontos} pts
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <button
+                onClick={() => navigate('/aluno/competencias')}
+                className="mt-4 flex items-center gap-1.5 text-xs font-medium text-azul hover:opacity-80 transition"
+              >
+                Ver histórico completo de pontos <ArrowRight size={12} />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
   )

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
-import { BookOpen, CheckCircle2 } from 'lucide-react'
+import { BookOpen, CheckCircle2, ArrowRight } from 'lucide-react'
 import { ehIntroducao } from '../../lib/blocosAula'
 
 export default function AlunoTrilhas() {
@@ -25,7 +25,7 @@ export default function AlunoTrilhas() {
 
       const { data: trilhasData, error: eTrilhas } = await supabase
         .from('trilhas')
-        .select('*, trilha_blocos(*)')
+        .select('*, materias(nome), trilha_blocos(*)')
         .eq('escola_id', perfil.escola_id)
         .eq('status', 'publicado')
         .or(`sala_id.eq.${alunoData.sala_id},sala_id.is.null`)
@@ -57,36 +57,55 @@ export default function AlunoTrilhas() {
 
   return (
     <div>
-      <h1 className="text-4xl font-bold text-white tracking-tight">Trilhas</h1>
-      <p className="mt-2 text-texto/60">Conteúdos preparados pelo seu professor.</p>
+      <h1 className="!text-[2.1rem] leading-[1.1] font-bold text-white tracking-tight sm:!text-4xl">Trilhas</h1>
+      <p className="mt-1.5 text-[13px] text-texto/50">Conteúdos preparados pelo seu professor.</p>
 
       {erro && <p className="mt-6 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
 
       {carregando ? (
         <div className="mt-10 text-texto/50">Carregando trilhas…</div>
       ) : trilhas.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-dashed border-azul/30 bg-card/40 p-12 text-center">
+        <div className="mt-8 rounded-[26px] border border-dashed border-azul/30 bg-card/40 p-12 text-center">
           <BookOpen className="mx-auto text-azul/60" size={40} />
           <p className="mt-4 text-texto/70 max-w-md mx-auto leading-relaxed">Nenhuma trilha disponível ainda.</p>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
           {trilhas.map((t) => {
             const feita = concluidas.has(t.id)
             return (
               <button
                 key={t.id}
                 onClick={() => navigate(`/aluno/trilhas/${t.id}`)}
-                className="text-left rounded-2xl bg-card border p-6 transition hover:-translate-y-1 hover:border-azul/40"
+                className="group flex items-center gap-3 text-left rounded-[26px] bg-white/[0.045] border border-white/10 pl-5 pr-2 py-2 sm:block sm:rounded-2xl sm:bg-card sm:p-6 sm:transition sm:hover:-translate-y-1 sm:hover:border-azul/40 active:scale-[0.99]"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="font-bold text-white text-lg leading-snug">{t.titulo}</div>
-                  {feita && <CheckCircle2 size={20} className="text-[#3FD08A] shrink-0" />}
+                <div className="min-w-0 flex-1 sm:flex-none">
+                  <div className="flex items-center gap-2">
+                    <div className="font-semibold text-white text-[17px] leading-snug sm:text-lg sm:font-bold line-clamp-2 sm:line-clamp-none">
+                      {t.titulo}
+                    </div>
+                    {feita && <CheckCircle2 size={16} className="text-[#3FD08A] shrink-0" />}
+                  </div>
+
+                  <div className="mt-1.5 flex items-center gap-2 flex-wrap sm:mt-3">
+                    {t.materias?.nome && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#F5A03C] text-profundo text-[10px] font-bold uppercase tracking-wider">
+                        {t.materias.nome}
+                      </span>
+                    )}
+                    <span className="text-[11px] text-texto/45">
+                      {t.blocos.length} aula{t.blocos.length === 1 ? '' : 's'}{t.blocos.some(ehIntroducao) ? ' (com introdução)' : ''}
+                    </span>
+                  </div>
+
+                  {t.descricao && (
+                    <p className="hidden sm:block text-texto/60 text-sm mt-2 line-clamp-2">{t.descricao}</p>
+                  )}
                 </div>
-                {t.descricao && <p className="text-texto/60 text-sm mt-2 line-clamp-2">{t.descricao}</p>}
-                <div className="mt-4 text-xs text-texto/45">
-                  {t.blocos.length} aula{t.blocos.length === 1 ? '' : 's'}{t.blocos.some(ehIntroducao) ? ' (com introdução)' : ''}
-                </div>
+
+                <span className="shrink-0 w-12 h-12 sm:hidden rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center text-white/80 group-active:bg-white/10">
+                  <ArrowRight size={18} />
+                </span>
               </button>
             )
           })}
