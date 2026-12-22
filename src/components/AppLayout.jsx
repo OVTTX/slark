@@ -22,13 +22,13 @@ export default function AppLayout({ children }) {
   const { preferencias } = usePersonalizacao()
   const content = useRef(null)
   const { pathname } = useLocation()
-  const layoutBento = !/(?:^|\/)(?:trilhas|notificacoes)(?:\/|$)/.test(pathname)
+  const layoutBento = !/(?:^|\/)(?:trilhas|notificacoes|slark-live)(?:\/|$)/.test(pathname)
   useAppEntrance(content, pathname)
   return (
     <div data-skin={preferencias.skin} data-texto={preferencias.texto} data-moldura={preferencias.moldura} className="slark-app min-h-screen bg-bg text-texto font-display overflow-x-clip relative isolate">
       <div className="app-universe" aria-hidden="true"><svg className="app-orbit-art" viewBox="0 0 1120 720" fill="none"><g transform="rotate(-28 560 360)"><ellipse className="slark-draw-ring" pathLength="1" cx="560" cy="360" rx="540" ry="300" /><ellipse className="slark-draw-ring" pathLength="1" cx="560" cy="360" rx="410" ry="225" /><ellipse className="slark-draw-ring" pathLength="1" cx="560" cy="360" rx="280" ry="150" /><circle className="slark-entry-planet" cx="150" cy="360" r="4" /></g></svg></div>
       <a href="#app-conteudo" className="app-skip">Pular para o conteúdo</a>
-      <header className="app-topbar">
+      <header className="app-topbar hidden sm:flex">
         <Link to={perfil?.perfil === 'admin_slark' ? '/admin' : `/${perfil?.perfil || 'aluno'}`} aria-label="Slark Educação, início" className="app-wordmark">
           <LogoSlark className="w-28 h-auto" /><span>Educação</span>
         </Link>

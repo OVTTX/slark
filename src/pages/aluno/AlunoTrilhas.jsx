@@ -11,6 +11,7 @@ export default function AlunoTrilhas() {
   const navigate = useNavigate()
   const [trilhas, setTrilhas] = useState([])
   const [concluidas, setConcluidas] = useState(new Set())
+  const [materiaFiltro, setMateriaFiltro] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
 
@@ -55,41 +56,90 @@ export default function AlunoTrilhas() {
 
   useEffect(() => { carregar() }, [perfil?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const materiasDisponiveis = Array.from(
+    new Set(trilhas.map((t) => t.materias?.nome).filter(Boolean))
+  )
+  const trilhasFiltradas = materiaFiltro
+    ? trilhas.filter((t) => t.materias?.nome === materiaFiltro)
+    : trilhas
+
   return (
     <div>
-      <h1 className="!text-[2.1rem] leading-[1.1] font-bold text-white tracking-tight sm:!text-4xl">Trilhas</h1>
-      <p className="mt-1.5 text-[13px] text-texto/50">Conteúdos preparados pelo seu professor.</p>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="!text-[2rem] leading-[1.08] font-bold italic text-white tracking-tight sm:!text-4xl">Trilhas</h1>
+          {materiasDisponiveis.length > 0 && (
+            <select
+              aria-label="Filtrar por matéria"
+              value={materiaFiltro}
+              onChange={(e) => setMateriaFiltro(e.target.value)}
+              className="!min-h-[34px] !h-[34px] !rounded-full !bg-[#2B2D4A]/85 !border-white/10 !px-3.5 !py-0 !text-xs text-white/90 lowercase cursor-pointer"
+            >
+              <option value="">todas</option>
+              {materiasDisponiveis.map((nome) => (
+                <option key={nome} value={nome}>{nome.toLowerCase()}</option>
+              ))}
+            </select>
+          )}
+        </div>
+      </div>
+      <p className="hidden sm:block mt-1.5 text-[13px] text-texto/50">Conteúdos preparados pelo seu professor.</p>
 
       {erro && <p className="mt-6 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
 
       {carregando ? (
         <div className="mt-10 text-texto/50">Carregando trilhas…</div>
-      ) : trilhas.length === 0 ? (
+      ) : trilhasFiltradas.length === 0 ? (
         <div className="mt-8 rounded-[26px] border border-dashed border-azul/30 bg-card/40 p-12 text-center">
           <BookOpen className="mx-auto text-azul/60" size={40} />
           <p className="mt-4 text-texto/70 max-w-md mx-auto leading-relaxed">Nenhuma trilha disponível ainda.</p>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-          {trilhas.map((t) => {
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-5">
+          {trilhasFiltradas.map((t) => {
             const feita = concluidas.has(t.id)
             return (
               <button
                 key={t.id}
                 onClick={() => navigate(`/aluno/trilhas/${t.id}`)}
-                className="group flex items-center gap-3 text-left rounded-[26px] bg-white/[0.045] border border-white/10 pl-5 pr-2 py-2 sm:block sm:rounded-2xl sm:bg-card sm:p-6 sm:transition sm:hover:-translate-y-1 sm:hover:border-azul/40 active:scale-[0.99]"
+                className="group text-left sm:rounded-2xl sm:bg-card sm:border sm:border-white/10 sm:p-6 sm:transition sm:hover:-translate-y-1 sm:hover:border-azul/40 active:scale-[0.99]"
               >
-                <div className="min-w-0 flex-1 sm:flex-none">
-                  <div className="flex items-center gap-2">
-                    <div className="font-semibold text-white text-[17px] leading-snug sm:text-lg sm:font-bold line-clamp-2 sm:line-clamp-none">
-                      {t.titulo}
+                {/* Mobile: título + selo laranja acima de pílula + botão circular → */}
+                <div className="sm:hidden">
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-bold italic text-white text-[1.15rem] leading-[1.15] tracking-tight">
+                        {t.titulo}
+                      </span>
+                      {feita && <CheckCircle2 size={15} className="text-[#3FD08A] shrink-0" />}
                     </div>
+                    {t.materias?.nome && (
+                      <span className="shrink-0 mt-0.5 px-3 py-0.5 rounded-full bg-[#EA7A2E] text-white text-[11px] font-medium lowercase">
+                        {t.materias.nome}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="flex-1 h-12 rounded-full bg-[#2B2D4A]/85 border border-white/10 px-5 flex items-center justify-center text-white/90 text-sm font-medium italic">
+                      {t.blocos.length} aula{t.blocos.length === 1 ? '' : 's'}
+                    </span>
+                    <span className="shrink-0 w-12 h-12 rounded-full bg-[#2B2D4A]/85 border border-white/10 flex items-center justify-center text-white group-active:bg-white/15 transition">
+                      <ArrowRight size={18} />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Desktop: cartão completo */}
+                <div className="hidden sm:block">
+                  <div className="flex items-center gap-2">
+                    <div className="font-bold text-white text-lg leading-snug">{t.titulo}</div>
                     {feita && <CheckCircle2 size={16} className="text-[#3FD08A] shrink-0" />}
                   </div>
 
-                  <div className="mt-1.5 flex items-center gap-2 flex-wrap sm:mt-3">
+                  <div className="mt-3 flex items-center gap-2 flex-wrap">
                     {t.materias?.nome && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#F5A03C] text-profundo text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EA7A2E] text-white text-[11px] font-semibold lowercase">
                         {t.materias.nome}
                       </span>
                     )}
@@ -99,13 +149,9 @@ export default function AlunoTrilhas() {
                   </div>
 
                   {t.descricao && (
-                    <p className="hidden sm:block text-texto/60 text-sm mt-2 line-clamp-2">{t.descricao}</p>
+                    <p className="text-texto/60 text-sm mt-2 line-clamp-2">{t.descricao}</p>
                   )}
                 </div>
-
-                <span className="shrink-0 w-12 h-12 sm:hidden rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center text-white/80 group-active:bg-white/10">
-                  <ArrowRight size={18} />
-                </span>
               </button>
             )
           })}

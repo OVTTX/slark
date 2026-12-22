@@ -143,43 +143,51 @@ export default function AlunoInicio() {
 
   return (
     <div className="slark-student-dashboard slark-bento">
-      <div className="slark-dashboard-heading flex items-start justify-between gap-4">
+      <div className="slark-dashboard-heading flex items-center sm:items-start justify-between gap-3">
         <div>
-          <p className="text-[13px] text-texto/45">Boas-vindas à Slark, a nova educação.</p>
-          <h1 className="mt-1 !text-[2.1rem] font-bold text-white tracking-tight leading-[1.1] sm:!text-4xl">
-            Olá, {primeiroNome}!
+          <p className="hidden sm:block text-[13px] text-texto/45">Boas-vindas à Slark, a nova educação.</p>
+          <h1 className="sm:mt-1 !text-[1.15rem] !font-normal !not-italic !tracking-[-0.015em] text-white/95 leading-snug sm:!text-4xl sm:!font-bold sm:!italic sm:!tracking-tight">
+            Seja bem-vindo de volta, {primeiroNome}.
           </h1>
         </div>
         <SininhoNotificacoes />
       </div>
 
       <div className="slark-dashboard-grid">
-        <div className="slark-dashboard-stats mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <StatCard icon={Rocket} label="Sua Pontuação" value={aluno.pontos} sub="Pontos acumulados" />
-          <StatCard
-            icon={GraduationCap}
-            label="Progresso médio das matérias"
-            value={progressoMedio != null ? `${progressoMedio}%` : '—'}
-            sub={materiaDestaque ? `${Math.round(materiaDestaque.media)}% é de ${materiaDestaque.nome}` : 'Ainda sem avaliações lançadas'}
-          />
-          <StatCard
-            icon={Flame}
-            label="PIA"
-            value={pia != null ? `${pia}%` : '—'}
-            sub="Porcentagem Imediata de Aprendizado"
-          />
-          <StatCard
-            icon={Clock3}
-            label="Sua característica"
-            value={aluno.caracteristicas?.nome || '—'}
-            sub="Este mês"
-          />
+        <div className="slark-dashboard-stats mt-5 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+          <div className="slark-home-tile slark-home-pontos">
+            <StatCard icon={Rocket} label="Sua Pontuação" value={aluno.pontos} sub="Pontos acumulados" />
+          </div>
+          <div className="slark-home-tile slark-home-progresso">
+            <StatCard
+              icon={GraduationCap}
+              label="Progresso médio das matérias"
+              value={progressoMedio != null ? `${progressoMedio}%` : '—'}
+              sub={materiaDestaque ? `${Math.round(materiaDestaque.media)}% é de ${materiaDestaque.nome}` : 'Ainda sem avaliações lançadas'}
+            />
+          </div>
+          <div className="slark-home-tile slark-home-pia">
+            <StatCard
+              icon={Flame}
+              label="PIA"
+              value={pia != null ? `${pia}%` : '—'}
+              sub="Porcentagem Imediata de Aprendizado"
+            />
+          </div>
+          <div className="slark-home-tile slark-home-trait">
+            <StatCard
+              icon={Clock3}
+              label="Sua característica"
+              value={aluno.caracteristicas?.nome || '—'}
+              sub="Este mês"
+            />
+          </div>
         </div>
 
-        <div className="slark-dashboard-details mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="slark-dashboard-details mt-5 sm:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
           <div className="slark-dashboard-trail lg:col-span-2">
-            <h2 className="text-lg font-bold text-white mb-3">Sua Trilha Recomendada</h2>
-            <div className="rounded-[26px] bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
+            <h2 className="text-[1.05rem] sm:text-lg font-normal sm:font-bold text-white/95 mb-2.5 sm:mb-3">Sua trilha recomendada</h2>
+            <div className="slark-home-trail-card rounded-[24px] bg-white/[0.08] sm:bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
               {trilhaRetomar ? (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
@@ -187,22 +195,22 @@ export default function AlunoInicio() {
                       Recomendada
                     </span>
                     {trilhaRetomar.trilha.materias?.nome && (
-                      <span className="px-2.5 py-1 rounded-full bg-[#F5A03C] text-profundo text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-full bg-[#EA7A2E] text-white text-[10px] font-semibold lowercase tracking-wide">
                         {trilhaRetomar.trilha.materias.nome}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white leading-tight">
+                  <h3 className="mt-3 text-xl sm:text-3xl font-bold italic sm:not-italic text-white leading-tight">
                     {trilhaRetomar.trilha.titulo}
                   </h3>
                   {trilhaRetomar.trilha.descricao && (
-                    <p className="mt-2 text-sm text-texto/55 leading-relaxed line-clamp-2">
+                    <p className="mt-2 text-xs sm:text-sm text-texto/55 leading-relaxed line-clamp-2">
                       {trilhaRetomar.trilha.descricao}
                     </p>
                   )}
 
-                  <div className="mt-5 flex items-center justify-between text-xs text-texto/50">
+                  <div className="mt-4 sm:mt-5 flex items-center justify-between text-xs text-texto/50">
                     <span>{totalAulas} aula{totalAulas === 1 ? '' : 's'}</span>
                     <span className="text-white font-semibold">{trilhaRetomar.percentual}% concluído</span>
                   </div>
@@ -213,17 +221,17 @@ export default function AlunoInicio() {
                     />
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-4">
-                    <p className="text-[11px] text-texto/40 leading-snug max-w-[58%]">
+                  <div className="mt-5 flex items-center justify-between gap-3">
+                    <p className="text-[11px] text-texto/45 leading-snug max-w-[55%]">
                       Esteja preparado antes de entrar na sala (não é obrigatório, mas é bom :))
                     </p>
                     <button
                       onClick={() => navigate(`/aluno/trilhas/${trilhaRetomar.trilha.id}`)}
-                      className="shrink-0 flex items-center gap-2 pl-5 pr-1.5 py-1.5 rounded-full bg-white text-profundo font-semibold text-sm active:scale-[0.98] transition"
+                      className="shrink-0 flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-white text-profundo font-semibold text-xs sm:text-sm active:scale-[0.98] transition"
                     >
                       Continuar
-                      <span className="w-9 h-9 rounded-full bg-profundo text-white flex items-center justify-center">
-                        <ArrowRight size={15} />
+                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-profundo text-white flex items-center justify-center">
+                        <ArrowRight size={14} />
                       </span>
                     </button>
                   </div>
@@ -235,33 +243,36 @@ export default function AlunoInicio() {
           </div>
 
           <div className="slark-dashboard-activity">
-            <h2 className="text-lg font-bold text-white mb-3">Atividades Recentes</h2>
-            <div className="rounded-[26px] bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
-              {pontuacoesRecentes.length === 0 ? (
-                <p className="text-sm text-texto/45">Ainda sem atividades pontuadas.</p>
-              ) : (
-                <div className="space-y-3.5">
-                  {pontuacoesRecentes.map((p, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <span className="shrink-0 w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/90 mt-0.5">
-                        <CheckCircle2 size={14} />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm text-white truncate">{p.motivo || 'Pontuação'}</div>
-                        <div className="text-xs text-texto/45">{tempoRelativo(p.criada_em)}</div>
+            <h2 className="hidden sm:block text-lg font-bold text-white mb-3">Atividades Recentes</h2>
+            <div className="slark-home-activity-card rounded-[24px] bg-white/[0.08] sm:bg-white/[0.045] backdrop-blur-xl border border-white/10 p-4 sm:p-6 flex flex-col justify-between h-full">
+              <div>
+                <div className="sm:hidden text-[11px] font-medium text-texto/60 mb-3">Atividades Recentes</div>
+                {pontuacoesRecentes.length === 0 ? (
+                  <p className="text-xs sm:text-sm text-texto/45 leading-relaxed">Ainda sem atividades pontuadas.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {pontuacoesRecentes.map((p, i) => (
+                      <div key={i} className="flex items-start gap-2.5 sm:gap-3">
+                        <span className="hidden sm:flex shrink-0 w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 items-center justify-center text-white/90 mt-0.5">
+                          <CheckCircle2 size={14} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs sm:text-sm text-white truncate">{p.motivo || 'Pontuação'}</div>
+                          <div className="text-[10px] sm:text-xs text-texto/45">{tempoRelativo(p.criada_em)}</div>
+                        </div>
+                        <span className="shrink-0 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/10 text-white">
+                          {p.pontos >= 0 ? '+' : ''}{p.pontos}
+                        </span>
                       </div>
-                      <span className="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white">
-                        {p.pontos >= 0 ? '+' : ''}{p.pontos} pts
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
               <button
                 onClick={() => navigate('/aluno/competencias')}
-                className="mt-4 flex items-center gap-1.5 text-xs font-medium text-azul hover:opacity-80 transition"
+                className="mt-4 flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-azul hover:opacity-80 transition text-left"
               >
-                Ver histórico completo de pontos <ArrowRight size={12} />
+                Ver histórico completo <ArrowRight size={12} className="shrink-0" />
               </button>
             </div>
           </div>

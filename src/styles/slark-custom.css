@@ -17,7 +17,8 @@
 .slark-app[data-skin=ouro] .app-topbar { background:linear-gradient(100deg,#fffdf7,#f6e9c526); }
 .slark-app[data-skin=ouro] .app-wordmark {color:#805B13;}
 .slark-app[data-skin=ouro] .slark-stat-icon {background:#B58A2310;border-color:#B58A2333;color:#805B13;}
-.slark-app[data-skin=ouro] .slark-dock,.slark-app[data-skin=ouro] .slark-mobile-menu {background:#fffdf3ef;}
+.slark-app[data-skin=ouro] .slark-dock,.slark-app[data-skin=ouro] .slark-mobile-dock,.slark-app[data-skin=ouro] .slark-mobile-menu {background:#fffdf3ef;border-color:#AD883B33;}
+.slark-app[data-skin=ouro] .slark-mobile-dock-home {color:#805B13;}
 .slark-app[data-skin=ouro] .slark-mobile-toggle {background:#886219;color:#fff;}
 .slark-app[data-texto=gelo] :is(h1,h2) {color:#BDEEFF;}
 .slark-app[data-texto=azul] :is(h1,h2) {color:#9BC5FF;}
@@ -109,7 +110,7 @@
  color:#D1D1D1;background:#000;
 }
 .slark-app[data-skin=noir][data-texto] :is(h1,h2,h3),.light .slark-app[data-skin=noir][data-texto] :is(h1,h2,h3) {color:#D1D1D1;}
-.slark-app[data-skin=noir] :is(.app-topbar,.slark-dock,.slark-mobile-menu,.slark-mobile-toggle,.slark-stat-icon,.app-profile-avatar,.slark-dock-link[aria-current=page],button.bg-azul,a.bg-azul) {background:#000;color:#D1D1D1;border:1px solid #363636;box-shadow:none;}
+.slark-app[data-skin=noir] :is(.app-topbar,.slark-dock,.slark-mobile-dock,.slark-mobile-menu,.slark-mobile-toggle,.slark-stat-icon,.app-profile-avatar,.slark-dock-link[aria-current=page],button.bg-azul,a.bg-azul) {background:#000;color:#D1D1D1;border:1px solid #363636;box-shadow:none;}
 .slark-app[data-skin=noir] :is(.app-wordmark,.text-azul,.text-rosa,.slark-live-link) {color:#D1D1D1;}
 .slark-app[data-skin=noir] .slark-live-link {background:#000;border-color:#363636;}
 .slark-app[data-skin=noir] [class*="bg-azul/"],.slark-app[data-skin=noir] [class*="bg-rosa/"] {background:#000;}
@@ -127,25 +128,26 @@
 /* Bento composition for Meu Painel. */
 .slark-bento .slark-dashboard-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px;}
 .slark-bento :is(.slark-dashboard-stats,.slark-dashboard-details) {display:contents;}
+.slark-bento .slark-home-tile {display:contents;}
 .slark-bento .slark-dashboard-grid > div > * {min-width:0;}
 .slark-bento :is(.slark-stat,.slark-dashboard-trail,.slark-dashboard-activity) {animation:slark-bento-appear 450ms cubic-bezier(.2,.8,.2,1) both;}
-.slark-bento .slark-stat:nth-child(2) {animation-delay:40ms;}
-.slark-bento .slark-stat:nth-child(3) {animation-delay:80ms;}
-.slark-bento .slark-stat:nth-child(4) {animation-delay:120ms;}
+.slark-bento .slark-home-progresso .slark-stat {animation-delay:40ms;}
+.slark-bento .slark-home-pia .slark-stat {animation-delay:80ms;}
+.slark-bento .slark-home-trait .slark-stat {animation-delay:120ms;}
 .slark-bento :is(.slark-dashboard-trail,.slark-dashboard-activity) {display:flex;flex-direction:column;grid-column:auto;}
 .slark-bento :is(.slark-dashboard-trail,.slark-dashboard-activity) > h2 {font-size:14px;margin-bottom:12px;}
 .slark-bento :is(.slark-dashboard-trail,.slark-dashboard-activity) > div {flex:1;}
-.slark-bento .slark-stat:first-child .slark-stat-value {font-size:clamp(3rem,7vw,5.5rem);line-height:1.1;letter-spacing:-.05em;}
+.slark-bento .slark-home-pontos .slark-stat-value {font-size:clamp(3rem,7vw,5.5rem);line-height:1.1;letter-spacing:-.05em;}
 @media(min-width:640px) {
  .slark-bento .slark-dashboard-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
- .slark-bento .slark-stat:first-child {grid-row:span 2;}
- .slark-bento .slark-stat:nth-child(4),.slark-bento .slark-dashboard-trail {grid-column:span 2;}
+ .slark-bento .slark-home-pontos .slark-stat {grid-row:span 2;}
+ .slark-bento .slark-home-trait .slark-stat,.slark-bento .slark-dashboard-trail {grid-column:span 2;}
  .slark-bento .slark-dashboard-activity {grid-column:span 2;}
 }
 @media(min-width:1100px) {
  .slark-bento .slark-dashboard-grid {grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;}
- .slark-bento .slark-stat {grid-column:span 4;}
- .slark-bento .slark-stat:nth-child(4) {grid-column:span 8;}
+ .slark-bento .slark-home-tile .slark-stat {grid-column:span 4;}
+ .slark-bento .slark-home-trait .slark-stat {grid-column:span 8;}
  .slark-bento .slark-dashboard-trail {grid-column:span 8;}
  .slark-bento .slark-dashboard-activity {grid-column:span 4;}
 }

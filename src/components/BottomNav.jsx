@@ -124,6 +124,9 @@ export default function BottomNav() {
     navigate('/login')
   }
 
+  const homeUrl = perfil?.perfil === 'admin_slark' ? '/admin' : `/${perfil?.perfil || 'aluno'}`
+  const inicialPerfil = perfil?.nome?.[0]?.toUpperCase() || 'U'
+
   return (
     <>
       {/* Desktop/tablet: menu em pílula, como antes */}
@@ -170,7 +173,7 @@ export default function BottomNav() {
               <img src={perfil.avatar_url} alt="" className="w-full h-full object-cover" />
             ) : (
               <span className="w-full h-full bg-azul/30 flex items-center justify-center text-white text-xs font-mono">
-                {perfil?.nome?.[0]?.toUpperCase() || 'U'}
+                {inicialPerfil}
               </span>
             )}
           </NavLink>
@@ -191,18 +194,63 @@ export default function BottomNav() {
         </div>
       </nav>
 
-      {/* Mobile: menu em arco com rolagem por toque. */}
-      <button
-        ref={toggle}
-        onClick={() => setAberto((v) => !v)}
-        aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-        aria-expanded={aberto}
-        aria-controls="slark-app-mobile-menu"
-        className={`${perfil?.perfil === 'admin_slark' ? 'mobile-admin-orb ' : ''}slark-mobile-toggle sm:hidden fixed right-4 z-[60] w-14 h-14 rounded-full bg-azul text-white font-display font-semibold text-[13px] tracking-tight shadow-2xl shadow-azul/40 border border-white/10 flex items-center justify-center active:scale-95 transition`}
-        style={aberto ? { top: '1rem' } : { bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-      >
-        {aberto ? <X size={21} /> : perfil?.perfil === 'admin_slark' ? <ShieldCheck size={22} /> : <MenuIcon size={22} />}
-      </button>
+      {/* Mobile: dock flutuante centralizado em pílula (Logo Slark · Perfil · Menu) */}
+      {!aberto ? (
+        <nav
+          aria-label="Navegação rápida mobile"
+          className="slark-mobile-dock sm:hidden fixed left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 p-1.5 rounded-full backdrop-blur-xl shadow-2xl shadow-black/50"
+          style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+        >
+          <NavLink
+            to={homeUrl}
+            end
+            aria-label="Ir para o início"
+            className="slark-mobile-dock-home w-11 h-11 rounded-full flex items-center justify-center transition active:scale-95"
+          >
+            <svg viewBox="181 0 139 110" className="w-6 h-6" fill="currentColor" aria-hidden="true">
+              <path d="M249.903 82.7699L222.285 81.3157L189.838 103.981L208.229 62.3992L249.903 82.7699Z" />
+              <path d="M262.345 3.08719H239.349L218.938 43.7868L189.361 44.5198L311.29 103.981L262.345 3.08719ZM249.903 16.0259L272.547 65.1646L235.764 47.309L249.903 16.0259Z" />
+            </svg>
+          </NavLink>
+
+          <NavLink
+            to="/perfil"
+            aria-label="Abrir meu perfil"
+            className={({ isActive }) =>
+              `slark-mobile-dock-avatar app-profile-avatar !w-11 !h-11 rounded-full flex items-center justify-center font-semibold text-sm overflow-hidden transition active:scale-95 ${isActive ? 'ring-2 ring-white/70' : ''}`
+            }
+          >
+            {perfil?.avatar_url ? (
+              <img src={perfil.avatar_url} alt="" className="w-full h-full object-cover" />
+            ) : (
+              <span>{inicialPerfil}</span>
+            )}
+          </NavLink>
+
+          <button
+            ref={toggle}
+            onClick={() => setAberto(true)}
+            aria-label="Abrir menu"
+            aria-expanded={aberto}
+            aria-controls="slark-app-mobile-menu"
+            className={`${perfil?.perfil === 'admin_slark' ? 'mobile-admin-orb ' : ''}slark-mobile-toggle w-11 h-11 rounded-full bg-azul text-white flex items-center justify-center active:scale-95 transition`}
+          >
+            {perfil?.perfil === 'admin_slark' ? <ShieldCheck size={20} /> : <MenuIcon size={20} />}
+          </button>
+        </nav>
+      ) : (
+        <button
+          ref={toggle}
+          onClick={() => setAberto(false)}
+          aria-label="Fechar menu"
+          aria-expanded={aberto}
+          aria-controls="slark-app-mobile-menu"
+          className={`${perfil?.perfil === 'admin_slark' ? 'mobile-admin-orb ' : ''}slark-mobile-toggle sm:hidden fixed right-4 z-[60] w-12 h-12 rounded-full bg-azul text-white font-display font-semibold shadow-2xl shadow-azul/40 border border-white/15 flex items-center justify-center active:scale-95 transition`}
+          style={{ top: '1rem' }}
+        >
+          <X size={21} />
+        </button>
+      )}
 
       {aberto && (
         <div ref={mobileMenu} id="slark-app-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu do aplicativo" className="slark-mobile-menu sm:hidden fixed inset-0 z-50 bg-bg/97 backdrop-blur-xl flex flex-col" onClick={() => setAberto(false)}>
