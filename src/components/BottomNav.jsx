@@ -1,6 +1,6 @@
 import { usePlano } from '../lib/usePlano'
 import MobileOrbitMenu from './MobileOrbitMenu'
-import GradientMenu from '../../components/ui/gradient-menu'
+import { FloatingDock } from '../../components/ui/floating-dock'
 import { usePersonalizacao } from '../context/PersonalizacaoContext'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -67,9 +67,6 @@ const MENUS = {
   ],
 }
 
-const botaoBase = 'slark-dock-link shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition'
-
-
 export default function BottomNav() {
   const { perfil, sair } = useAuth()
   const { temLive } = usePlano()
@@ -126,72 +123,89 @@ export default function BottomNav() {
 
   const homeUrl = perfil?.perfil === 'admin_slark' ? '/admin' : `/${perfil?.perfil || 'aluno'}`
   const inicialPerfil = perfil?.nome?.[0]?.toUpperCase() || 'U'
+  const themeTitle = gold
+    ? 'Slark Gold usa visual claro'
+    : noir
+      ? 'Noir usa visual preto'
+      : tema === 'claro'
+        ? 'Mudar para modo escuro'
+        : 'Mudar para modo claro'
+
+  const desktopDockItems = [
+    {
+      id: 'slark-site',
+      title: 'Site da Slark',
+      href: 'https://slark.site',
+      external: true,
+      itemClassName: 'slark-floating-dock-brand',
+      icon: (
+        <svg viewBox="181 0 139 110" fill="currentColor" aria-hidden="true">
+          <path d="M249.903 82.7699L222.285 81.3157L189.838 103.981L208.229 62.3992L249.903 82.7699Z" />
+          <path d="M262.345 3.08719H239.349L218.938 43.7868L189.361 44.5198L311.29 103.981L262.345 3.08719ZM249.903 16.0259L272.547 65.1646L235.764 47.309L249.903 16.0259Z" />
+        </svg>
+      ),
+    },
+    ...(temLive
+      ? [{
+          id: 'slark-live',
+          title: 'Abrir Slark Live',
+          to: slarkLiveUrl,
+          itemClassName: 'slark-live-link',
+          icon: <img src="/slark-live.svg" alt="" className="w-full h-full object-contain" />,
+        }]
+      : []),
+    { id: 'divider-left', divider: true },
+    ...menu.map(({ to, label, icon: Icon, end }) => ({
+      id: to,
+      title: label,
+      to,
+      end,
+      icon: <Icon strokeWidth={1.85} />,
+    })),
+    { id: 'divider-right', divider: true },
+    {
+      id: 'perfil',
+      title: perfil?.nome || 'Perfil',
+      to: '/perfil',
+      noIconScale: true,
+      itemClassName: 'slark-floating-dock-avatar app-profile-avatar',
+      icon: perfil?.avatar_url ? (
+        <img src={perfil.avatar_url} alt="" className="w-full h-full object-cover" />
+      ) : (
+        <span className="w-full h-full flex items-center justify-center font-semibold text-xs">
+          {inicialPerfil}
+        </span>
+      ),
+    },
+    {
+      id: 'tema',
+      title: themeTitle,
+      onClick: alternarTema,
+      disabled: gold || noir,
+      icon: tema === 'claro' ? <Moon strokeWidth={1.85} /> : <Sun strokeWidth={1.85} />,
+    },
+    {
+      id: 'sair',
+      title: 'Sair',
+      onClick: handleSair,
+      itemClassName: 'slark-floating-dock-logout',
+      icon: <LogOut strokeWidth={1.85} />,
+    },
+  ]
 
   return (
     <>
-      {/* Desktop/tablet: menu em pílula, como antes */}
+      {/* Desktop/tablet: Floating Dock com magnificação elástica e tooltips */}
       <nav
         aria-label="Navegação do aplicativo"
-        className="hidden sm:block fixed left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
+        className="hidden sm:block fixed left-1/2 -translate-x-1/2 z-50 max-w-[96vw]"
         style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
       >
-        <div className="slark-dock flex items-center gap-1 px-2.5 py-2 rounded-full bg-white/[0.06] backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/50 overflow-x-auto">
-          {/* Logo pequeno */}
-          <a
-            href="https://slark.site"
-            title="Site da Slark"
-            aria-label="Site da Slark"
-            className={`${botaoBase} font-mono font-bold text-white/80 hover:text-white hover:bg-white/10`}
-          >
-            <img src="/favicon-32x32.png" alt="" className="w-6 h-6" />
-          </a>
-
-          {temLive && <NavLink
-            to={slarkLiveUrl}
-            title="Abrir Slark Live"
-            aria-label="Abrir Slark Live"
-            className={`slark-live-link ${botaoBase} bg-white/90 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-azul`}
-          >
-            <img src="/slark-live.svg" alt="" className="w-6 h-6" />
-          </NavLink>}
-
-          <div className="w-px h-6 bg-white/10 mx-1 shrink-0" />
-
-          <GradientMenu items={menu.map(({ to, label, icon: Icon, end }) => ({ to, title: label, icon: <Icon size={18} />, end }))} />
-
-          <div className="w-px h-6 bg-white/10 mx-1 shrink-0" />
-
-          <NavLink
-            to="/perfil"
-            title={perfil?.nome || 'Perfil'}
-            aria-label="Abrir perfil"
-            className={({ isActive }) =>
-              `shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center overflow-hidden transition ${isActive ? 'ring-2 ring-azul' : 'hover:ring-2 hover:ring-white/20'}`
-            }
-          >
-            {perfil?.avatar_url ? (
-              <img src={perfil.avatar_url} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <span className="w-full h-full bg-azul/30 flex items-center justify-center text-white text-xs font-mono">
-                {inicialPerfil}
-              </span>
-            )}
-          </NavLink>
-
-          <button
-            onClick={alternarTema}
-            disabled={gold || noir}
-            title={gold ? 'Slark Gold usa visual claro' : noir ? 'Noir usa visual preto' : tema === 'claro' ? 'Mudar para modo escuro' : 'Mudar para modo claro'}
-            aria-label={gold ? 'Slark Gold usa visual claro' : noir ? 'Noir usa visual preto' : tema === 'claro' ? 'Mudar para modo escuro' : 'Mudar para modo claro'}
-            className={`${botaoBase} text-texto/50 hover:text-white hover:bg-white/10`}
-          >
-            {tema === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
-          </button>
-
-          <button onClick={handleSair} title="Sair" aria-label="Sair" className={`${botaoBase} text-texto/50 hover:text-red-400 hover:bg-red-400/10`}>
-            <LogOut size={17} />
-          </button>
-        </div>
+        <FloatingDock
+          items={desktopDockItems}
+          showMobile={false}
+          compact={menu.length > 9}
+        />
       </nav>
 
       {/* Mobile: dock flutuante centralizado em pílula (Logo Slark · Perfil · Menu) */}
