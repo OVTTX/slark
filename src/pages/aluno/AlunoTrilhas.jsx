@@ -120,11 +120,11 @@ export default function AlunoTrilhas() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="flex-1 h-12 rounded-full bg-[#2B2D4A]/85 border border-white/10 px-5 flex items-center justify-center text-white/90 text-sm font-medium italic">
+                  <div className="rounded-full bg-[#141634]/90 border border-white/15 p-1 flex items-center gap-1.5">
+                    <span className="flex-1 h-11 rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] px-5 flex items-center justify-center text-white/90 text-sm font-medium italic">
                       {t.blocos.length} aula{t.blocos.length === 1 ? '' : 's'}
                     </span>
-                    <span className="shrink-0 w-12 h-12 rounded-full bg-[#2B2D4A]/85 border border-white/10 flex items-center justify-center text-white group-active:bg-white/15 transition">
+                    <span className="shrink-0 w-11 h-11 rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] flex items-center justify-center text-white group-active:bg-white/15 transition">
                       <ArrowRight size={18} />
                     </span>
                   </div>

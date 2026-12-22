@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
@@ -136,10 +136,10 @@ export default function AlunoTrilhaDetalhe() {
   const [selecionado, setSelecionado] = useState(null) // { bloco, i }
   const [mostrarPrep, setMostrarPrep] = useState(false)
   const [mostrarTodas, setMostrarTodas] = useState(false)
+  const [trabalhosAberto, setTrabalhosAberto] = useState(false)
   const [carregando, setCarregando] = useState(true)
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
-  const projetoRef = useRef(null)
 
   useEffect(() => {
     async function carregar() {
@@ -194,6 +194,17 @@ export default function AlunoTrilhaDetalhe() {
     }
     carregar()
   }, [id, perfil?.id])
+
+  useEffect(() => {
+    setTrabalhosAberto(false)
+  }, [selecionado?.bloco?.id])
+
+  useEffect(() => {
+    if (!trabalhosAberto) return
+    const onKey = (e) => { if (e.key === 'Escape') setTrabalhosAberto(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [trabalhosAberto])
 
   const entregaProjeto = projeto ? entregasPorAtividade[projeto.id] : null
   // Só considera a entrega válida se realmente foi enviada (não basta ter uma
@@ -305,6 +316,34 @@ export default function AlunoTrilhaDetalhe() {
   const tituloAula = primeiraLinha.trim() && primeiraLinha.trim().length <= 70 ? primeiraLinha.trim() : null
   const corpoAula = tituloAula ? textoAula.slice(quebraTexto + 1).trim() : textoAula
 
+  const trabalhoModal = selecionado ? (atividadeDaAula || projeto) : projeto
+  const ehTrabalhoDaAula = Boolean(selecionado && atividadeDaAula)
+
+  function BarraTrabalhos({ sub, fixed = false, className = '' }) {
+    return (
+      <div
+        className={fixed ? 'fixed left-4 right-4 z-40 sm:static sm:mt-6' : className}
+        style={fixed ? { bottom: 'calc(max(1rem, env(safe-area-inset-bottom)) + 4.5rem)' } : undefined}
+      >
+        <button
+          type="button"
+          onClick={() => setTrabalhosAberto(true)}
+          className="slark-trabalhos-bar group w-full rounded-full bg-[#141634]/92 backdrop-blur-xl border border-white/15 p-1 flex items-center gap-1.5 shadow-[0_14px_34px_rgba(0,0,20,0.55)] active:scale-[0.99] transition text-left"
+        >
+          <span className="slark-trabalhos-pill flex-1 h-12 sm:h-14 rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-6 flex items-center justify-center sm:justify-between">
+            <span className="text-[1.2rem] sm:text-xl font-bold italic text-white leading-none tracking-tight">
+              Trabalhos
+            </span>
+            {sub && <span className="hidden sm:block text-xs text-texto/55">{sub}</span>}
+          </span>
+          <span className="slark-trabalhos-arrow shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center text-white group-hover:bg-white/15 transition">
+            <ArrowRight size={20} strokeWidth={2.2} />
+          </span>
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div>
       {erro && <p className="mb-4 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
@@ -356,25 +395,15 @@ export default function AlunoTrilhaDetalhe() {
             </div>
           </div>
 
-          {/* Atalho para os trabalhos: pílula + botão circular → separado */}
-          {projeto && (
-            <button
-              onClick={() => projetoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              className="mt-4 w-full flex items-center gap-2 text-left group active:scale-[0.99] transition"
-            >
-              <span className="flex-1 h-14 rounded-full bg-[#2B2D4A]/85 border border-white/10 px-6 flex items-center justify-center sm:justify-between">
-                <span className="text-[1.15rem] font-bold italic text-white leading-tight">Trabalhos</span>
-                <span className="hidden sm:block text-xs text-texto/50">
-                  {projeto.revelado
-                    ? (entregaValida ? 'Entrega enviada' : 'Entrega pendente')
-                    : 'Seu professor libera em breve'}
-                </span>
-              </span>
-              <span className="shrink-0 w-14 h-14 rounded-full bg-[#2B2D4A]/85 border border-white/10 flex items-center justify-center text-white group-hover:bg-white/15 transition">
-                <ArrowRight size={20} />
-              </span>
-            </button>
-          )}
+          {/* Barra Trabalhos: abre o trabalho ao clicar */}
+          <BarraTrabalhos
+            className="mt-4"
+            sub={
+              projeto
+                ? (projeto.revelado ? (entregaValida ? 'Entrega enviada' : 'Entrega pendente') : 'Seu professor libera em breve')
+                : 'Ver trabalhos da trilha'
+            }
+          />
 
           {/* Aulas em botões circulares (1, 2, 3, …) + barra de progresso */}
           <div className="mt-4 sm:mt-7">
@@ -390,7 +419,7 @@ export default function AlunoTrilhaDetalhe() {
                     <button
                       key={b.id}
                       onClick={() => setSelecionado({ bloco: b, i })}
-                      className={`relative shrink-0 w-14 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border flex flex-col items-center justify-center sm:justify-between sm:p-4 transition active:scale-95 ${feito ? 'bg-[#36395E]/90 border-[#3FD08A]/45' : 'bg-[#2B2D4A]/85 border-white/10'} hover:bg-white/[0.14]`}
+                      className={`relative shrink-0 w-14 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border flex flex-col items-center justify-center sm:justify-between sm:p-4 transition active:scale-95 ${feito ? 'bg-[#36395E]/90 border-[#3FD08A]/45' : 'bg-[#2B2D4A]/85 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'} hover:bg-white/[0.14]`}
                     >
                       {feito && <CheckCircle2 size={12} className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 text-[#3FD08A]" />}
                       <ArrowUpLeft size={16} className="hidden sm:block text-white/40 self-start" />
@@ -406,7 +435,7 @@ export default function AlunoTrilhaDetalhe() {
                   <button
                     onClick={() => setMostrarTodas(true)}
                     aria-label="Ver todas as aulas"
-                    className="shrink-0 w-16 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border bg-[#2B2D4A]/85 border-white/10 hover:bg-white/[0.14] transition flex items-center justify-center"
+                    className="shrink-0 w-16 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border bg-[#2B2D4A]/85 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-white/[0.14] transition flex items-center justify-center"
                   >
                     <span className="text-2xl sm:text-6xl font-semibold sm:font-bold text-white leading-none tracking-widest">…</span>
                   </button>
@@ -432,28 +461,6 @@ export default function AlunoTrilhaDetalhe() {
           <p className="mt-5 text-[15px] leading-relaxed text-white/75">
             {trilha.descricao || `E aí, turma! Chegou a hora de mergulhar em ${trilha.titulo}. Percorra as aulas abaixo no seu ritmo — qualquer dúvida, chama seu professor.`}
           </p>
-
-          {/* Trabalhos / projeto */}
-          {projeto && (
-            <div ref={projetoRef} className="mt-8 scroll-mt-24">
-              <div className="flex items-end justify-between gap-3">
-                <h2 className="text-lg font-bold text-white">Trabalhos</h2>
-                <span className={`text-xs text-texto/50 ${!projeto.revelado ? 'blur-[3px] select-none' : ''}`}>
-                  Entrega até {formatarData(projeto.prazo)}
-                </span>
-              </div>
-              {projeto.revelado ? (
-                <div className="mt-3">
-                  <CardAtividade atividade={projeto} entrega={entregaProjeto} alunoId={alunoId} onEnviar={(dados) => enviarEntrega(projeto, dados)} />
-                </div>
-              ) : (
-                <div className="mt-3 rounded-[24px] bg-white/[0.04] border border-white/10 p-5 flex items-center gap-3">
-                  <Lock size={16} className="text-texto/40 shrink-0" />
-                  <p className="text-sm text-texto/50">Seu professor ainda vai liberar o projeto dessa trilha.</p>
-                </div>
-              )}
-            </div>
-          )}
 
           {/* Preparação */}
           {trilha.preparacao_texto && (
@@ -481,7 +488,7 @@ export default function AlunoTrilhaDetalhe() {
       )}
 
       {selecionado && (
-        <div>
+        <div className="pb-24 sm:pb-0">
           {/* Topo da aula: título da trilha + selo laranja da matéria */}
           <div className="flex items-start justify-between gap-3">
             <button
@@ -489,7 +496,7 @@ export default function AlunoTrilhaDetalhe() {
               className="group text-left flex items-start gap-2 min-w-0"
             >
               <ArrowLeft size={16} className="shrink-0 mt-1 text-texto/60 group-hover:text-white transition hidden sm:inline" />
-              <span className="text-[1.25rem] sm:text-2xl font-bold italic text-white leading-[1.1] tracking-tight">
+              <span className="text-[1.35rem] sm:text-2xl font-bold italic text-white leading-[1.08] tracking-tight">
                 {trilha.titulo}
               </span>
             </button>
@@ -507,8 +514,8 @@ export default function AlunoTrilhaDetalhe() {
 
           {/* Círculo com o número da aula */}
           <div className="mt-3.5 flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#2B2D4A]/85 border border-white/10 flex items-center justify-center text-lg font-semibold italic text-white">
-              {ehIntroducao(selecionado.bloco) ? <Hand size={19} className="text-[#F5C451]" /> : numeroAula(trilha.blocos, selecionado.i)}
+            <div className="w-12 h-12 rounded-full bg-[#2B2D4A]/85 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center text-xl font-semibold italic text-white">
+              {ehIntroducao(selecionado.bloco) ? <Hand size={20} className="text-[#F5C451]" /> : numeroAula(trilha.blocos, selecionado.i)}
             </div>
             {jaFeito && (
               <span className="inline-flex items-center gap-1 text-xs text-[#3FD08A]">
@@ -520,51 +527,16 @@ export default function AlunoTrilhaDetalhe() {
           {selecionado.bloco.tipo === 'texto' ? (
             <>
               {tituloAula && (
-                <h1 className="mt-5 !text-[1.35rem] sm:!text-4xl !font-normal !not-italic sm:!font-bold sm:!italic text-white leading-[1.2] tracking-tight">
+                <h1 className="mt-5 !text-[1.45rem] sm:!text-4xl !font-light !not-italic sm:!font-bold sm:!italic text-white leading-[1.2] tracking-tight">
                   {tituloAula}
                 </h1>
               )}
-              <p className="mt-4 text-[17px] sm:text-lg font-light text-white/90 leading-[1.5] whitespace-pre-wrap">{corpoAula}</p>
+              <p className="mt-4 text-[1.15rem] sm:text-lg font-light text-white/95 leading-[1.38] text-justify sm:text-left whitespace-pre-wrap">{corpoAula}</p>
             </>
           ) : (
             <a href={selecionado.bloco.conteudo?.url} target="_blank" rel="noopener" className="mt-5 inline-block text-lg text-azul hover:underline break-all">
               {selecionado.bloco.conteudo?.url}
             </a>
-          )}
-
-          {atividadeDaAula && (
-            <button
-              onClick={() => document.getElementById('trabalhos-aula')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              className="mt-6 w-full flex items-center gap-2 text-left group active:scale-[0.99] transition"
-            >
-              <span className="flex-1 h-14 rounded-full bg-[#2B2D4A]/85 border border-white/10 px-6 flex items-center justify-center sm:justify-between">
-                <span className="text-[1.1rem] font-bold italic text-white leading-tight">Trabalhos</span>
-                <span className="hidden sm:block text-xs text-texto/50">
-                  {atividadeDaAula.revelado ? 'Missão dessa aula' : 'Seu professor libera em breve'}
-                </span>
-              </span>
-              <span className="shrink-0 w-14 h-14 rounded-full bg-[#2B2D4A]/85 border border-white/10 flex items-center justify-center text-white group-hover:bg-white/15 transition">
-                <ArrowRight size={20} />
-              </span>
-            </button>
-          )}
-
-          {atividadeDaAula && (
-            <div id="trabalhos-aula" className="mt-4 scroll-mt-24">
-              {atividadeDaAula.revelado ? (
-                <CardAtividade
-                  atividade={atividadeDaAula}
-                  entrega={entregasPorAtividade[atividadeDaAula.id]}
-                  alunoId={alunoId}
-                  onEnviar={(dados) => enviarEntrega(atividadeDaAula, dados)}
-                />
-              ) : (
-                <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-4 flex items-center gap-3">
-                  <Lock size={16} className="text-texto/40 shrink-0" />
-                  <p className="text-sm text-texto/50">Seu professor ainda vai liberar a missão dessa aula.</p>
-                </div>
-              )}
-            </div>
           )}
 
           {!jaFeito && (
@@ -581,6 +553,82 @@ export default function AlunoTrilhaDetalhe() {
                   : projetoPendente ? 'Concluir última aula' : 'Concluir trilha'}
             </button>
           )}
+
+          {/* Barra Trabalhos fixa acima do dock no mobile; clique abre o trabalho */}
+          <BarraTrabalhos
+            fixed
+            sub={
+              trabalhoModal
+                ? (trabalhoModal.revelado
+                    ? (ehTrabalhoDaAula ? 'Missão dessa aula' : (entregaValida ? 'Entrega enviada' : 'Entrega pendente'))
+                    : 'Seu professor libera em breve')
+                : 'Ver trabalhos'
+            }
+          />
+        </div>
+      )}
+
+      {/* Modal / Sheet de Trabalhos ao clicar na barra */}
+      {trabalhosAberto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Trabalhos"
+          className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setTrabalhosAberto(false)}
+        >
+          <div
+            className="w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-[30px] sm:rounded-[28px] bg-[#0B0C2E] border border-white/15 p-5 sm:p-6 shadow-2xl"
+            style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-bold italic text-white">Trabalhos</h2>
+                <p className="text-xs text-texto/55 mt-0.5">
+                  {ehTrabalhoDaAula ? 'Missão desta aula' : 'Projeto da trilha'}
+                  {trabalhoModal?.prazo && (
+                    <span className={!trabalhoModal.revelado ? ' blur-[3px] select-none' : ''}>
+                      {' · '}Entrega até {formatarData(trabalhoModal.prazo)}
+                    </span>
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTrabalhosAberto(false)}
+                aria-label="Fechar trabalhos"
+                className="shrink-0 w-9 h-9 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 hover:text-white transition"
+              >
+                <XIcon size={16} />
+              </button>
+            </div>
+
+            <div className="mt-4">
+              {!trabalhoModal ? (
+                <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-5 text-center">
+                  <p className="text-sm text-texto/60">Nenhum trabalho publicado para esta aula ainda.</p>
+                </div>
+              ) : trabalhoModal.revelado ? (
+                <CardAtividade
+                  atividade={trabalhoModal}
+                  entrega={entregasPorAtividade[trabalhoModal.id]}
+                  alunoId={alunoId}
+                  onEnviar={(dados) => enviarEntrega(trabalhoModal, dados)}
+                />
+              ) : (
+                <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-5 flex items-center gap-3">
+                  <Lock size={16} className="text-texto/40 shrink-0" />
+                  <p className="text-sm text-texto/55">
+                    {ehTrabalhoDaAula
+                      ? 'Seu professor ainda vai liberar a missão dessa aula.'
+                      : 'Seu professor ainda vai liberar o projeto dessa trilha.'}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
@@ -597,7 +645,7 @@ export default function AlunoTrilhaDetalhe() {
           <p className="mt-1 text-sm text-texto/60 max-w-md mx-auto leading-relaxed">
             {!projeto.revelado
               ? 'Falta seu professor revelar o projeto dessa trilha pra você poder concluir.'
-              : 'Falta entregar o projeto dessa trilha — o formulário está logo acima, na seção "Trabalhos".'}
+              : 'Falta entregar o projeto dessa trilha — clique em "Trabalhos" para enviar.'}
           </p>
         </div>
       ) : blocosCompletos && !selecionado ? (

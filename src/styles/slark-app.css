@@ -82,6 +82,25 @@
 .slark-app[data-skin=ouro] .slark-live-option > span:first-child {
   color:rgb(var(--c-onbg));
 }
+.light .slark-app .slark-trabalhos-bar,
+.slark-app[data-skin=ouro] .slark-trabalhos-bar {
+  background:rgb(255 255 255 / .92); border-color:var(--app-line); box-shadow:0 12px 32px rgb(11 6 151 / .12);
+}
+.light .slark-app .slark-trabalhos-pill,
+.light .slark-app .slark-trabalhos-arrow,
+.slark-app[data-skin=ouro] .slark-trabalhos-pill,
+.slark-app[data-skin=ouro] .slark-trabalhos-arrow {
+  background:var(--app-panel); border-color:var(--app-line); color:rgb(var(--c-onbg));
+}
+.light .slark-app .slark-trabalhos-pill > span:first-child,
+.slark-app[data-skin=ouro] .slark-trabalhos-pill > span:first-child {
+  color:rgb(var(--c-onbg));
+}
+.slark-app[data-skin=noir] .slark-trabalhos-bar,
+.slark-app[data-skin=noir] .slark-trabalhos-pill,
+.slark-app[data-skin=noir] .slark-trabalhos-arrow {
+  background:#000; border-color:#363636; box-shadow:none;
+}
 .slark-app textarea { min-height:100px; }
 .slark-app :is(input,textarea)::placeholder { color:var(--app-muted); opacity:.8; }
 .slark-app :is(input,textarea,select):focus { outline:none; border-color:#0651c3; box-shadow:0 0 0 3px rgb(6 81 195 / .18); }
