@@ -128,6 +128,7 @@ export default function AlunoTrilhaDetalhe() {
 
   const [trilha, setTrilha] = useState(null)
   const [projeto, setProjeto] = useState(null)
+  const [atividadesTrilha, setAtividadesTrilha] = useState([])
   const [atividadesPorBloco, setAtividadesPorBloco] = useState({}) // bloco_id -> atividade
   const [entregasPorAtividade, setEntregasPorAtividade] = useState({}) // atividade_id -> entrega
   const [alunoId, setAlunoId] = useState(null)
@@ -137,6 +138,7 @@ export default function AlunoTrilhaDetalhe() {
   const [mostrarPrep, setMostrarPrep] = useState(false)
   const [mostrarTodas, setMostrarTodas] = useState(false)
   const [trabalhosAberto, setTrabalhosAberto] = useState(false)
+  const [verTodosNoModal, setVerTodosNoModal] = useState(false)
   const [carregando, setCarregando] = useState(true)
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
@@ -162,6 +164,7 @@ export default function AlunoTrilhaDetalhe() {
         const { data: atividadesData } = await supabase
           .from('atividades').select('*').eq('trilha_id', id).order('criada_em', { ascending: false })
         const todasAtividades = atividadesData || []
+        setAtividadesTrilha(todasAtividades)
         const projetoAtual = todasAtividades.find((a) => !a.bloco_id) || null
         setProjeto(projetoAtual)
 
@@ -197,6 +200,7 @@ export default function AlunoTrilhaDetalhe() {
 
   useEffect(() => {
     setTrabalhosAberto(false)
+    setVerTodosNoModal(false)
   }, [selecionado?.bloco?.id])
 
   useEffect(() => {
@@ -316,10 +320,38 @@ export default function AlunoTrilhaDetalhe() {
   const tituloAula = primeiraLinha.trim() && primeiraLinha.trim().length <= 70 ? primeiraLinha.trim() : null
   const corpoAula = tituloAula ? textoAula.slice(quebraTexto + 1).trim() : textoAula
 
-  const trabalhoModal = selecionado ? (atividadeDaAula || projeto) : projeto
-  const ehTrabalhoDaAula = Boolean(selecionado && atividadeDaAula)
+  const ordemBloco = new Map(trilha.blocos.map((b, i) => [b.id, i]))
+  const trabalhosDaTrilha = [...atividadesTrilha]
+    .sort((a, b) => {
+      const ia = a.bloco_id ? (ordemBloco.get(a.bloco_id) ?? 999) : -1
+      const ib = b.bloco_id ? (ordemBloco.get(b.bloco_id) ?? 999) : -1
+      return ia - ib
+    })
+    .map((atividade) => {
+      if (!atividade.bloco_id) {
+        return { atividade, origem: 'Projeto da trilha' }
+      }
+      const idx = ordemBloco.get(atividade.bloco_id)
+      const bloco = idx != null ? trilha.blocos[idx] : null
+      const origem = bloco
+        ? (ehIntroducao(bloco) ? 'Introdução' : `Aula ${numeroAula(trilha.blocos, idx)}`)
+        : 'Missão de aula'
+      return { atividade, origem }
+    })
 
-  function BarraTrabalhos({ sub, fixed = false, className = '' }) {
+  const mostrandoTodosNoModal = !selecionado || verTodosNoModal
+  const itensModal = mostrandoTodosNoModal
+    ? trabalhosDaTrilha
+    : (atividadeDaAula
+        ? [{ atividade: atividadeDaAula, origem: ehIntroducao(selecionado.bloco) ? 'Introdução' : `Aula ${numeroAula(trilha.blocos, selecionado.i)}` }]
+        : [])
+
+  function abrirTrabalhos(mostrarTodos = false) {
+    setVerTodosNoModal(mostrarTodos)
+    setTrabalhosAberto(true)
+  }
+
+  function BarraTrabalhos({ sub, fixed = false, className = '', mostrarTodos = false }) {
     return (
       <div
         className={fixed ? 'fixed left-4 right-4 z-40 sm:static sm:mt-6' : className}
@@ -327,7 +359,7 @@ export default function AlunoTrilhaDetalhe() {
       >
         <button
           type="button"
-          onClick={() => setTrabalhosAberto(true)}
+          onClick={() => abrirTrabalhos(mostrarTodos)}
           className="slark-trabalhos-bar group w-full rounded-full bg-[#141634]/92 backdrop-blur-xl border border-white/15 p-1 flex items-center gap-1.5 shadow-[0_14px_34px_rgba(0,0,20,0.55)] active:scale-[0.99] transition text-left"
         >
           <span className="slark-trabalhos-pill flex-1 h-12 sm:h-14 rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-6 flex items-center justify-center sm:justify-between">
@@ -395,64 +427,101 @@ export default function AlunoTrilhaDetalhe() {
             </div>
           </div>
 
-          {/* Barra Trabalhos: abre o trabalho ao clicar */}
+          {/* Barra Trabalhos: clicando abre TODOS os trabalhos desta trilha */}
           <BarraTrabalhos
             className="mt-4"
+            mostrarTodos
             sub={
-              projeto
-                ? (projeto.revelado ? (entregaValida ? 'Entrega enviada' : 'Entrega pendente') : 'Seu professor libera em breve')
-                : 'Ver trabalhos da trilha'
+              trabalhosDaTrilha.length > 0
+                ? `${trabalhosDaTrilha.length} trabalho${trabalhosDaTrilha.length === 1 ? '' : 's'} nesta trilha`
+                : 'Nenhum trabalho publicado ainda'
             }
           />
 
-          {/* Aulas em botões circulares (1, 2, 3, …) + barra de progresso */}
+          {/* Aulas em cápsula agrupada (1, 2, 3) + botão (…) + barra de progresso */}
           <div className="mt-4 sm:mt-7">
             <h2 className="hidden sm:block text-lg font-bold text-white">Aulas</h2>
             {trilha.blocos.length === 0 ? (
               <p className="mt-3 text-sm text-texto/45">Essa trilha ainda não tem aulas publicadas.</p>
             ) : (
-              <div className="mt-2 sm:mt-3 flex items-center gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-4 sm:overflow-visible">
-                {aulasVisiveis.map((b) => {
-                  const i = trilha.blocos.indexOf(b)
-                  const feito = progresso.has(b.id)
-                  return (
+              <>
+                {/* Mobile: cápsula agrupando 1, 2, 3 + cápsula … ao lado */}
+                <div className="mt-2 flex items-center gap-2 sm:hidden">
+                  <div className="slark-trabalhos-bar flex items-center gap-1.5 rounded-full bg-[#141634]/92 border border-white/15 p-1 overflow-x-auto max-w-full">
+                    {aulasVisiveis.map((b) => {
+                      const i = trilha.blocos.indexOf(b)
+                      const feito = progresso.has(b.id)
+                      return (
+                        <button
+                          key={b.id}
+                          onClick={() => setSelecionado({ bloco: b, i })}
+                          className={`relative shrink-0 w-14 h-14 rounded-full border flex items-center justify-center transition active:scale-95 ${feito ? 'bg-[#36395E]/90 border-[#3FD08A]/45' : 'slark-trabalhos-pill bg-[#2B2D4A]/90 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'}`}
+                        >
+                          {feito && <CheckCircle2 size={12} className="absolute top-1 right-1 text-[#3FD08A]" />}
+                          {ehIntroducao(b) ? (
+                            <Hand size={22} className="text-[#F5C451]" />
+                          ) : (
+                            <span className="text-xl font-medium italic text-white leading-none">{numeroAula(trilha.blocos, i)}</span>
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {temMais && (
                     <button
-                      key={b.id}
-                      onClick={() => setSelecionado({ bloco: b, i })}
-                      className={`relative shrink-0 w-14 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border flex flex-col items-center justify-center sm:justify-between sm:p-4 transition active:scale-95 ${feito ? 'bg-[#36395E]/90 border-[#3FD08A]/45' : 'bg-[#2B2D4A]/85 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'} hover:bg-white/[0.14]`}
+                      onClick={() => setMostrarTodas(true)}
+                      aria-label="Ver todas as aulas"
+                      className="slark-trabalhos-pill shrink-0 flex-1 min-w-[72px] h-[64px] rounded-full bg-[#2B2D4A]/90 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center active:scale-95 transition"
                     >
-                      {feito && <CheckCircle2 size={12} className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 text-[#3FD08A]" />}
-                      <ArrowUpLeft size={16} className="hidden sm:block text-white/40 self-start" />
-                      {ehIntroducao(b) ? (
-                        <Hand size={22} className="sm:w-10 sm:h-10 text-[#F5C451]" />
-                      ) : (
-                        <span className="text-xl sm:text-6xl font-semibold sm:font-bold text-white leading-none">{numeroAula(trilha.blocos, i)}</span>
-                      )}
+                      <span className="text-2xl font-semibold text-white leading-none tracking-widest">…</span>
                     </button>
-                  )
-                })}
-                {temMais && (
-                  <button
-                    onClick={() => setMostrarTodas(true)}
-                    aria-label="Ver todas as aulas"
-                    className="shrink-0 w-16 h-14 sm:w-auto sm:h-40 rounded-full sm:rounded-[24px] border bg-[#2B2D4A]/85 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-white/[0.14] transition flex items-center justify-center"
-                  >
-                    <span className="text-2xl sm:text-6xl font-semibold sm:font-bold text-white leading-none tracking-widest">…</span>
-                  </button>
-                )}
-              </div>
+                  )}
+                </div>
+
+                {/* Desktop: grade completa */}
+                <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-3">
+                  {aulasVisiveis.map((b) => {
+                    const i = trilha.blocos.indexOf(b)
+                    const feito = progresso.has(b.id)
+                    return (
+                      <button
+                        key={b.id}
+                        onClick={() => setSelecionado({ bloco: b, i })}
+                        className={`relative h-40 rounded-[24px] border flex flex-col items-center justify-between p-4 transition active:scale-95 ${feito ? 'bg-[#36395E]/90 border-[#3FD08A]/45' : 'bg-[#2B2D4A]/85 border-white/15'} hover:bg-white/[0.14]`}
+                      >
+                        {feito && <CheckCircle2 size={13} className="absolute top-2.5 right-2.5 text-[#3FD08A]" />}
+                        <ArrowUpLeft size={16} className="text-white/40 self-start" />
+                        {ehIntroducao(b) ? (
+                          <Hand size={36} className="text-[#F5C451]" />
+                        ) : (
+                          <span className="text-6xl font-bold text-white leading-none">{numeroAula(trilha.blocos, i)}</span>
+                        )}
+                      </button>
+                    )
+                  })}
+                  {temMais && (
+                    <button
+                      onClick={() => setMostrarTodas(true)}
+                      aria-label="Ver todas as aulas"
+                      className="h-40 rounded-[24px] border bg-[#2B2D4A]/85 border-white/15 hover:bg-white/[0.14] transition flex items-center justify-center"
+                    >
+                      <span className="text-6xl font-bold text-white leading-none tracking-widest">…</span>
+                    </button>
+                  )}
+                </div>
+              </>
             )}
 
-            {/* Barra de progresso logo abaixo dos círculos */}
-            <div className="mt-2 sm:mt-5">
+            {/* Barra de progresso contornada logo abaixo dos círculos */}
+            <div className="mt-3 sm:mt-5">
               <div className="hidden sm:flex items-center justify-between text-xs text-texto/50 mb-2">
                 <span>Seu progresso</span>
                 <span className="text-white font-semibold">{percentualTrilha}%</span>
               </div>
-              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div className="w-1/2 sm:w-full h-2.5 sm:h-1.5 rounded-full border border-white/25 sm:border-0 bg-transparent sm:bg-white/10 overflow-hidden p-[1px] sm:p-0">
                 <div
-                  className="h-full rounded-full transition-all"
-                  style={{ width: `${Math.max(percentualTrilha, 4)}%`, background: 'linear-gradient(to right, #0651C3, #5B4CFF)' }}
+                  className="h-full rounded-full transition-all bg-[#4B4E73] sm:bg-gradient-to-r sm:from-[#0651C3] sm:to-[#5B4CFF]"
+                  style={{ width: `${Math.max(percentualTrilha, 14)}%` }}
                 />
               </div>
             </div>
@@ -554,14 +623,12 @@ export default function AlunoTrilhaDetalhe() {
             </button>
           )}
 
-          {/* Barra Trabalhos fixa acima do dock no mobile; clique abre o trabalho */}
+          {/* Barra Trabalhos fixa acima do dock no mobile; clique abre o trabalho da aula */}
           <BarraTrabalhos
             fixed
             sub={
-              trabalhoModal
-                ? (trabalhoModal.revelado
-                    ? (ehTrabalhoDaAula ? 'Missão dessa aula' : (entregaValida ? 'Entrega enviada' : 'Entrega pendente'))
-                    : 'Seu professor libera em breve')
+              atividadeDaAula
+                ? (atividadeDaAula.revelado ? 'Missão dessa aula' : 'Seu professor libera em breve')
                 : 'Ver trabalhos'
             }
           />
@@ -587,12 +654,9 @@ export default function AlunoTrilhaDetalhe() {
               <div>
                 <h2 className="text-xl font-bold italic text-white">Trabalhos</h2>
                 <p className="text-xs text-texto/55 mt-0.5">
-                  {ehTrabalhoDaAula ? 'Missão desta aula' : 'Projeto da trilha'}
-                  {trabalhoModal?.prazo && (
-                    <span className={!trabalhoModal.revelado ? ' blur-[3px] select-none' : ''}>
-                      {' · '}Entrega até {formatarData(trabalhoModal.prazo)}
-                    </span>
-                  )}
+                  {mostrandoTodosNoModal
+                    ? `${trabalhosDaTrilha.length} trabalho${trabalhosDaTrilha.length === 1 ? '' : 's'} nesta trilha`
+                    : (ehIntroducao(selecionado.bloco) ? 'Missão da Introdução' : `Missão da Aula ${numeroAula(trilha.blocos, selecionado.i)}`)}
                 </p>
               </div>
               <button
@@ -605,27 +669,66 @@ export default function AlunoTrilhaDetalhe() {
               </button>
             </div>
 
-            <div className="mt-4">
-              {!trabalhoModal ? (
+            <div className="mt-4 space-y-4">
+              {itensModal.length === 0 ? (
                 <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-5 text-center">
-                  <p className="text-sm text-texto/60">Nenhum trabalho publicado para esta aula ainda.</p>
-                </div>
-              ) : trabalhoModal.revelado ? (
-                <CardAtividade
-                  atividade={trabalhoModal}
-                  entrega={entregasPorAtividade[trabalhoModal.id]}
-                  alunoId={alunoId}
-                  onEnviar={(dados) => enviarEntrega(trabalhoModal, dados)}
-                />
-              ) : (
-                <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-5 flex items-center gap-3">
-                  <Lock size={16} className="text-texto/40 shrink-0" />
-                  <p className="text-sm text-texto/55">
-                    {ehTrabalhoDaAula
-                      ? 'Seu professor ainda vai liberar a missão dessa aula.'
-                      : 'Seu professor ainda vai liberar o projeto dessa trilha.'}
+                  <p className="text-sm text-texto/60">
+                    {mostrandoTodosNoModal
+                      ? 'Nenhum trabalho publicado nesta trilha ainda.'
+                      : 'Nenhum trabalho específico para esta aula ainda.'}
                   </p>
+                  {!mostrandoTodosNoModal && trabalhosDaTrilha.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setVerTodosNoModal(true)}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#2B2D4A]/90 border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15 transition"
+                    >
+                      Ver todos os {trabalhosDaTrilha.length} trabalhos da trilha <ArrowRight size={13} />
+                    </button>
+                  )}
                 </div>
+              ) : (
+                itensModal.map(({ atividade, origem }) => (
+                  <div key={atividade.id} className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 px-1">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[11px] font-medium text-white/85">
+                        {origem}
+                      </span>
+                      {atividade.prazo && (
+                        <span className={`text-[11px] text-texto/50 ${!atividade.revelado ? 'blur-[3px] select-none' : ''}`}>
+                          Entrega até {formatarData(atividade.prazo)}
+                        </span>
+                      )}
+                    </div>
+                    {atividade.revelado ? (
+                      <CardAtividade
+                        atividade={atividade}
+                        entrega={entregasPorAtividade[atividade.id]}
+                        alunoId={alunoId}
+                        onEnviar={(dados) => enviarEntrega(atividade, dados)}
+                      />
+                    ) : (
+                      <div className="rounded-[22px] bg-white/[0.04] border border-white/10 p-4 flex items-center gap-3">
+                        <Lock size={16} className="text-texto/40 shrink-0" />
+                        <p className="text-sm text-texto/55">
+                          {atividade.bloco_id
+                            ? `Seu professor ainda vai liberar a missão (${origem}).`
+                            : 'Seu professor ainda vai liberar o projeto dessa trilha.'}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+
+              {!mostrandoTodosNoModal && trabalhosDaTrilha.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setVerTodosNoModal(true)}
+                  className="w-full rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] py-2.5 text-xs font-medium text-white/80 transition"
+                >
+                  Ver todos os trabalhos desta trilha ({trabalhosDaTrilha.length})
+                </button>
               )}
             </div>
           </div>
