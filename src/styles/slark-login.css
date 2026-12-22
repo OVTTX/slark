@@ -1,29 +1,167 @@
-.slark-login { --c-onbg:255 255 255; color-scheme:dark; background:#000026; font-family:'Plus Jakarta Sans',sans-serif; -webkit-font-smoothing:antialiased; }
-.slark-login .login-universe { position:absolute; inset:0; overflow:hidden; background:radial-gradient(ellipse at 15% 100%,#0b0697aa,transparent 65%),linear-gradient(145deg,#000026 15%,#030240 70%,#0b0697); }
-.login-orbit { position:absolute; width:850px; height:460px; border:1px solid #ffffff20; border-radius:50%; left:-280px; top:30%; transform:rotate(-32deg); }
-.login-orbit.orbit-two { width:660px; height:350px; left:-190px; top:38%; }
-.login-orbit.orbit-three { width:440px; height:230px; left:-90px; top:46%; border-color:#0651c399; }
-.login-planet { position:absolute; border:1px solid #ffffff70; border-radius:50%; background:#0b0697; }
-.planet-one { width:20px; height:20px; left:16%; top:34%; box-shadow:0 0 30px #0651c370; }
-.planet-two { width:9px; height:9px; left:35%; top:56%; background:#fff; }
-.slark-login .login-split { max-width:1600px; margin:auto; }
-.slark-login .login-story { position:relative; padding-bottom:80px; }
-.slark-login .login-kicker { font-size:10px; font-weight:500; letter-spacing:.15em; color:#b9c7e9; margin-bottom:24px; }
-.slark-login .login-story h1 { font-size:clamp(3.5rem,5.5vw,6rem); font-weight:300; letter-spacing:-.065em; line-height:1.08; }
-.slark-login .login-story-copy { margin-top:24px; font-size:14px; line-height:1.9; font-weight:300; color:#c4cbe2; }
-.slark-login .login-panel { margin:24px; border:1px solid #ffffff24; border-radius:32px; background:linear-gradient(145deg,#ffffff0b,#ffffff04); backdrop-filter:blur(24px); box-shadow:inset 0 1px 0 #ffffff12,0 20px 80px #00002625; gap:80px; }
-.slark-login .login-brand { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
-.slark-login .login-brand>span { font-size:12px; color:#c4cbe2; letter-spacing:.12em; }
-.slark-login :is(input) { background:#00002660; border:1px solid #ffffff30; border-radius:18px; font-size:16px; color:#fff; min-height:56px; }
-.slark-login input::placeholder { color:#a9b4d4; }
-.slark-login input:focus { outline:none; border-color:#8cb7ff; box-shadow:0 0 0 3px #0651c340; background:#00002680; }
-.slark-login button[type=submit] { background:#0651c3; border:1px solid #ffffff20; color:#fff; box-shadow:0 6px 24px #0651c330; }
-.slark-login button[type=submit]:hover { background:#1764d9; }
-.slark-login :is(button,a):focus-visible { outline:2px solid #8cb7ff; outline-offset:5px; }
-.slark-login .login-panel .font-mono { font-family:inherit; font-weight:500; letter-spacing:-.04em; }
-@media(max-width:1023px) {
-  .slark-login .login-panel { margin:16px; min-height:calc(100svh - 32px); padding:32px 24px; }
-  .slark-login .login-orbit { top:10%; opacity:.55; }
-  .slark-login .login-brand svg { width:min(220px,70vw); }
+.slark-login {
+  --c-onbg: 255 255 255;
+  color-scheme: dark;
+  background: #021244;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 767px) { .slark-login * { animation:none!important; transition:none!important; } }
+
+/* Fundo em azul cobalto profundo com feixe diagonal azul-celeste/branco */
+.slark-login .login-universe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 95% 55% at 88% 12%, #0d45c6 0%, transparent 62%),
+    radial-gradient(ellipse 80% 50% at 15% 6%, #031e6d 0%, transparent 65%),
+    radial-gradient(ellipse 90% 45% at 50% 102%, #010b2e 15%, transparent 72%),
+    linear-gradient(175deg, #031d67 0%, #052882 38%, #041d63 72%, #020c33 100%);
+}
+
+.slark-login .login-beam {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 53%;
+  transform-origin: center;
+}
+
+/* Halo azul vivo largo atrás do feixe */
+.slark-login .login-beam-glow {
+  width: 190vmax;
+  height: 460px;
+  transform: translate(-54%, -46%) rotate(-50deg);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(24, 128, 255, 0.28) 28%,
+    rgba(116, 209, 255, 0.65) 50%,
+    rgba(8, 30, 108, 0.72) 72%,
+    transparent 100%
+  );
+  filter: blur(54px);
+}
+
+/* Núcleo luminoso diagonal que atravessa a parte inferior esquerda do cartão */
+.slark-login .login-beam-core {
+  width: 170vmax;
+  height: 220px;
+  transform: translate(-57%, -44%) rotate(-50deg);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(102, 200, 255, 0.48) 26%,
+    rgba(222, 246, 255, 0.94) 50%,
+    rgba(52, 162, 255, 0.4) 68%,
+    transparent 100%
+  );
+  filter: blur(34px);
+}
+
+/* Contraste azul escuro imediatamente à direita do feixe (cria o recorte dramático) */
+.slark-login .login-beam-edge {
+  width: 170vmax;
+  height: 260px;
+  transform: translate(-41%, -38%) rotate(-50deg);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(3, 18, 72, 0.88) 45%,
+    rgba(6, 36, 124, 0.55) 75%,
+    transparent 100%
+  );
+  filter: blur(36px);
+}
+
+/* Cartão de vidro translúcido central */
+.slark-login .login-glass-card {
+  min-height: clamp(390px, 53svh, 490px);
+  border-radius: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: linear-gradient(
+    160deg,
+    rgba(6, 26, 86, 0.44) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(4, 20, 74, 0.28) 100%
+  );
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 24px 70px rgba(0, 10, 46, 0.42);
+}
+
+.slark-login .login-field-label {
+  color: #04153f;
+  text-shadow: 0 1px 12px rgba(220, 245, 255, 0.55);
+}
+
+.slark-login .login-card-link {
+  color: #04153f;
+  text-shadow: 0 1px 10px rgba(220, 245, 255, 0.45);
+}
+.slark-login .login-card-link:hover {
+  opacity: 0.78;
+}
+
+.slark-login input.login-pill-input {
+  background: rgba(32, 54, 96, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 16px;
+  min-height: 54px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.slark-login input.login-pill-input::placeholder {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.slark-login input.login-pill-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(22, 42, 82, 0.78);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.slark-login button.login-submit-circle {
+  background: #ffffff;
+  color: #04153f;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 12, 52, 0.32);
+}
+
+.slark-login button.login-submit-circle:hover {
+  background: #f1f7ff;
+  transform: scale(1.03);
+}
+
+.slark-login :is(button, a):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .slark-login .login-beam-core {
+    height: 280px;
+    transform: translate(-55%, -42%) rotate(-46deg);
+  }
+  .slark-login .login-beam-glow {
+    height: 540px;
+    transform: translate(-52%, -44%) rotate(-46deg);
+  }
+  .slark-login .login-beam-edge {
+    height: 320px;
+    transform: translate(-40%, -37%) rotate(-46deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .slark-login * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

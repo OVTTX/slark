@@ -10,30 +10,49 @@ import '../styles/slark-login.css'
 
 const EMAIL_DEMO_SUFIXO = '@slarkdemo.com.br'
 
-// Fundo em degradê nas cores da marca (profundo → azul → quase-branco), com um
-// feixe curvo mais claro cruzando a tela — mesma linguagem visual do mockup.
-// Fica dentro do cartão arredondado (glassmorphism retangular) que envolve a tela toda.
+// Fundo azul profundo com feixe diagonal luminoso cruzando o cartão de vidro —
+// mesma linguagem visual do novo mockup de login.
 function FundoLogin() {
-  return <div className="login-universe" aria-hidden="true"><div className="login-orbit orbit-one" /><div className="login-orbit orbit-two" /><div className="login-orbit orbit-three" /><span className="login-planet planet-one" /><span className="login-planet planet-two" /></div>
+  return (
+    <div className="login-universe" aria-hidden="true">
+      <div className="login-beam login-beam-glow" />
+      <div className="login-beam login-beam-core" />
+      <div className="login-beam login-beam-edge" />
+    </div>
+  )
 }
 
-// Input em formato de pílula + botão circular de enviar, no mesmo estilo "vidro"
-// da referência visual — usado em cada etapa de um único campo.
-function CampoComBotao({ tipo = 'text', valor, onChange, placeholder, carregando, autoFocus }) {
+// Input em pílula escura fosca + botão circular branco com seta escura.
+function CampoComBotao({ tipo = 'text', label, valor, onChange, placeholder, carregando, autoFocus }) {
   return (
-    <div className="mt-5 flex items-center gap-3">
-      <input
-        aria-label={tipo === 'email' ? 'Seu e-mail' : 'Sua senha'} autoComplete={tipo === 'email' ? 'email' : 'current-password'}
-        type={tipo} required autoFocus={autoFocus} value={valor} onChange={onChange}
-        placeholder={placeholder}
-        className="flex-1 min-w-0 h-16 px-7 text-lg rounded-full bg-white/25 backdrop-blur-md border border-white/30 text-white placeholder:text-white/70 focus:outline-none focus:bg-white/35 focus:border-white/50 transition"
-      />
-      <button
-        type="submit" disabled={carregando} aria-label="Continuar" aria-busy={carregando}
-        className="shrink-0 w-16 h-16 rounded-full bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/35 transition disabled:opacity-60"
-      >
-        {carregando ? <Loader2 size={24} className="animate-spin" /> : <ArrowRight size={24} />}
-      </button>
+    <div className="mt-2">
+      {label && (
+        <label className="login-field-label block text-xs font-bold tracking-tight mb-2 pl-1">
+          {label}
+        </label>
+      )}
+      <div className="flex items-center gap-2.5">
+        <input
+          aria-label={tipo === 'email' ? 'Seu e-mail' : 'Sua senha'}
+          autoComplete={tipo === 'email' ? 'email' : 'current-password'}
+          type={tipo}
+          required
+          autoFocus={autoFocus}
+          value={valor}
+          onChange={onChange}
+          placeholder={placeholder}
+          className="login-pill-input flex-1 min-w-0 h-14 px-5 text-[15px] rounded-full transition"
+        />
+        <button
+          type="submit"
+          disabled={carregando}
+          aria-label="Continuar"
+          aria-busy={carregando}
+          className="login-submit-circle shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition disabled:opacity-60 active:scale-95"
+        >
+          {carregando ? <Loader2 size={22} className="animate-spin" /> : <ArrowRight size={22} strokeWidth={2.2} />}
+        </button>
+      </div>
     </div>
   )
 }
@@ -54,7 +73,7 @@ export default function Login() {
   // <body> pra escuro enquanto essa tela estiver montada, e devolve ao sair.
   useEffect(() => {
     const anterior = document.body.style.background
-    document.body.style.background = '#03002E'
+    document.body.style.background = '#021244'
     return () => { document.body.style.background = anterior }
   }, [])
 
@@ -165,99 +184,175 @@ export default function Login() {
   }
 
   return (
-    <div className="slark-login min-h-screen w-full relative font-display overflow-hidden text-[#FFFFFF]" style={{ '--c-onbg': '255 255 255' }}>
+    <div className="slark-login min-h-[100svh] w-full relative font-display overflow-hidden text-[#FFFFFF]" style={{ '--c-onbg': '255 255 255' }}>
       <FundoLogin />
 
-      <div className="login-split relative z-10 min-h-screen flex flex-col lg:flex-row">
-        {/* Coluna esquerda: chamada de marca (some em telas pequenas), sobre o degradê cru */}
-        <div className="login-story hidden lg:flex w-1/2 flex-col justify-end p-16">
-          <p className="login-kicker">SLARK EDUCAÇÃO</p>
-          <h1 className="text-5xl xl:text-6xl font-light text-white leading-[1.05] tracking-tight">
-            Cada mente<br />é um <strong className="font-bold italic">universo.</strong>
-          </h1>
-          <p className="login-story-copy">Diferentes caminhos. Novas conexões.<br />Um espaço para evoluir juntos.</p>
-        </div>
+      <div className="relative z-10 min-h-[100svh] w-full max-w-[420px] mx-auto px-6 pt-12 sm:pt-14 pb-8 flex flex-col justify-between">
+        {/* Topo: Conheça a SLARK */}
+        <Link to="/" aria-label="Voltar ao início da Slark" className="login-header-brand block group">
+          <span className="block text-[2.55rem] sm:text-[2.85rem] font-semibold tracking-[-0.045em] leading-[0.95] text-white/80 group-hover:text-white transition">
+            Conheça a
+          </span>
+          <LogoSlark className="w-[248px] sm:w-[276px] h-auto text-white mt-2" />
+        </Link>
 
-        {/* Coluna direita: painel retangular em glassmorphism — a "divisória" entre as duas metades */}
-        <div className="login-panel flex-1 flex flex-col justify-between p-8 sm:p-12 lg:p-16">
+        {/* Cartão central translúcido */}
+        <div className="login-glass-card my-6 flex flex-col justify-between p-6 sm:p-8">
           <div>
-            <p className="login-kicker">BEM-VINDO AO SEU UNIVERSO</p>
-            <div className="login-brand"><LogoSlark className="w-56 h-auto" /><span>Educação</span></div>
+            {etapa === 'email' && (
+              <>
+                <h1 className="text-[1.75rem] sm:text-[1.95rem] font-bold italic text-white tracking-[-0.03em] leading-tight">
+                  Faça Log-in
+                </h1>
+                <p className="mt-2.5 text-[15px] text-white/85 font-light leading-snug max-w-[26ch]">
+                  Digite seu e-mail de acesso para continuar
+                </p>
+              </>
+            )}
+
+            {etapa === 'senha' && (
+              <>
+                <h1 className="text-[1.75rem] sm:text-[1.95rem] font-bold italic text-white tracking-[-0.03em] leading-tight">
+                  Digite sua senha
+                </h1>
+                <p className="mt-2.5 text-[14px] text-white/85 font-light truncate">
+                  {email}
+                </p>
+              </>
+            )}
+
+            {etapa === 'criar_senha' && (
+              <>
+                <h1 className="text-[1.65rem] sm:text-[1.85rem] font-bold italic text-white tracking-[-0.03em] leading-tight">
+                  Olá{nomeConvite ? `, ${nomeConvite.split(' ')[0]}` : ''}!
+                </h1>
+                <p className="mt-2.5 text-[15px] text-white/85 font-light leading-snug">
+                  Crie uma senha para ativar seu acesso
+                </p>
+              </>
+            )}
           </div>
 
-          <div className="w-full max-w-lg lg:ml-auto">
-          {!preparandoAcesso && !sessao && etapa === 'email' && (
-            <>
-              <p className="font-mono text-2xl sm:text-3xl font-medium text-white/90">Entre no seu espaço</p>
+          <div className="mt-12">
+            {!preparandoAcesso && !sessao && etapa === 'email' && (
               <form onSubmit={continuarComEmail}>
                 <CampoComBotao
-                  tipo="email" valor={email} onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seuemail@slark.com" carregando={carregando} autoFocus
+                  tipo="email"
+                  label="E-mail"
+                  valor={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="seuemail@slark.com"
+                  carregando={carregando}
+                  autoFocus
                 />
               </form>
-            </>
-          )}
+            )}
 
-          {!preparandoAcesso && !sessao && etapa === 'senha' && (
-            <>
-              <p className="font-mono text-2xl sm:text-3xl font-medium text-white/90 truncate">{email}</p>
+            {!preparandoAcesso && !sessao && etapa === 'senha' && (
               <form onSubmit={entrarComSenha}>
                 <CampoComBotao
-                  tipo="password" valor={senha} onChange={(e) => setSenha(e.target.value)}
-                  placeholder="Sua Senha" carregando={carregando} autoFocus
+                  tipo="password"
+                  label="Senha"
+                  valor={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                  placeholder="Sua senha"
+                  carregando={carregando}
+                  autoFocus
                 />
-                <div className="mt-3 flex items-center justify-between text-sm px-1">
-                  <button type="button" onClick={voltar} className="text-white/70 hover:text-white transition">Trocar e-mail</button>
-                  <button type="button" onClick={esqueciSenha} className="text-white/90 hover:text-white hover:underline transition">Esqueci minha senha</button>
+                <div className="mt-3.5 flex items-center justify-between gap-2 text-xs">
+                  <button type="button" onClick={voltar} className="rounded-full bg-[#04153F]/60 border border-white/15 px-3 py-1.5 text-white/90 hover:bg-[#04153F]/80 transition">
+                    Trocar e-mail
+                  </button>
+                  <button type="button" onClick={esqueciSenha} className="rounded-full bg-[#04153F]/60 border border-white/15 px-3 py-1.5 text-white/95 hover:bg-[#04153F]/80 transition">
+                    Esqueci minha senha
+                  </button>
                 </div>
               </form>
-            </>
-          )}
+            )}
 
-          {!preparandoAcesso && !sessao && etapa === 'criar_senha' && (
-            <>
-              <p className="font-mono text-2xl sm:text-3xl font-medium text-white/90">
-                Olá{nomeConvite ? `, ${nomeConvite.split(' ')[0]}` : ''}! Crie sua senha
-              </p>
-              <form onSubmit={criarSenha} className="mt-4 space-y-3">
+            {!preparandoAcesso && !sessao && etapa === 'criar_senha' && (
+              <form onSubmit={criarSenha} className="space-y-3">
                 <input
-                  type="password" required autoFocus value={senha} onChange={(e) => setSenha(e.target.value)}
+                  type="password"
+                  required
+                  autoFocus
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
                   placeholder="Mínimo 6 caracteres"
-                  className="w-full h-14 px-6 rounded-full bg-white/25 backdrop-blur-md border border-white/30 text-white placeholder:text-white/70 focus:outline-none focus:bg-white/35 focus:border-white/50 transition"
+                  className="login-pill-input w-full h-14 px-5 rounded-full text-[15px] transition"
                 />
                 <input
-                  type="password" required value={confirmarSenha} onChange={(e) => setConfirmarSenha(e.target.value)}
+                  type="password"
+                  required
+                  value={confirmarSenha}
+                  onChange={(e) => setConfirmarSenha(e.target.value)}
                   placeholder="Repita a senha"
-                  className="w-full h-14 px-6 rounded-full bg-white/25 backdrop-blur-md border border-white/30 text-white placeholder:text-white/70 focus:outline-none focus:bg-white/35 focus:border-white/50 transition"
+                  className="login-pill-input w-full h-14 px-5 rounded-full text-[15px] transition"
                 />
                 <button
-                  type="submit" disabled={carregando}
-                  className="w-full h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold hover:bg-white/35 transition disabled:opacity-60 flex items-center justify-center gap-2"
+                  type="submit"
+                  disabled={carregando}
+                  className="login-submit-circle w-full h-14 rounded-full font-semibold text-sm transition disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {carregando ? <Loader2 size={18} className="animate-spin" /> : <CheckCircle2 size={18} />}
                   {carregando ? 'Criando…' : 'Criar senha e entrar'}
                 </button>
-                <button type="button" onClick={voltar} className="w-full text-sm text-white/70 hover:text-white transition">
+                <button type="button" onClick={voltar} className="w-full rounded-full bg-[#04153F]/60 border border-white/15 py-2 text-xs text-white/90 hover:bg-[#04153F]/80 transition">
                   Trocar e-mail
                 </button>
               </form>
-            </>
-          )}
+            )}
 
-          {preparandoAcesso && <SlarkLoading compact />}
-          {erroAuth && !preparandoAcesso && <div className="space-y-4"><p role="alert" className="text-sm leading-relaxed text-white/90">{erroAuth}</p><button type="button" onClick={() => { setErro(''); tentarNovamente() }} className="rounded-full border border-white/30 px-5 py-3 text-sm text-white">Tentar carregar novamente</button><button type="button" onClick={sair} className="ml-4 text-sm text-white/80 underline underline-offset-4">Voltar ao login</button></div>}
-          {erro && !erroAuth && <p role="alert" className="mt-3 text-sm text-white bg-red-500/25 backdrop-blur-md border border-red-200/30 px-4 py-3 rounded-2xl">{erro}</p>}
-          {aviso && <p role="status" className="mt-3 text-sm text-white bg-[#3FD08A]/25 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl">{aviso}</p>}
+            {preparandoAcesso && <SlarkLoading compact />}
+            {erroAuth && !preparandoAcesso && (
+              <div className="space-y-3">
+                <p role="alert" className="text-xs sm:text-sm leading-relaxed text-white bg-[#04143D]/70 border border-white/20 px-4 py-3 rounded-2xl">
+                  {erroAuth}
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => { setErro(''); tentarNovamente() }}
+                    className="rounded-full bg-white text-[#04143D] font-semibold px-4 py-2.5 text-xs"
+                  >
+                    Tentar novamente
+                  </button>
+                  <button type="button" onClick={sair} className="login-card-link text-xs underline underline-offset-4">
+                    Voltar ao login
+                  </button>
+                </div>
+              </div>
+            )}
+            {erro && !erroAuth && (
+              <p role="alert" className="mt-3 text-xs sm:text-sm text-white bg-[#7A1828]/85 backdrop-blur-md border border-red-200/30 px-4 py-3 rounded-2xl">
+                {erro}
+              </p>
+            )}
+            {aviso && (
+              <p role="status" className="mt-3 text-xs sm:text-sm text-white bg-[#0B4A34]/85 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl">
+                {aviso}
+              </p>
+            )}
+          </div>
+        </div>
 
-          <Link to="/" className="mt-5 inline-block text-sm text-white/80 hover:text-white">← Voltar ao início</Link>
-          <p className="mt-4 text-sm text-white/80">
+        {/* Rodapé: slogan e contato */}
+        <footer className="text-center pb-1">
+          <p className="text-[1.18rem] sm:text-[1.3rem] font-light italic text-white/95 tracking-[-0.02em] leading-snug">
+            O método que enxerga cada aluno.
+          </p>
+          <p className="mt-4 text-xs sm:text-[13px] text-white/75">
             Quer ser Slark?{' '}
-            <a href="https://wa.me/5511945699915" target="_blank" rel="noopener" className="text-white hover:underline font-medium">
+            <a
+              href="https://wa.me/5511945699915"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/95 underline underline-offset-4 hover:text-white font-normal"
+            >
               Entre em contato.
             </a>
           </p>
-          </div>
-        </div>
+        </footer>
       </div>
     </div>
   )
