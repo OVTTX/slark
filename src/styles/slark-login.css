@@ -6,7 +6,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Fundo em azul cobalto profundo com feixe diagonal azul-celeste/branco */
+/* ---------- Mobile (< 1024px): feixe diagonal azul-celeste cruzando o cartão central ---------- */
 .slark-login .login-universe {
   position: absolute;
   inset: 0;
@@ -26,7 +26,6 @@
   transform-origin: center;
 }
 
-/* Halo azul vivo largo atrás do feixe */
 .slark-login .login-beam-glow {
   width: 190vmax;
   height: 460px;
@@ -42,7 +41,6 @@
   filter: blur(54px);
 }
 
-/* Núcleo luminoso diagonal que atravessa a parte inferior esquerda do cartão */
 .slark-login .login-beam-core {
   width: 170vmax;
   height: 220px;
@@ -58,7 +56,6 @@
   filter: blur(34px);
 }
 
-/* Contraste azul escuro imediatamente à direita do feixe (cria o recorte dramático) */
 .slark-login .login-beam-edge {
   width: 170vmax;
   height: 260px;
@@ -73,7 +70,11 @@
   filter: blur(36px);
 }
 
-/* Cartão de vidro translúcido central */
+.slark-login .login-desktop-wash {
+  display: none;
+}
+
+/* Cartão de vidro translúcido central (mobile) */
 .slark-login .login-glass-card {
   min-height: clamp(390px, 53svh, 490px);
   border-radius: 38px;
@@ -117,14 +118,14 @@
 }
 
 .slark-login input.login-pill-input::placeholder {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .slark-login input.login-pill-input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.7);
   background: rgba(22, 42, 82, 0.78);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }
 
 .slark-login button.login-submit-circle {
@@ -144,18 +145,142 @@
   outline-offset: 4px;
 }
 
+/* ---------- Desktop (>= 1024px): tela dividida 50/50 igual ao mockup ---------- */
 @media (min-width: 1024px) {
-  .slark-login .login-beam-core {
-    height: 280px;
-    transform: translate(-55%, -42%) rotate(-46deg);
+  .slark-login .login-universe {
+    background:
+      radial-gradient(ellipse 65% 60% at 88% 88%, #d9f3ff 0%, #99dcff 38%, rgba(56, 158, 245, 0.45) 66%, transparent 86%),
+      radial-gradient(ellipse 55% 48% at 74% 96%, #bfeaff 0%, rgba(72, 178, 255, 0.35) 58%, transparent 82%),
+      radial-gradient(ellipse 52% 48% at 14% 16%, #1659d8 0%, rgba(10, 58, 176, 0.45) 52%, transparent 78%),
+      radial-gradient(ellipse 55% 65% at 50% 10%, #010e3b 0%, rgba(2, 18, 68, 0.85) 55%, transparent 82%),
+      linear-gradient(135deg, #07319b 0%, #021247 36%, #031b63 58%, #217fe8 80%, #98dcff 100%);
   }
+
+  /* Onda/crista diagonal rasgando do topo-esquerdo até a base direita */
   .slark-login .login-beam-glow {
-    height: 540px;
-    transform: translate(-52%, -44%) rotate(-46deg);
+    left: 44%;
+    top: 46%;
+    width: 185vmax;
+    height: 360px;
+    transform: translate(-50%, -32%) rotate(42deg);
+    background: linear-gradient(
+      180deg,
+      rgba(1, 14, 58, 0.92) 0%,
+      rgba(2, 22, 82, 0.72) 28%,
+      rgba(74, 178, 255, 0.72) 52%,
+      rgba(182, 234, 255, 0.85) 74%,
+      transparent 100%
+    );
+    filter: blur(46px);
   }
+
+  .slark-login .login-beam-core {
+    left: 43%;
+    top: 44%;
+    width: 180vmax;
+    height: 95px;
+    transform: translate(-50%, -50%) rotate(42deg);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(128, 214, 255, 0.55) 36%,
+      rgba(224, 248, 255, 0.95) 50%,
+      rgba(72, 172, 255, 0.45) 66%,
+      transparent 100%
+    );
+    filter: blur(18px);
+  }
+
+  /* Sombra azul-marinho profunda logo acima da crista (dá o recorte nítido da onda) */
   .slark-login .login-beam-edge {
-    height: 320px;
-    transform: translate(-40%, -37%) rotate(-46deg);
+    left: 48%;
+    top: 32%;
+    width: 170vmax;
+    height: 340px;
+    transform: translate(-50%, -58%) rotate(42deg);
+    background: linear-gradient(
+      180deg,
+      rgba(1, 12, 48, 0.9) 0%,
+      rgba(2, 18, 68, 0.88) 58%,
+      transparent 100%
+    );
+    filter: blur(28px);
+  }
+
+  /* Claridade celeste suave na metade inferior direita sob o painel de vidro */
+  .slark-login .login-desktop-wash {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    right: -8%;
+    bottom: -12%;
+    width: 66%;
+    height: 70%;
+    background: radial-gradient(
+      ellipse 78% 72% at 68% 74%,
+      rgba(222, 246, 255, 0.95) 0%,
+      rgba(164, 224, 255, 0.78) 42%,
+      rgba(82, 180, 255, 0.34) 70%,
+      transparent 100%
+    );
+    filter: blur(36px);
+  }
+
+  /* Painel de vidro fosco ocupando toda a metade direita */
+  .slark-login .login-right-pane {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+    backdrop-filter: blur(26px) saturate(1.15);
+    -webkit-backdrop-filter: blur(26px) saturate(1.15);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .slark-login .login-glass-card {
+    min-height: 0;
+    border-radius: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* Input em pílula translúcida suave + botão circular combinando (igual ao mockup desktop) */
+  .slark-login input.login-pill-input {
+    background: rgba(110, 134, 158, 0.44);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    font-size: 1.15rem;
+    min-height: 68px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .slark-login input.login-pill-input::placeholder {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .slark-login input.login-pill-input:focus {
+    background: rgba(74, 102, 134, 0.62);
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24);
+  }
+
+  .slark-login button.login-submit-circle {
+    background: rgba(110, 134, 158, 0.44);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .slark-login button.login-submit-circle:hover {
+    background: rgba(74, 102, 134, 0.66);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: scale(1.03);
   }
 }
 
