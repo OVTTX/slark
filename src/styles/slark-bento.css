@@ -1,9 +1,9 @@
 /* Application composition only: every rule is gated so paths and notifications
    retain their original layout, including nested path detail routes. */
-.app-content[data-page-layout=bento] > :is(div,section):not(.slark-student-dashboard):not(.slark-panel-skeleton) {
+.app-content[data-page-layout=bento] > :is(div,section):not(.slark-student-dashboard):not(.slark-panel-skeleton):not(.sfb) {
  display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;
 }
-.app-content[data-page-layout=bento] > :where(div,section):where(:not(.slark-student-dashboard)) > :where(:not(.fixed)) {min-width:0;grid-column:1/-1;}
+.app-content[data-page-layout=bento] > :where(div,section):where(:not(.slark-student-dashboard):not(.sfb)) > :where(:not(.fixed)) {min-width:0;grid-column:1/-1;}
 .app-content[data-page-layout=bento] > :is(div,section) > h1 + p {margin-top:-12px;}
 .app-content[data-page-layout=bento] > :is(div,section) > :is(.grid,[class*="rounded-"][class*="bg-card"],.bento-team-ranking,.bento-radar,.bento-ranking-list) {margin-top:0;}
 .app-content[data-page-layout=bento] > :is(div,section) > .flex:has(> :is(input,select)) {
@@ -29,7 +29,7 @@
  .app-content[data-page-layout=bento] .bento-ranking-list > :first-child {grid-column:1/-1;}
 }
 @media(min-width:1100px) {
- .app-content[data-page-layout=bento] > :is(div,section):not(.slark-student-dashboard):not(.slark-panel-skeleton) {grid-template-columns:repeat(12,minmax(0,1fr));}
+ .app-content[data-page-layout=bento] > :is(div,section):not(.slark-student-dashboard):not(.slark-panel-skeleton):not(.sfb) {grid-template-columns:repeat(12,minmax(0,1fr));}
  /* Recompose existing card grids, leaving tables, dialogs and form grids intact. */
  .app-content[data-page-layout=bento] > :where(div,section) > :where(.grid:has(> :is(.slark-stat,[class*="rounded-"][class*="bg-card"]))) {grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch;}
  .app-content[data-page-layout=bento] > :where(div,section) > :where(.grid:has(> :is(.slark-stat,[class*="rounded-"][class*="bg-card"]))) > :where(*) {grid-column:span 4;min-width:0;}

@@ -3,9 +3,16 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
-import StatCard from '../../components/StatCard'
 import SininhoNotificacoes from '../../components/SininhoNotificacoes'
-import { Rocket, GraduationCap, Flame, Clock3, ArrowRight, CheckCircle2 } from 'lucide-react'
+import {
+  BentoCard,
+  BentoDotNumber,
+  BentoAnimatedNumber,
+  BentoHalfGauge,
+  BentoTickBar,
+  BentoWaveSpark,
+} from '../../../components/ui/slark-bento-primitives'
+import { Rocket, GraduationCap, Flame, Clock3, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 
 function tempoRelativo(iso) {
   const diffMs = Date.now() - new Date(iso).getTime()
@@ -141,142 +148,257 @@ export default function AlunoInicio() {
   const primeiroNome = aluno.nome.split(' ')[0]
   const totalAulas = trilhaRetomar?.trilha.blocos.length || 0
 
+  const avaliacoesOrdenadas = [...aprendizado]
+    .filter((a) => a.valor != null)
+    .sort((a, b) => String(a.data).localeCompare(String(b.data)))
+  const curvaValores = avaliacoesOrdenadas.slice(-8).map((a) => Math.round(Number(a.valor)))
+  const curvaRotulos = avaliacoesOrdenadas.slice(-8).map((a) =>
+    a.data ? new Date(`${a.data}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : ''
+  )
+
+  const materiasOrdenadas = [...mediasPorMateria].sort((a, b) => b.media - a.media)
+  const somaMedias = materiasOrdenadas.reduce((s, m) => s + m.media, 0)
+  const coresGauge = ['var(--sfb-c1)', 'var(--sfb-c2)', 'var(--sfb-c3)', 'var(--sfb-c4)']
+  const segmentosGauge = somaMedias > 0
+    ? materiasOrdenadas.slice(0, 4).map((m, i) => ({
+        share: m.media / somaMedias,
+        color: coresGauge[i % coresGauge.length],
+      }))
+    : undefined
+
+  const ultimoPonto = pontuacoesRecentes[0]
+
   return (
-    <div className="slark-student-dashboard slark-bento">
-      <div className="slark-dashboard-heading flex items-center sm:items-start justify-between gap-3">
-        <div>
-          <p className="hidden sm:block text-[13px] text-texto/45">Boas-vindas à Slark, a nova educação.</p>
-          <h1 className="sm:mt-1 !text-[1.15rem] !font-normal !not-italic !tracking-[-0.015em] text-white/95 leading-snug sm:!text-4xl sm:!font-bold sm:!italic sm:!tracking-tight">
-            Seja bem-vindo de volta, {primeiroNome}.
-          </h1>
+    <div className="sfb slark-student-dashboard">
+      <header className="sfb-top">
+        <div className="sfb-title-group">
+          <h1 className="sfb-title">Seja bem-vindo de volta, {primeiroNome}.</h1>
+          <p className="sfb-subtitle">Boas-vindas à Slark, a nova educação.</p>
         </div>
-        <SininhoNotificacoes />
-      </div>
-
-      <div className="slark-dashboard-grid">
-        <div className="slark-dashboard-stats mt-5 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
-          <div className="slark-home-tile slark-home-pontos">
-            <StatCard icon={Rocket} label="Sua Pontuação" value={aluno.pontos} sub="Pontos acumulados" />
-          </div>
-          <div className="slark-home-tile slark-home-progresso">
-            <StatCard
-              icon={GraduationCap}
-              label="Progresso médio das matérias"
-              value={progressoMedio != null ? `${progressoMedio}%` : '—'}
-              sub={materiaDestaque ? `${Math.round(materiaDestaque.media)}% é de ${materiaDestaque.nome}` : 'Ainda sem avaliações lançadas'}
-            />
-          </div>
-          <div className="slark-home-tile slark-home-pia">
-            <StatCard
-              icon={Flame}
-              label="PIA"
-              value={pia != null ? `${pia}%` : '—'}
-              sub="Porcentagem Imediata de Aprendizado"
-            />
-          </div>
-          <div className="slark-home-tile slark-home-trait">
-            <StatCard
-              icon={Clock3}
-              label="Sua característica"
-              value={aluno.caracteristicas?.nome || '—'}
-              sub="Este mês"
-            />
-          </div>
+        <div className="sfb-actions">
+          <SininhoNotificacoes />
         </div>
+      </header>
 
-        <div className="slark-dashboard-details mt-5 sm:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-          <div className="slark-dashboard-trail lg:col-span-2">
-            <h2 className="text-[1.05rem] sm:text-lg font-normal sm:font-bold text-white/95 mb-2.5 sm:mb-3">Sua trilha recomendada</h2>
-            <div className="slark-home-trail-card rounded-[24px] bg-white/[0.08] sm:bg-white/[0.045] backdrop-blur-xl border border-white/10 p-5 sm:p-6">
-              {trilhaRetomar ? (
-                <>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider text-texto/70">
-                      Recomendada
-                    </span>
+      <div className="sfb-grid">
+        {/* Hero Azul (8 cols): Sua Pontuação + curva de evolução */}
+        <BentoCard tone="blue" span="sfb-span-8" index={0} label="Sua Pontuação" className="min-h-[320px] justify-between">
+          <div>
+            <div className="sfb-row">
+              <h2 className="sfb-ttl flex items-center gap-2">
+                <Rocket size={17} className="opacity-80" /> Sua Pontuação
+              </h2>
+              <span className="sfb-chip">Pontos acumulados</span>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-end gap-4">
+              <BentoDotNumber value={aluno.pontos ?? 0} pitch={7} />
+              <div className="pb-1">
+                {ultimoPonto ? (
+                  <div className="sfb-delta">
+                    {ultimoPonto.pontos >= 0 ? '↑ +' : '↓ '}
+                    {ultimoPonto.pontos} pts
+                  </div>
+                ) : (
+                  <div className="sfb-delta">Ativo</div>
+                )}
+                <div className="sfb-muted mt-0.5">
+                  {ultimoPonto?.motivo || 'Evolução do seu aprendizado'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {curvaValores.length >= 2 ? (
+            <BentoWaveSpark values={curvaValores} labels={curvaRotulos} suffix="%" />
+          ) : (
+            <div className="mt-6 flex items-center justify-between gap-4 pt-4 border-t border-white/15">
+              <span className="sfb-muted">Complete trilhas e atividades para acompanhar sua curva de evolução.</span>
+              <button type="button" onClick={() => navigate('/aluno/competencias')} className="sfb-arrow-btn shrink-0">
+                Competências <ArrowUpRight size={14} />
+              </button>
+            </div>
+          )}
+        </BentoCard>
+
+        {/* Grafite Gauge (4 cols): Progresso médio das matérias */}
+        <BentoCard tone="graph" span="sfb-span-4" index={1} label="Progresso médio das matérias" className="min-h-[320px] justify-between">
+          <div className="sfb-row">
+            <h2 className="sfb-ttl">Progresso médio</h2>
+            <span className="sfb-chip sfb-chip-soft">
+              {mediasPorMateria.length} matéria{mediasPorMateria.length === 1 ? '' : 's'}
+            </span>
+          </div>
+
+          <BentoHalfGauge percent={progressoMedio} caption="das matérias" segments={segmentosGauge} />
+
+          <ul className="sfb-list mt-2">
+            {materiasOrdenadas.length > 0 ? (
+              materiasOrdenadas.slice(0, 3).map((m, i) => (
+                <li key={m.nome} className="sfb-list-row">
+                  <i className="sfb-dot" style={{ background: coresGauge[i % coresGauge.length] }} />
+                  <span className="flex-1 font-semibold truncate">{m.nome}</span>
+                  <span className="font-mono text-xs text-white/85">{Math.round(m.media)}%</span>
+                </li>
+              ))
+            ) : (
+              <li className="sfb-muted text-center py-2">Ainda sem avaliações lançadas.</li>
+            )}
+          </ul>
+        </BentoCard>
+
+        {/* KPI Row (4 × 3 cols) */}
+        <BentoCard tone="lime" span="sfb-span-3" index={2} label="PIA" className="min-h-[168px] justify-between">
+          <div className="sfb-row">
+            <span className="sfb-cap">PIA</span>
+            <span className="sfb-chip">Imediata</span>
+          </div>
+          <div className="my-3 flex items-center gap-2">
+            <Flame size={24} className="opacity-90 shrink-0" />
+            <span className="sfb-big">
+              {pia != null ? <BentoAnimatedNumber value={pia} format={(n) => `${Math.round(n)}%`} /> : '—'}
+            </span>
+          </div>
+          <div className="sfb-muted text-[11px]">Porcentagem Imediata de Aprendizado</div>
+        </BentoCard>
+
+        <BentoCard tone="glass" span="sfb-span-3" index={3} label="Sua característica" className="min-h-[168px] justify-between">
+          <div className="sfb-row">
+            <span className="sfb-cap">Sua característica</span>
+            <Clock3 size={15} className="opacity-60" />
+          </div>
+          <div className="my-3 text-2xl sm:text-3xl font-light tracking-tight leading-none truncate">
+            {aluno.caracteristicas?.nome || '—'}
+          </div>
+          <div className="sfb-muted text-[11px]">Este mês</div>
+        </BentoCard>
+
+        <BentoCard tone="glass" span="sfb-span-3" index={4} label="Matéria destaque" className="min-h-[168px] justify-between">
+          <div className="sfb-row">
+            <span className="sfb-cap">Matéria destaque</span>
+            <GraduationCap size={15} className="opacity-60" />
+          </div>
+          <div className="my-2 flex items-baseline justify-between gap-2">
+            <span className="sfb-big text-[2rem]">
+              {materiaDestaque ? <BentoAnimatedNumber value={Math.round(materiaDestaque.media)} format={(n) => `${Math.round(n)}%`} /> : '—'}
+            </span>
+            <span className="sfb-muted truncate max-w-[55%] text-right">
+              {materiaDestaque ? materiaDestaque.nome : 'Sem dados'}
+            </span>
+          </div>
+          <BentoTickBar percent={materiaDestaque ? Math.round(materiaDestaque.media) : 0} />
+        </BentoCard>
+
+        <BentoCard tone="glass" span="sfb-span-3" index={5} label="Progresso na trilha" className="min-h-[168px] justify-between">
+          <div className="sfb-row">
+            <span className="sfb-cap">Trilha atual</span>
+            <span className="sfb-muted text-[11px]">{totalAulas} aula{totalAulas === 1 ? '' : 's'}</span>
+          </div>
+          <div className="my-2 flex items-baseline justify-between gap-2">
+            <span className="sfb-big text-[2rem]">
+              {trilhaRetomar ? <BentoAnimatedNumber value={trilhaRetomar.percentual} format={(n) => `${Math.round(n)}%`} /> : '—'}
+            </span>
+            <span className="sfb-muted text-[11px]">concluído</span>
+          </div>
+          <BentoTickBar percent={trilhaRetomar?.percentual ?? 0} />
+        </BentoCard>
+
+        {/* Bottom Row: Trilha Recomendada (Pink 7 cols) + Atividades Recentes (Copper 5 cols) */}
+        <BentoCard tone="pink" span="sfb-span-7" index={6} label="Sua Trilha Recomendada" className="min-h-[280px] justify-between">
+          {trilhaRetomar ? (
+            <>
+              <div>
+                <div className="sfb-row flex-wrap">
+                  <span className="sfb-cap">Sua Trilha Recomendada</span>
+                  <div className="flex items-center gap-2">
+                    <span className="sfb-chip">Recomendada</span>
                     {trilhaRetomar.trilha.materias?.nome && (
-                      <span className="px-2.5 py-1 rounded-full bg-[#EA7A2E] text-white text-[10px] font-semibold lowercase tracking-wide">
+                      <span className="sfb-chip sfb-chip-soft lowercase">
                         {trilhaRetomar.trilha.materias.nome}
                       </span>
                     )}
                   </div>
+                </div>
 
-                  <h3 className="mt-3 text-xl sm:text-3xl font-bold italic sm:not-italic text-white leading-tight">
-                    {trilhaRetomar.trilha.titulo}
-                  </h3>
-                  {trilhaRetomar.trilha.descricao && (
-                    <p className="mt-2 text-xs sm:text-sm text-texto/55 leading-relaxed line-clamp-2">
-                      {trilhaRetomar.trilha.descricao}
-                    </p>
-                  )}
-
-                  <div className="mt-4 sm:mt-5 flex items-center justify-between text-xs text-texto/50">
-                    <span>{totalAulas} aula{totalAulas === 1 ? '' : 's'}</span>
-                    <span className="text-white font-semibold">{trilhaRetomar.percentual}% concluído</span>
-                  </div>
-                  <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all"
-                      style={{ width: `${trilhaRetomar.percentual}%`, background: 'linear-gradient(to right, #0651C3, #5B4CFF)' }}
-                    />
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <p className="text-[11px] text-texto/45 leading-snug max-w-[55%]">
-                      Esteja preparado antes de entrar na sala (não é obrigatório, mas é bom :))
-                    </p>
-                    <button
-                      onClick={() => navigate(`/aluno/trilhas/${trilhaRetomar.trilha.id}`)}
-                      className="shrink-0 flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-white text-profundo font-semibold text-xs sm:text-sm active:scale-[0.98] transition"
-                    >
-                      Continuar
-                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-profundo text-white flex items-center justify-center">
-                        <ArrowRight size={14} />
-                      </span>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <div className="text-sm text-texto/50 py-6 text-center">Nenhuma trilha disponível pra recomendar agora.</div>
-              )}
-            </div>
-          </div>
-
-          <div className="slark-dashboard-activity">
-            <h2 className="hidden sm:block text-lg font-bold text-white mb-3">Atividades Recentes</h2>
-            <div className="slark-home-activity-card rounded-[24px] bg-white/[0.08] sm:bg-white/[0.045] backdrop-blur-xl border border-white/10 p-4 sm:p-6 flex flex-col justify-between h-full">
-              <div>
-                <div className="sm:hidden text-[11px] font-medium text-texto/60 mb-3">Atividades Recentes</div>
-                {pontuacoesRecentes.length === 0 ? (
-                  <p className="text-xs sm:text-sm text-texto/45 leading-relaxed">Ainda sem atividades pontuadas.</p>
-                ) : (
-                  <div className="space-y-3">
-                    {pontuacoesRecentes.map((p, i) => (
-                      <div key={i} className="flex items-start gap-2.5 sm:gap-3">
-                        <span className="hidden sm:flex shrink-0 w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 items-center justify-center text-white/90 mt-0.5">
-                          <CheckCircle2 size={14} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs sm:text-sm text-white truncate">{p.motivo || 'Pontuação'}</div>
-                          <div className="text-[10px] sm:text-xs text-texto/45">{tempoRelativo(p.criada_em)}</div>
-                        </div>
-                        <span className="shrink-0 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/10 text-white">
-                          {p.pontos >= 0 ? '+' : ''}{p.pontos}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+                  {trilhaRetomar.trilha.titulo}
+                </h2>
+                {trilhaRetomar.trilha.descricao && (
+                  <p className="mt-2 text-sm text-white/75 leading-relaxed line-clamp-2">
+                    {trilhaRetomar.trilha.descricao}
+                  </p>
                 )}
               </div>
-              <button
-                onClick={() => navigate('/aluno/competencias')}
-                className="mt-4 flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-azul hover:opacity-80 transition text-left"
-              >
-                Ver histórico completo <ArrowRight size={12} className="shrink-0" />
-              </button>
+
+              <div className="mt-6">
+                <div className="flex items-center justify-between text-xs text-white/75 mb-2">
+                  <span>{totalAulas} aula{totalAulas === 1 ? '' : 's'}</span>
+                  <span className="font-mono font-semibold text-white">{trilhaRetomar.percentual}% concluído</span>
+                </div>
+                <BentoTickBar percent={trilhaRetomar.percentual} ticks={42} />
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-[11px] text-white/65 leading-snug max-w-[34ch]">
+                    Esteja preparado antes de entrar na sala (não é obrigatório, mas é bom :))
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/aluno/trilhas/${trilhaRetomar.trilha.id}`)}
+                    className="shrink-0 flex items-center gap-2 pl-5 pr-1.5 py-1.5 rounded-full bg-white text-[#120410] font-semibold text-sm active:scale-[0.98] transition"
+                  >
+                    Continuar
+                    <span className="w-8 h-8 rounded-full bg-[#120410] text-white flex items-center justify-center">
+                      <ArrowRight size={14} />
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="my-auto text-center py-8">
+              <span className="sfb-cap">Sua Trilha Recomendada</span>
+              <p className="mt-3 text-sm text-white/75">Nenhuma trilha disponível pra recomendar agora.</p>
             </div>
+          )}
+        </BentoCard>
+
+        <BentoCard tone="copper" span="sfb-span-5" index={7} label="Atividades Recentes" className="min-h-[280px] justify-between">
+          <div>
+            <div className="sfb-row mb-3">
+              <h2 className="sfb-ttl">Atividades Recentes</h2>
+              <span className="sfb-chip sfb-chip-soft">{pontuacoesRecentes.length} recentes</span>
+            </div>
+
+            {pontuacoesRecentes.length === 0 ? (
+              <p className="sfb-muted py-6">Ainda sem atividades pontuadas.</p>
+            ) : (
+              <ul className="sfb-list">
+                {pontuacoesRecentes.map((p, i) => (
+                  <li key={i} className="sfb-list-row">
+                    <span className="shrink-0 w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white">
+                      <CheckCircle2 size={14} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-semibold text-white truncate">{p.motivo || 'Pontuação'}</div>
+                      <div className="text-[11px] text-white/60">{tempoRelativo(p.criada_em)}</div>
+                    </div>
+                    <span className="sfb-chip">
+                      {p.pontos >= 0 ? '+' : ''}{p.pontos} pts
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        </div>
+
+          <button
+            type="button"
+            onClick={() => navigate('/aluno/competencias')}
+            className="sfb-arrow-btn mt-4"
+          >
+            Ver histórico completo de pontos <ArrowRight size={13} />
+          </button>
+        </BentoCard>
       </div>
     </div>
   )

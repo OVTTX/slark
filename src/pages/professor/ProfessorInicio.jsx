@@ -5,27 +5,20 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { salasDoProfessor } from '../../lib/salasProfessor'
 import {
-  Users, GraduationCap, Award, BookOpen, ArrowRight, ChevronRight,
-  Trophy, Star, AlertTriangle, Send,
+  BentoCard,
+  BentoDotNumber,
+  BentoAnimatedNumber,
+  BentoHalfGauge,
+  BentoTickBar,
+  BentoCapsuleBars,
+} from '../../../components/ui/slark-bento-primitives'
+import {
+  Users, GraduationCap, BookOpen, ArrowRight, ArrowUpRight, ChevronRight,
+  Trophy, Star, AlertTriangle, Send, CalendarDays,
 } from 'lucide-react'
 
 const META_APRENDIZADO = 80 // meta estipulada pra média geral das turmas
 const CORTE_APROVACAO = 60 // aprendizado mais recente >= isso conta como "aprovado"
-
-function StatCard({ icon: Icon, cor, rotulo, valor, sub }) {
-  return (
-    <div className="rounded-2xl bg-card border p-6 transition hover:-translate-y-1 hover:border-azul/40">
-      <div className="flex items-start justify-between">
-        <div className="text-sm text-texto/60">{rotulo}</div>
-        <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ background: `${cor}22` }}>
-          <Icon size={16} style={{ color: cor }} />
-        </div>
-      </div>
-      <div className="mt-1 text-3xl font-bold text-white">{valor}</div>
-      {sub && <div className="mt-1 text-xs text-texto/45">{sub}</div>}
-    </div>
-  )
-}
 
 function tempoRelativo(iso) {
   if (!iso) return ''
@@ -224,137 +217,271 @@ export default function ProfessorInicio() {
     carregar()
   }, [perfil?.id])
 
+  const mediaConteudoGeral = turmas.length
+    ? Math.round(turmas.reduce((s, t) => s + (t.metaConteudo || 0), 0) / turmas.length)
+    : 0
+  const progressoAulas = stats.previstas > 0
+    ? Math.min(100, Math.round((stats.ministradas / stats.previstas) * 100))
+    : 0
+  const barrasTurmas = turmas.slice(0, 6).map((t, idx) => ({
+    label: t.nome.length > 10 ? t.nome.slice(0, 9) + '…' : t.nome,
+    value: t.media ?? t.metaConteudo ?? 0,
+    accent: idx === 0,
+  }))
+
   return (
-    <div>
-      <h1 className="text-4xl font-bold text-white tracking-tight">Olá, {perfil?.nome?.split(' ')[0] || 'Professor'}!</h1>
-      <p className="mt-2 text-texto/60">Bem-vindo à Slark, a nova educação.</p>
+    <div className="sfb">
+      <header className="sfb-top">
+        <div className="sfb-title-group">
+          <h1 className="sfb-title">Olá, {perfil?.nome?.split(' ')[0] || 'Professor'}!</h1>
+          <p className="sfb-subtitle">Bem-vindo à Slark, a nova educação.</p>
+        </div>
+        <div className="sfb-actions">
+          <button
+            type="button"
+            onClick={() => navigate('/professor/salas')}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold hover:bg-white/[0.12] transition"
+          >
+            Ver todas as turmas <ArrowRight size={13} />
+          </button>
+        </div>
+      </header>
 
       {carregando ? (
         <PainelLoading />
       ) : (
-        <>
-          <div className="bento-kpis mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <StatCard icon={Users} cor="#0651C3" rotulo="Total de Alunos" valor={stats.totalAlunos} sub="Alunos ativos cadastrados" />
-            <StatCard
-              icon={GraduationCap} cor="#3FD08A" rotulo="Média Geral"
-              valor={stats.mediaGeral != null ? `${stats.mediaGeral}%` : '—'}
-              sub={`Meta estipulada de ${META_APRENDIZADO}%`}
-            />
-            <StatCard
-              icon={Award} cor="#C44DFF" rotulo="Taxa de Aprovação"
-              valor={stats.taxaAprovacao != null ? `${stats.taxaAprovacao}%` : '—'}
-              sub={`Alunos com aprendizado ≥ ${CORTE_APROVACAO}%`}
-            />
-            <StatCard icon={BookOpen} cor="#F5C451" rotulo="Aulas Ministradas" valor={stats.ministradas} sub={`De um total de ${stats.previstas} previstas`} />
-          </div>
+        <div className="sfb-grid">
+          {/* Hero Azul (8 cols): Média Geral + barras por turma */}
+          <BentoCard tone="blue" span="sfb-span-8" index={0} label="Média Geral das Turmas" className="min-h-[340px] justify-between">
+            <div>
+              <div className="sfb-row">
+                <h2 className="sfb-ttl flex items-center gap-2">
+                  <GraduationCap size={18} className="opacity-85" /> Média Geral
+                </h2>
+                <span className="sfb-chip">Meta {META_APRENDIZADO}%</span>
+              </div>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-white">Turmas Ativas</h2>
-                <button onClick={() => navigate('/professor/salas')} className="flex items-center gap-1.5 text-sm font-medium text-azul hover:text-white transition">
-                  Ver todas as turmas <ArrowRight size={14} />
+              <div className="mt-5 flex flex-wrap items-end gap-4">
+                <BentoDotNumber value={stats.mediaGeral} suffix="%" pitch={7} />
+                <div className="pb-1">
+                  <div className="sfb-delta">
+                    {stats.mediaGeral != null
+                      ? stats.mediaGeral >= META_APRENDIZADO
+                        ? '↑ Acima da meta'
+                        : `${META_APRENDIZADO - stats.mediaGeral}% para a meta`
+                      : 'Sem avaliações'}
+                  </div>
+                  <div className="sfb-muted mt-0.5">
+                    {turmas.length} turma{turmas.length === 1 ? '' : 's'} · {stats.totalAlunos} alunos
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {barrasTurmas.length > 0 ? (
+              <div className="mt-4">
+                <BentoCapsuleBars items={barrasTurmas} max={100} suffix="%" />
+              </div>
+            ) : (
+              <p className="sfb-muted mt-6">Você ainda não tem turmas cadastradas.</p>
+            )}
+          </BentoCard>
+
+          {/* Grafite Gauge (4 cols): Taxa de Aprovação */}
+          <BentoCard tone="graph" span="sfb-span-4" index={1} label="Taxa de Aprovação" className="min-h-[340px] justify-between">
+            <div className="sfb-row">
+              <h2 className="sfb-ttl">Taxa de Aprovação</h2>
+              <span className="sfb-chip sfb-chip-soft">Corte ≥ {CORTE_APROVACAO}%</span>
+            </div>
+
+            <BentoHalfGauge percent={stats.taxaAprovacao} caption={`aprendizado ≥ ${CORTE_APROVACAO}%`} />
+
+            <ul className="sfb-list mt-1">
+              <li className="sfb-list-row">
+                <i className="sfb-dot" style={{ background: 'var(--sfb-c1)' }} />
+                <span className="flex-1 font-semibold">Total de Alunos</span>
+                <span className="font-mono text-xs">{stats.totalAlunos}</span>
+              </li>
+              <li className="sfb-list-row">
+                <i className="sfb-dot" style={{ background: 'var(--sfb-c2)' }} />
+                <span className="flex-1 font-semibold">Turmas Ativas</span>
+                <span className="font-mono text-xs">{turmas.length}</span>
+              </li>
+              <li className="sfb-list-row">
+                <i className="sfb-dot" style={{ background: 'var(--sfb-c3)' }} />
+                <span className="flex-1 font-semibold">Aulas Ministradas</span>
+                <span className="font-mono text-xs">{stats.ministradas}/{stats.previstas}</span>
+              </li>
+            </ul>
+          </BentoCard>
+
+          {/* KPI Row (4 × 3 cols) */}
+          <BentoCard tone="lime" span="sfb-span-3" index={2} label="Total de Alunos" className="min-h-[168px] justify-between">
+            <div className="sfb-row">
+              <span className="sfb-cap">Total de Alunos</span>
+              <span className="sfb-chip">Ativos</span>
+            </div>
+            <div className="my-3 flex items-center gap-2.5">
+              <Users size={24} className="opacity-90 shrink-0" />
+              <span className="sfb-big">
+                <BentoAnimatedNumber value={stats.totalAlunos} />
+              </span>
+            </div>
+            <div className="sfb-muted text-[11px]">Alunos ativos cadastrados</div>
+          </BentoCard>
+
+          <BentoCard tone="glass" span="sfb-span-3" index={3} label="Aulas Ministradas" className="min-h-[168px] justify-between">
+            <div className="sfb-row">
+              <span className="sfb-cap">Aulas Ministradas</span>
+              <BookOpen size={15} className="opacity-60" />
+            </div>
+            <div className="my-2 flex items-baseline justify-between gap-2">
+              <span className="sfb-big text-[2rem]">
+                <BentoAnimatedNumber value={stats.ministradas} />
+              </span>
+              <span className="sfb-muted text-[11px]">de {stats.previstas} previstas</span>
+            </div>
+            <BentoTickBar percent={progressoAulas} />
+          </BentoCard>
+
+          <BentoCard tone="glass" span="sfb-span-3" index={4} label="Meta de Conteúdo" className="min-h-[168px] justify-between">
+            <div className="sfb-row">
+              <span className="sfb-cap">Meta de Conteúdo</span>
+              <span className="sfb-muted text-[11px]">{turmas.length} turmas</span>
+            </div>
+            <div className="my-2 flex items-baseline justify-between gap-2">
+              <span className="sfb-big text-[2rem]">
+                <BentoAnimatedNumber value={mediaConteudoGeral} format={(n) => `${Math.round(n)}%`} />
+              </span>
+              <span className="sfb-muted text-[11px]">média das trilhas</span>
+            </div>
+            <BentoTickBar percent={mediaConteudoGeral} />
+          </BentoCard>
+
+          <BentoCard tone="glass" span="sfb-span-3" index={5} label="Próximas Aulas" className="min-h-[168px] justify-between">
+            <div className="sfb-row">
+              <span className="sfb-cap">Agenda</span>
+              <CalendarDays size={15} className="opacity-60" />
+            </div>
+            <div className="my-2 flex items-baseline justify-between gap-2">
+              <span className="sfb-big text-[2rem]">
+                <BentoAnimatedNumber value={proximasAulas.length} />
+              </span>
+              <span className="sfb-muted text-[11px] truncate max-w-[60%] text-right">
+                {proximasAulas[0] ? rotuloData(proximasAulas[0].inicio) : 'Sem eventos'}
+              </span>
+            </div>
+            <div className="sfb-muted text-[11px] truncate">
+              {proximasAulas[0]?.titulo || 'Nenhuma aula agendada'}
+            </div>
+          </BentoCard>
+
+          {/* Bottom Row: Turmas Ativas (Pink 5) + Atividades Recentes (Copper 4) + Próximas Aulas (Green 3) */}
+          <BentoCard tone="pink" span="sfb-span-5" index={6} label="Turmas Ativas" className="min-h-[320px] justify-between">
+            <div>
+              <div className="sfb-row mb-3">
+                <h2 className="sfb-ttl">Turmas Ativas</h2>
+                <button type="button" onClick={() => navigate('/professor/salas')} className="sfb-arrow-btn">
+                  Ver todas <ArrowUpRight size={14} />
                 </button>
               </div>
 
               {turmas.length === 0 ? (
-                <p className="mt-4 text-sm text-texto/45">Você ainda não tem turmas cadastradas.</p>
+                <p className="sfb-muted py-6">Você ainda não tem turmas cadastradas.</p>
               ) : (
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                <div className="space-y-4">
                   {turmas.slice(0, 3).map((t) => (
-                    <div key={t.id} className="rounded-2xl bg-card border p-5">
-                      <div className="font-bold text-white text-lg">{t.nome}</div>
-                      <div className="text-sm text-texto/50">{t.materia}</div>
-
-                      <div className="mt-4 flex items-center justify-between text-xs text-texto/50">
-                        <span>Meta de Conteúdo</span>
-                        <span className="text-white font-semibold">{t.metaConteudo}%</span>
-                      </div>
-                      <div className="mt-1.5 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                        <div className="h-full rounded-full bg-azul transition-all" style={{ width: `${t.metaConteudo}%` }} />
-                      </div>
-
-                      <div className="mt-4 flex items-center justify-between text-sm">
-                        <div>
-                          <div className="text-texto/45 text-xs">Alunos</div>
-                          <div className="text-white font-semibold">{t.alunos}</div>
+                    <div key={t.id} className="pt-3 first:pt-0 border-t first:border-t-0 border-white/15">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-white text-sm truncate">{t.nome}</div>
+                          <div className="text-[11px] text-white/65 truncate">{t.materia} · {t.alunos} alunos</div>
                         </div>
-                        <div className="text-right">
-                          <div className="text-texto/45 text-xs">Média</div>
-                          <div className="text-white font-semibold">{t.media != null ? `${t.media}%` : '—'}</div>
+                        <div className="shrink-0 text-right font-mono text-xs">
+                          <span className="text-white font-semibold">{t.media != null ? `${t.media}%` : '—'}</span>
+                          <span className="text-white/60 ml-2">trilha {t.metaConteudo}%</span>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <h2 className="mt-8 text-xl font-bold text-white">Próximas Aulas Agendadas</h2>
-              {proximasAulas.length === 0 ? (
-                <p className="mt-4 text-sm text-texto/45">Nenhuma aula agendada.</p>
-              ) : (
-                <div className="mt-4 space-y-3">
-                  {proximasAulas.map((ev) => (
-                    <div key={ev.id} className="rounded-2xl bg-card border p-4 flex items-center gap-4">
-                      <div className="shrink-0 px-3 py-2 rounded-xl bg-white/5 text-sm font-semibold text-white">
-                        {new Date(ev.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                      <div className="mt-2">
+                        <BentoTickBar percent={t.metaConteudo} ticks={32} />
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="font-semibold text-white truncate">{ev.titulo}</div>
-                        <div className="text-xs text-texto/50 truncate">{[ev.salaNome, ev.descricao].filter(Boolean).join(' • ')}</div>
-                      </div>
-                      <span className="shrink-0 text-xs text-texto/50">{rotuloData(ev.inicio)}</span>
-                      <ChevronRight size={16} className="shrink-0 text-texto/30" />
                     </div>
                   ))}
                 </div>
               )}
             </div>
+          </BentoCard>
 
+          <BentoCard tone="copper" span="sfb-span-4" index={7} label="Atividades Recentes dos Alunos" className="min-h-[320px] justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white mb-4">Atividades Recentes dos Alunos</h2>
-              <div className="rounded-2xl bg-card border p-5">
-                {atividades.length === 0 ? (
-                  <p className="text-sm text-texto/45">Nenhuma atividade recente.</p>
-                ) : (
-                  <div className="space-y-4">
-                    {atividades.map((a, i) => {
-                      const Icone = a.tipo === 'trilha' ? Star : a.tipo === 'pontos' ? Trophy : a.tipo === 'alerta' ? AlertTriangle : Send
-                      const cor = a.tipo === 'alerta' ? '#F5C451' : a.tipo === 'trilha' ? '#C44DFF' : a.tipo === 'pontos' ? '#3FD08A' : '#0651C3'
-                      return (
-                        <div key={i} className="flex items-start gap-3">
-                          <span className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5" style={{ background: `${cor}22`, color: cor }}>
-                            <Icone size={15} />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-sm text-white leading-snug">{a.texto}</div>
-                            <div className="text-xs text-texto/45 mt-0.5">
-                              {[a.salaNome, a.sub, tempoRelativo(a.quando)].filter(Boolean).join(' • ')}
-                            </div>
-                          </div>
-                          {a.badge && (
-                            <span
-                              className="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full"
-                              style={{ background: a.tipo === 'alerta' ? '#F5C45122' : 'rgba(255,255,255,0.08)', color: a.tipo === 'alerta' ? '#F5C451' : '#fff' }}
-                            >
-                              {a.badge}
-                            </span>
-                          )}
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-                <button
-                  onClick={() => navigate('/professor/relatorios')}
-                  className="mt-4 flex items-center gap-1.5 text-xs font-medium text-azul hover:text-white transition"
-                >
-                  Ver histórico completo de atividades <ChevronRight size={12} />
-                </button>
+              <div className="sfb-row mb-3">
+                <h2 className="sfb-ttl">Atividades Recentes</h2>
+                <span className="sfb-chip sfb-chip-soft">{atividades.length}</span>
               </div>
+
+              {atividades.length === 0 ? (
+                <p className="sfb-muted py-6">Nenhuma atividade recente.</p>
+              ) : (
+                <ul className="sfb-list">
+                  {atividades.map((a, i) => {
+                    const Icone = a.tipo === 'trilha' ? Star : a.tipo === 'pontos' ? Trophy : a.tipo === 'alerta' ? AlertTriangle : Send
+                    return (
+                      <li key={i} className="sfb-list-row items-start">
+                        <span className="shrink-0 w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white mt-0.5">
+                          <Icone size={14} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs sm:text-sm font-semibold text-white leading-snug">{a.texto}</div>
+                          <div className="text-[11px] text-white/60 mt-0.5 truncate">
+                            {[a.salaNome, a.sub, tempoRelativo(a.quando)].filter(Boolean).join(' • ')}
+                          </div>
+                        </div>
+                        {a.badge && <span className="sfb-chip shrink-0">{a.badge}</span>}
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
             </div>
-          </div>
-        </>
+
+            <button
+              type="button"
+              onClick={() => navigate('/professor/relatorios')}
+              className="sfb-arrow-btn mt-4"
+            >
+              Ver histórico completo <ChevronRight size={13} />
+            </button>
+          </BentoCard>
+
+          <BentoCard tone="green" span="sfb-span-3" index={8} label="Próximas Aulas Agendadas" className="min-h-[320px] justify-between">
+            <div>
+              <div className="sfb-row mb-3">
+                <h2 className="sfb-ttl">Próximas Aulas</h2>
+                <CalendarDays size={16} className="opacity-80" />
+              </div>
+
+              {proximasAulas.length === 0 ? (
+                <p className="sfb-muted py-6">Nenhuma aula agendada.</p>
+              ) : (
+                <ul className="sfb-list">
+                  {proximasAulas.map((ev) => (
+                    <li key={ev.id} className="sfb-list-row items-start">
+                      <span className="sfb-chip shrink-0">
+                        {new Date(ev.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs sm:text-sm font-semibold text-white truncate">{ev.titulo}</div>
+                        <div className="text-[11px] text-white/65 truncate">
+                          {[rotuloData(ev.inicio), ev.salaNome].filter(Boolean).join(' · ')}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </BentoCard>
+        </div>
       )}
     </div>
   )
