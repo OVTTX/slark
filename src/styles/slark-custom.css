@@ -115,6 +115,7 @@
 }
 .slark-app[data-skin=noir][data-texto] :is(h1,h2,h3),.light .slark-app[data-skin=noir][data-texto] :is(h1,h2,h3) {color:#D1D1D1;}
 .slark-app[data-skin=noir] :is(.app-topbar,.slark-dock,.slark-mobile-dock,.slark-mobile-menu,.slark-mobile-toggle,.slark-stat-icon,.app-profile-avatar,.slark-dock-link[aria-current=page],.slark-floating-dock-item,.slark-floating-dock-item-active,.slark-floating-dock-tooltip,button.bg-azul,a.bg-azul) {background:#000;color:#D1D1D1;border:1px solid #363636;box-shadow:none;}
+.slark-app[data-skin=noir] .app-topbar {border-width:0 0 1px 0;}
 .slark-app[data-skin=noir] :is(.app-wordmark,.text-azul,.text-rosa,.slark-live-link) {color:#D1D1D1;}
 .slark-app[data-skin=noir] .slark-live-link {background:#000;border-color:#363636;}
 .slark-app[data-skin=noir] [class*="bg-azul/"],.slark-app[data-skin=noir] [class*="bg-rosa/"] {background:#000;}

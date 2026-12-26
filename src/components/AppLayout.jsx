@@ -41,7 +41,7 @@ export default function AppLayout({ children }) {
       </header>
       <DemoSwitcher />
       <main key={perfil?.id} id="app-conteudo" className="w-full relative">
-        <div ref={content} data-page-layout={layoutBento ? 'bento' : 'original'} className="app-content px-4 sm:px-8 pt-6 sm:pt-8 pb-28 sm:pb-32 max-w-[1500px] mx-auto">{children}</div>
+        <div ref={content} data-page-layout={layoutBento ? 'bento' : 'original'} className="app-content w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-6 pb-28 sm:pb-32">{children}</div>
       </main>
       <BottomNav />
     </div>

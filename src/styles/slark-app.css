@@ -27,7 +27,7 @@
 .app-orbit-art { position:absolute; right:-22rem; top:0; width:70rem; height:45rem; }
 .app-universe .slark-draw-ring { stroke-opacity:.2; animation-duration:1.8s; }
 .app-universe .slark-entry-planet { fill:rgb(var(--c-bg)); stroke:#0651c3; stroke-opacity:.4; }
-.slark-app .app-topbar { position:relative; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; max-width:1500px; margin:auto; min-height:88px; padding:1.25rem 2rem; border-bottom:1px solid var(--app-line); }
+.slark-app .app-topbar { position:relative; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; width:100%; min-height:80px; padding:1rem 2rem; border-bottom:1px solid var(--app-line); }
 .app-wordmark { display:flex; align-items:center; gap:1rem; color:rgb(var(--c-onbg)); }
 .app-wordmark>span { font-size:10px; padding-left:1rem; border-left:1px solid var(--app-line); letter-spacing:.04em; }
 .app-signature { color:var(--app-muted); font-size:12px; font-weight:300; }
