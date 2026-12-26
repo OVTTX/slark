@@ -30,6 +30,7 @@ import DiretorCalendario from './pages/diretor/DiretorCalendario'
 import DiretorNotas from './pages/diretor/DiretorNotas'
 import DiretorRanking from './pages/diretor/DiretorRanking'
 import DiretorCronograma from './pages/diretor/DiretorCronograma'
+import DiretorComunicados from './pages/diretor/DiretorComunicados'
 import ProfessorInicio from './pages/professor/ProfessorInicio'
 import ProfessorSalas from './pages/professor/ProfessorSalas'
 import ProfessorSalaDetalhe from './pages/professor/ProfessorSalaDetalhe'
@@ -98,6 +99,7 @@ export default function App() {
           <Route path="/diretor/aprendizado" element={<RotaProtegida perfilNecessario="diretor"><AppLayout><DiretorNotas /></AppLayout></RotaProtegida>} />
           <Route path="/diretor/ranking" element={<RotaProtegida perfilNecessario="diretor"><AppLayout><DiretorRanking /></AppLayout></RotaProtegida>} />
           <Route path="/diretor/cronograma" element={<RotaProtegida perfilNecessario="diretor"><AppLayout><DiretorCronograma /></AppLayout></RotaProtegida>} />
+          <Route path="/diretor/comunicados" element={<RotaProtegida perfilNecessario="diretor"><AppLayout><DiretorComunicados /></AppLayout></RotaProtegida>} />
 
           {/* ---------- PROFESSOR ---------- */}
           <Route path="/professor/ferramentas" element={<RotaProtegida perfilNecessario="professor"><AppLayout><ProfessorFerramentas /></AppLayout></RotaProtegida>} />

@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { formatarMoeda, STATUS_COBRANCA, statusEfetivo } from '../../lib/financeiro'
-import { Plus, X, Loader2, Check, AlertTriangle, School } from 'lucide-react'
+import { resumirInadimplencia } from '../../lib/painelDiretor'
+import { exportarPlanilha, abrirImpressao, escaparHtml, linkWhatsApp } from '../../lib/exportar'
+import { Plus, X, Loader2, Check, AlertTriangle, School, Download, MessageCircle, Receipt } from 'lucide-react'
 
 // Componente genérico: usado tanto para "Mensalidades e Matrículas" (tipo=mensalidade)
 // quanto para "Apostilas Runaway" (tipo=apostila_runaway). Muda só o rótulo e o texto.
@@ -55,6 +57,58 @@ export default function CobrancasAlunos({ tipo, titulo, descricaoVazio, descrica
     for (const c of cobrancas) t[statusEfetivo(c)] += Number(c.valor)
     return t
   }, [cobrancas])
+
+  const inadimplencia = useMemo(
+    () => resumirInadimplencia(cobrancas, statusEfetivo),
+    [cobrancas],
+  )
+
+  function exportarExcel() {
+    exportarPlanilha(`financeiro-${tipo}`, [
+      {
+        nome: titulo,
+        linhas: listaFiltrada.map((c) => ({
+          Aluno: c.alunoNome,
+          Sala: c.salaNome,
+          Descrição: c.descricao || titulo,
+          Vencimento: new Date(`${c.vencimento}T00:00:00`).toLocaleDateString('pt-BR'),
+          Valor: Number(c.valor),
+          Status: STATUS_COBRANCA[statusEfetivo(c)]?.rotulo || c.status,
+          'Pago em': c.pago_em ? new Date(c.pago_em).toLocaleDateString('pt-BR') : '—',
+        })),
+      },
+      {
+        nome: 'Inadimplência por sala',
+        linhas: inadimplencia.salas.map((s) => ({
+          Sala: s.sala,
+          'Total cobranças': s.total,
+          Atrasadas: s.atrasadas,
+          'Taxa (%)': s.taxa,
+          'Valor em atraso': s.valorAtrasado,
+        })),
+      },
+    ])
+  }
+
+  function imprimirRecibo(c) {
+    const escolaNome = perfil?.escolas?.nome || 'Escola'
+    abrirImpressao(
+      `Recibo - ${c.alunoNome}`,
+      `<h1>Recibo de Pagamento</h1>
+       <p class="muted">${escaparHtml(escolaNome)} · Emitido em ${new Date().toLocaleDateString('pt-BR')}</p>
+       <h2>Dados da quitação</h2>
+       <table>
+         <tbody>
+           <tr><th>Aluno</th><td>${escaparHtml(c.alunoNome)}</td></tr>
+           <tr><th>Sala</th><td>${escaparHtml(c.salaNome)}</td></tr>
+           <tr><th>Referência</th><td>${escaparHtml(c.descricao || titulo)}</td></tr>
+           <tr><th>Vencimento</th><td>${new Date(`${c.vencimento}T00:00:00`).toLocaleDateString('pt-BR')}</td></tr>
+           <tr><th>Data do pagamento</th><td>${c.pago_em ? new Date(c.pago_em).toLocaleDateString('pt-BR') : 'Quitado'}</td></tr>
+           <tr><th>Valor pago</th><td><b>${escaparHtml(formatarMoeda(c.valor))}</b></td></tr>
+         </tbody>
+       </table>`,
+    )
+  }
 
   function abrirGerar() {
     setFormGerar({ alvo: 'todas', sala_id: 'todas', aluno_id: alunos[0]?.id || '', valor: '', vencimento: '', descricao: '' })
@@ -125,7 +179,7 @@ export default function CobrancasAlunos({ tipo, titulo, descricaoVazio, descrica
         </button>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="rounded-2xl bg-card border p-6">
           <div className="text-sm text-texto/60">Recebido</div>
           <div className="mt-1 text-2xl font-bold text-[#3FD08A]">{formatarMoeda(totais.pago)}</div>
@@ -138,15 +192,51 @@ export default function CobrancasAlunos({ tipo, titulo, descricaoVazio, descrica
           <div className="text-sm text-texto/60">Atrasado</div>
           <div className="mt-1 text-2xl font-bold text-[#FF6B6B]">{formatarMoeda(totais.atrasado)}</div>
         </div>
+        <div className="rounded-2xl bg-card border p-6">
+          <div className="text-sm text-texto/60">Taxa de inadimplência</div>
+          <div className={`mt-1 text-2xl font-bold ${inadimplencia.taxa > 15 ? 'text-[#FF6B6B]' : inadimplencia.taxa > 0 ? 'text-[#F5C451]' : 'text-[#3FD08A]'}`}>
+            {inadimplencia.taxa}%
+          </div>
+          <div className="text-xs text-texto/45 mt-0.5">{inadimplencia.atrasadas} de {inadimplencia.total} cobrança(s)</div>
+        </div>
       </div>
 
-      <div className="mt-6 flex items-center gap-3">
+      {inadimplencia.salas.some((s) => s.atrasadas > 0) && (
+        <div className="mt-5 rounded-2xl bg-card border border-red-400/20 p-5">
+          <div className="text-sm font-semibold text-white mb-3">Inadimplência por sala</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {inadimplencia.salas
+              .filter((s) => s.atrasadas > 0)
+              .map((s) => (
+                <div key={s.sala} className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-semibold text-white">{s.sala}</div>
+                    <div className="text-xs text-texto/55">{s.atrasadas} em atraso · {formatarMoeda(s.valorAtrasado)}</div>
+                  </div>
+                  <span className="text-sm font-bold text-red-400">{s.taxa}%</span>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-6 flex items-center justify-between gap-3 flex-wrap">
         <select value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition">
           <option value="todos">Todos os status</option>
           <option value="pendente">Pendente</option>
           <option value="pago">Pago</option>
           <option value="atrasado">Atrasado</option>
         </select>
+
+        {listaFiltrada.length > 0 && (
+          <button
+            type="button"
+            onClick={exportarExcel}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition"
+          >
+            <Download size={14} /> Exportar Excel
+          </button>
+        )}
       </div>
 
       {erro && <p className="mt-4 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
@@ -186,11 +276,39 @@ export default function CobrancasAlunos({ tipo, titulo, descricaoVazio, descrica
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      {c.status !== 'pago' && (
-                        <button onClick={() => marcarComoPago(c)} className="flex items-center gap-1.5 ml-auto text-xs px-3 py-1.5 rounded-full bg-[#3FD08A]/15 text-[#3FD08A] hover:bg-[#3FD08A]/25 transition">
-                          <Check size={13} /> Marcar pago
-                        </button>
-                      )}
+                      <div className="flex items-center justify-end gap-1.5">
+                        {c.status === 'pago' ? (
+                          <button
+                            type="button"
+                            onClick={() => imprimirRecibo(c)}
+                            title="Emitir recibo / PDF"
+                            className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/15 transition"
+                          >
+                            <Receipt size={13} /> Recibo
+                          </button>
+                        ) : (
+                          <>
+                            <a
+                              href={linkWhatsApp(
+                                `Olá! Lembrete de ${c.descricao || titulo} do(a) aluno(a) ${c.alunoNome} no valor de ${formatarMoeda(c.valor)}, com vencimento em ${new Date(`${c.vencimento}T00:00:00`).toLocaleDateString('pt-BR')}.`,
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Enviar lembrete via WhatsApp"
+                              className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-full bg-white/5 text-texto/80 hover:text-white hover:bg-white/10 transition"
+                            >
+                              <MessageCircle size={13} /> Lembrete
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => marcarComoPago(c)}
+                              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-[#3FD08A]/15 text-[#3FD08A] hover:bg-[#3FD08A]/25 transition"
+                            >
+                              <Check size={13} /> Pago
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 )

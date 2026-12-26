@@ -11,7 +11,7 @@ import {
   BarChart3, BookOpen, GraduationCap, DollarSign,
   Calendar, FileText, Building2, CreditCard, LogOut,
   Kanban, UserPlus, Wallet, ShieldCheck, Sun, Moon,
-  ClipboardList, Bell, CalendarClock, CalendarDays, CalendarRange, Wrench,
+  ClipboardList, Bell, CalendarClock, CalendarDays, CalendarRange, Wrench, Megaphone,
 } from 'lucide-react'
 
 // Menus por perfil (espelham as telas do app real)
@@ -28,11 +28,11 @@ const MENUS = {
   ],
   diretor: [
     { to: '/diretor', label: 'Início', icon: LayoutGrid, end: true },
-    { to: '/diretor/alunos', label: 'Alunos', icon: Users },
-    { to: '/diretor/salas', label: 'Salas', icon: School },
+    { to: '/diretor/salas', label: 'Salas e Alunos', icon: School },
     { to: '/diretor/professores', label: 'Professores', icon: Users },
     { to: '/diretor/materias', label: 'Matérias', icon: BookOpen },
     { to: '/diretor/financeiro', label: 'Financeiro', icon: DollarSign },
+    { to: '/diretor/comunicados', label: 'Comunicados', icon: Megaphone },
     { to: '/diretor/calendario', label: 'Calendário', icon: Calendar },
     { to: '/diretor/aprendizado', label: 'Aprendizado', icon: FileText },
     { to: '/diretor/ranking', label: 'Ranking', icon: Trophy },

@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
-import { ClipboardList, School, Thermometer, Users, UsersRound, GaugeCircle, Radio } from 'lucide-react'
+import {
+  ClipboardList, School, Thermometer, Users, UsersRound, GaugeCircle, Radio,
+  AlertTriangle, Download, Printer, Eye, CheckCircle2,
+} from 'lucide-react'
 import { TermometroBarra, TermometroGrande } from '../../components/Termometro'
 import { calcularScoreAluno, agregarScores } from '../../lib/engajamento'
+import { calcularRadarAtencao } from '../../lib/painelDiretor'
+import { exportarPlanilha, abrirImpressao, escaparHtml } from '../../lib/exportar'
+import DiretorFichaAlunoModal from '../../components/diretor/DiretorFichaAlunoModal'
 
 export default function DiretorNotas() {
   const [aba, setAba] = useState('boletim')
@@ -11,11 +17,14 @@ export default function DiretorNotas() {
   return (
     <div>
       <h1 className="text-4xl font-bold text-white tracking-tight">Aprendizado</h1>
-      <p className="mt-2 text-texto/60">Boletim em porcentagem, atividades corrigidas e engajamento de toda a escola.</p>
+      <p className="mt-2 text-texto/60">Boletim em porcentagem, radar de atenção, atividades corrigidas e engajamento da escola.</p>
 
       <div className="mt-6 inline-flex rounded-xl bg-card border p-1 flex-wrap">
         <button onClick={() => setAba('boletim')} className={`px-4 py-2 rounded-lg text-sm font-medium transition ${aba === 'boletim' ? 'bg-azul text-white' : 'text-texto/60 hover:text-white'}`}>
           Boletim
+        </button>
+        <button onClick={() => setAba('radar')} className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition ${aba === 'radar' ? 'bg-azul text-white' : 'text-texto/60 hover:text-white'}`}>
+          <AlertTriangle size={14} /> Radar de atenção
         </button>
         <button onClick={() => setAba('atividades')} className={`px-4 py-2 rounded-lg text-sm font-medium transition ${aba === 'atividades' ? 'bg-azul text-white' : 'text-texto/60 hover:text-white'}`}>
           Atividades corrigidas
@@ -26,6 +35,7 @@ export default function DiretorNotas() {
       </div>
 
       {aba === 'boletim' && <Boletim />}
+      {aba === 'radar' && <RadarAtencao />}
       {aba === 'atividades' && <AtividadesCorrigidas />}
       {aba === 'engajamento' && <Engajamento />}
     </div>
@@ -129,7 +139,7 @@ function Boletim() {
             <School size={14} /> Salas
           </button>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <select
             value={materiaId} onChange={(e) => setMateriaId(e.target.value)}
             className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
@@ -137,6 +147,51 @@ function Boletim() {
             <option value="todas">Todas as matérias</option>
             {materias.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
           </select>
+          {alunosComMedia.length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  exportarPlanilha('boletim-conselho-classe', [
+                    {
+                      nome: 'Por sala',
+                      linhas: mediaPorSala.map((s) => ({ Sala: s.nome, 'Média (%)': s.media, 'Alunos avaliados': s.qtd })),
+                    },
+                    {
+                      nome: 'Por aluno',
+                      linhas: alunosComMedia.map((a) => ({ Aluno: a.nome, Sala: a.salaNome, 'Média (%)': a.media })),
+                    },
+                  ])
+                }
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition"
+              >
+                <Download size={14} /> Excel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const rows = (nivel === 'salas' ? mediaPorSala : alunosComMedia)
+                    .slice()
+                    .sort((a, b) => b.media - a.media)
+                    .map((item) =>
+                      nivel === 'salas'
+                        ? `<tr><td>${escaparHtml(item.nome)}</td><td>${item.qtd} aluno(s)</td><td><b>${item.media}%</b></td></tr>`
+                        : `<tr><td>${escaparHtml(item.nome)}</td><td>${escaparHtml(item.salaNome)}</td><td><b>${item.media}%</b></td></tr>`,
+                    )
+                    .join('')
+                  abrirImpressao(
+                    'Relatório de Boletim - Conselho de Classe',
+                    `<h1>Boletim da Escola (${nivel === 'salas' ? 'Por sala' : 'Por aluno'})</h1>
+                     <p class="muted">Emitido em ${new Date().toLocaleDateString('pt-BR')}</p>
+                     <table><thead><tr><th>${nivel === 'salas' ? 'Sala' : 'Aluno'}</th><th>${nivel === 'salas' ? 'Avaliados' : 'Sala'}</th><th>Média</th></tr></thead><tbody>${rows}</tbody></table>`,
+                  )
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition"
+              >
+                <Printer size={14} /> PDF
+              </button>
+            </>
+          )}
           <span className="flex items-center gap-1.5 text-xs text-[#3FD08A] bg-[#3FD08A]/10 px-3 py-1.5 rounded-full">
             <Radio size={12} className="animate-pulse" /> Ao vivo
           </span>
@@ -181,6 +236,230 @@ function Boletim() {
             ))}
         </div>
       )}
+    </div>
+  )
+}
+
+function RadarAtencao() {
+  const { perfil } = useAuth()
+  const [salas, setSalas] = useState([])
+  const [alertas, setAlertas] = useState([])
+  const [totalAlunos, setTotalAlunos] = useState(0)
+  const [filtroSala, setFiltroSala] = useState('todas')
+  const [filtroNivel, setFiltroNivel] = useState('todos')
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState('')
+  const [alunoFicha, setAlunoFicha] = useState(null)
+
+  useEffect(() => {
+    if (!perfil?.escola_id) return
+    async function carregar() {
+      setCarregando(true)
+      setErro('')
+      try {
+        const [{ data: salasData, error: e1 }, { data: alunosData, error: e2 }, { data: avData, error: e3 }] =
+          await Promise.all([
+            supabase.from('salas').select('id, nome').eq('escola_id', perfil.escola_id).order('nome'),
+            supabase.from('alunos').select('*').eq('escola_id', perfil.escola_id).order('nome'),
+            supabase.from('avaliacoes_aprendizado').select('aluno_id, valor, data').eq('escola_id', perfil.escola_id),
+          ])
+        if (e1) throw e1
+        if (e2) throw e2
+        if (e3) throw e3
+
+        const salaIds = (salasData || []).map((s) => s.id)
+        const salaPorId = Object.fromEntries((salasData || []).map((s) => [s.id, s.nome]))
+        let presencasData = []
+        let atividadesData = []
+        let entregasData = []
+
+        if (salaIds.length > 0) {
+          const [{ data: pData }, { data: atData }] = await Promise.all([
+            supabase.from('presencas').select('aluno_id, sala_id, data, presente').in('sala_id', salaIds),
+            supabase.from('atividades').select('id, sala_id, prazo').in('sala_id', salaIds),
+          ])
+          presencasData = pData || []
+          atividadesData = atData || []
+
+          const atIds = atividadesData.map((a) => a.id)
+          if (atIds.length > 0) {
+            const { data: entData } = await supabase
+              .from('entregas')
+              .select('atividade_id, aluno_id, status, entregue_em')
+              .in('atividade_id', atIds)
+            entregasData = entData || []
+          }
+        }
+
+        const alunosEnriquecidos = (alunosData || []).map((a) => ({
+          ...a,
+          salaNome: salaPorId[a.sala_id] || 'Sem sala',
+        }))
+
+        const resultado = calcularRadarAtencao({
+          alunos: alunosEnriquecidos,
+          presencas: presencasData,
+          avaliacoes: avData || [],
+          atividades: atividadesData,
+          entregas: entregasData,
+        })
+
+        setSalas(salasData || [])
+        setTotalAlunos(alunosEnriquecidos.length)
+        setAlertas(resultado)
+      } catch (e) {
+        console.error(e)
+        setErro('Não foi possível calcular o radar de atenção.')
+      } finally {
+        setCarregando(false)
+      }
+    }
+    carregar()
+  }, [perfil?.escola_id])
+
+  const filtrados = useMemo(() => {
+    return alertas.filter((a) => {
+      if (filtroSala !== 'todas' && a.aluno.sala_id !== filtroSala) return false
+      if (filtroNivel !== 'todos' && a.nivel !== filtroNivel) return false
+      return true
+    })
+  }, [alertas, filtroSala, filtroNivel])
+
+  const alta = alertas.filter((a) => a.nivel === 'alta').length
+  const media = alertas.filter((a) => a.nivel === 'media').length
+
+  function exportarRadar() {
+    exportarPlanilha('radar-atencao-escola', [
+      {
+        nome: 'Alunos em atenção',
+        linhas: filtrados.map((item) => ({
+          Aluno: item.aluno.nome,
+          Sala: item.aluno.salaNome,
+          Prioridade: item.nivel === 'alta' ? 'Alta' : 'Média',
+          'Frequência (%)': item.frequencia?.taxa != null ? Math.round(item.frequencia.taxa * 100) : '—',
+          'Média (%)': item.aprendizado?.media ?? '—',
+          Motivos: item.motivos.map((m) => m.rotulo).join('; '),
+        })),
+      },
+    ])
+  }
+
+  return (
+    <div className="mt-6 space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="rounded-2xl bg-card border border-red-400/20 p-5">
+          <div className="text-xs text-texto/55">Prioridade alta</div>
+          <div className="mt-1 text-3xl font-bold text-red-400">{alta}</div>
+          <div className="text-xs text-texto/45 mt-0.5">Faltas seguidas, frequência &lt; 60% ou média crítica</div>
+        </div>
+        <div className="rounded-2xl bg-card border border-amber-400/20 p-5">
+          <div className="text-xs text-texto/55">Atenção moderada</div>
+          <div className="mt-1 text-3xl font-bold text-amber-400">{media}</div>
+          <div className="text-xs text-texto/45 mt-0.5">Queda de rendimento ou entregas pendentes</div>
+        </div>
+        <div className="rounded-2xl bg-card border p-5">
+          <div className="text-xs text-texto/55">Alunos monitorados</div>
+          <div className="mt-1 text-3xl font-bold text-white">{totalAlunos}</div>
+          <div className="text-xs text-texto/45 mt-0.5">Cruzando presença, boletim e entregas</div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <select
+            value={filtroSala}
+            onChange={(e) => setFiltroSala(e.target.value)}
+            className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white text-sm focus:outline-none focus:border-azul"
+          >
+            <option value="todas">Todas as salas</option>
+            {salas.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
+          </select>
+          <select
+            value={filtroNivel}
+            onChange={(e) => setFiltroNivel(e.target.value)}
+            className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white text-sm focus:outline-none focus:border-azul"
+          >
+            <option value="todos">Todas as prioridades</option>
+            <option value="alta">Prioridade alta</option>
+            <option value="media">Atenção moderada</option>
+          </select>
+        </div>
+
+        {filtrados.length > 0 && (
+          <button
+            type="button"
+            onClick={exportarRadar}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition"
+          >
+            <Download size={14} /> Exportar Excel
+          </button>
+        )}
+      </div>
+
+      {erro && <p className="text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
+
+      {carregando ? (
+        <div className="py-10 text-texto/50">Analisando indicadores dos alunos…</div>
+      ) : filtrados.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-[#3FD08A]/30 bg-[#3FD08A]/5 p-12 text-center">
+          <CheckCircle2 className="mx-auto text-[#3FD08A]" size={40} />
+          <p className="mt-4 text-white font-semibold">Nenhum aluno em alerta nesse filtro.</p>
+          <p className="mt-1 text-sm text-texto/60">
+            O radar alerta automaticamente faltas seguidas (3+), frequência abaixo de 75%, média abaixo de 50%, queda brusca ou entregas vencidas.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {filtrados.map((item) => (
+            <div
+              key={item.aluno.id}
+              className={`rounded-2xl bg-card border p-5 flex items-start justify-between gap-4 flex-wrap ${
+                item.nivel === 'alta' ? 'border-red-400/30' : 'border-amber-400/25'
+              }`}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span
+                    className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                      item.nivel === 'alta'
+                        ? 'bg-red-400/15 text-red-400'
+                        : 'bg-amber-400/15 text-amber-400'
+                    }`}
+                  >
+                    {item.nivel === 'alta' ? 'Prioridade alta' : 'Atenção'}
+                  </span>
+                  <span className="font-bold text-white text-base">{item.aluno.nome}</span>
+                  <span className="text-xs text-texto/55">{item.aluno.salaNome}</span>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {item.motivos.map((m, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-texto/80"
+                    >
+                      {m.rotulo}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setAlunoFicha(item.aluno)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-azul/15 hover:bg-azul/25 text-azul text-xs font-semibold transition shrink-0"
+              >
+                <Eye size={14} /> Abrir Ficha 360°
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <DiretorFichaAlunoModal
+        aluno={alunoFicha}
+        salas={salas}
+        onFechar={() => setAlunoFicha(null)}
+      />
     </div>
   )
 }
