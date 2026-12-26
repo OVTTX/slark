@@ -15,7 +15,6 @@ const MENUS = {
     { to: '/admin/slark-live', label: 'Slark Live', icon: Target },
     { to: '/admin', label: 'Visão Geral', icon: LayoutGrid, end: true },
     { to: '/admin/escolas', label: 'Escolas', icon: Building2 },
-    { to: '/admin/alunos', label: 'Alunos e Turmas', icon: Users },
     { to: '/admin/pontuacao', label: 'Pontuação Global', icon: Trophy },
     { to: '/admin/assinaturas', label: 'Assinaturas', icon: CreditCard },
     { to: '/admin/pagamentos', label: 'Pagamentos', icon: DollarSign },

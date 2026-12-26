@@ -15,7 +15,6 @@ import Perfil from './pages/Perfil'
 import AdminInicio from './pages/admin/AdminInicio'
 import AdminMetricas from './pages/admin/AdminMetricas'
 import AdminEscolas from './pages/admin/AdminEscolas'
-import AdminAlunosTurmas from './pages/admin/AdminAlunosTurmas'
 import AdminProfessores from './pages/admin/AdminProfessores'
 import AdminPontuacao from './pages/admin/AdminPontuacao'
 import AdminFinanceiro from './pages/admin/AdminFinanceiro'
@@ -80,8 +79,8 @@ export default function App() {
           <Route path="/admin" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminInicio /></AppLayout></RotaProtegida>} />
           <Route path="/admin/metricas" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminMetricas /></AppLayout></RotaProtegida>} />
           <Route path="/admin/escolas" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminEscolas /></AppLayout></RotaProtegida>} />
-          <Route path="/admin/alunos" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminAlunosTurmas abaInicial="alunos" /></AppLayout></RotaProtegida>} />
-          <Route path="/admin/turmas" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminAlunosTurmas abaInicial="turmas" /></AppLayout></RotaProtegida>} />
+          <Route path="/admin/alunos" element={<Navigate to="/admin/escolas" replace />} />
+          <Route path="/admin/turmas" element={<Navigate to="/admin/escolas" replace />} />
           <Route path="/admin/professores" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminProfessores /></AppLayout></RotaProtegida>} />
           <Route path="/admin/pontuacao" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminPontuacao /></AppLayout></RotaProtegida>} />
           <Route path="/admin/financeiro" element={<RotaProtegida perfilNecessario="admin_slark"><AppLayout><AdminFinanceiro /></AppLayout></RotaProtegida>} />
