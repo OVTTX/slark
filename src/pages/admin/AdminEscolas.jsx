@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import {
+  PRECO_POR_ALUNO,
+  parseLimiteAlunos,
+  calcularValorMensalPlano,
+  formatarMoedaBRL,
+} from '../../lib/planoPreco'
 import AdminAdicionarAlunosModal from '../../components/admin/AdminAdicionarAlunosModal'
 import {
   Building2,
@@ -65,14 +71,6 @@ const FORM_ESCOLA_VAZIO = {
 }
 
 const ATALHOS_LIMITE_ALUNOS = [50, 100, 250, 500, 1000]
-
-function parseLimiteAlunos(valor) {
-  const texto = String(valor ?? '').trim()
-  if (texto === '') return null
-  const num = Number(texto)
-  if (!Number.isFinite(num) || num < 0) return null
-  return Math.floor(num)
-}
 
 const FORM_SALA_VAZIO = {
   nome: '',
@@ -154,7 +152,7 @@ export default function AdminEscolas() {
         supabase.from('escolas').select('*').order('criada_em', { ascending: false }),
         supabase
           .from('assinaturas')
-          .select('id,escola_id,status,plano,qtd_alunos_contratada,criada_em')
+          .select('id,escola_id,status,plano,preco_por_aluno,qtd_alunos_contratada,criada_em')
           .order('criada_em', { ascending: false })
           .order('id', { ascending: false }),
         supabase.from('salas').select('*').order('nome'),
@@ -428,7 +426,10 @@ export default function AdminEscolas() {
       if (escolaEditandoLimite.assinatura?.id) {
         const { error } = await supabase
           .from('assinaturas')
-          .update({ qtd_alunos_contratada: limite })
+          .update({
+            qtd_alunos_contratada: limite,
+            preco_por_aluno: PRECO_POR_ALUNO,
+          })
           .eq('id', escolaEditandoLimite.assinatura.id)
           .select('id')
           .single()
@@ -439,6 +440,7 @@ export default function AdminEscolas() {
           status: escolaEditandoLimite.ativa ? 'ativa' : 'cancelada',
           plano: 'base',
           qtd_alunos_contratada: limite,
+          preco_por_aluno: PRECO_POR_ALUNO,
         })
         if (error) throw error
       }
@@ -513,6 +515,7 @@ export default function AdminEscolas() {
             status: formEscola.status === 'inativa' ? 'cancelada' : formEscola.status,
             plano: formEscola.plano,
             qtd_alunos_contratada: qtdContratada,
+            preco_por_aluno: PRECO_POR_ALUNO,
           })
           .eq('id', escolaAtual.assinatura.id)
           .select('id')
@@ -524,6 +527,7 @@ export default function AdminEscolas() {
           status: formEscola.status === 'inativa' ? 'cancelada' : formEscola.status,
           plano: formEscola.plano,
           qtd_alunos_contratada: qtdContratada,
+          preco_por_aluno: PRECO_POR_ALUNO,
         })
         if (error) throw error
       }
@@ -996,20 +1000,28 @@ export default function AdminEscolas() {
                           {(() => {
                             const limite = esc.assinatura?.qtd_alunos_contratada
                             const atingido = limite != null && esc.qtdAlunos >= limite
+                            const valorMensal = calcularValorMensalPlano(limite, PRECO_POR_ALUNO)
                             return (
                               <button
                                 type="button"
                                 onClick={() => abrirLimiteRapido(esc)}
-                                title="Clique para alterar o limite de alunos do plano"
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-white/10 transition text-left"
+                                title="Clique para alterar a quantidade de alunos do plano"
+                                className="inline-flex flex-col items-start px-2.5 py-1 rounded-lg hover:bg-white/10 transition text-left"
                               >
-                                <Users size={14} className={atingido ? 'text-amber-400' : 'text-texto/40'} />
-                                <span className={atingido ? 'text-amber-400 font-semibold' : 'text-white font-medium'}>
-                                  {esc.qtdAlunos}
+                                <span className="inline-flex items-center gap-1.5">
+                                  <Users size={14} className={atingido ? 'text-amber-400' : 'text-texto/40'} />
+                                  <span className={atingido ? 'text-amber-400 font-semibold' : 'text-white font-medium'}>
+                                    {esc.qtdAlunos}
+                                  </span>
+                                  <span className="text-texto/45 text-xs">
+                                    / {limite != null ? limite : '∞'}
+                                  </span>
                                 </span>
-                                <span className="text-texto/45 text-xs">
-                                  / {limite != null ? limite : '∞'}
-                                </span>
+                                {valorMensal != null && (
+                                  <span className="text-[11px] font-medium text-[#3FD08A] mt-0.5">
+                                    {formatarMoedaBRL(valorMensal)}/mês
+                                  </span>
+                                )}
                               </button>
                             )
                           })()}
@@ -1149,13 +1161,21 @@ export default function AdminEscolas() {
                     <School size={14} className="text-azul" />
                     <strong className="text-white">{salasDaEscola.length}</strong> sala{salasDaEscola.length === 1 ? '' : 's'}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 flex-wrap">
                     <Users size={14} className="text-azul" />
                     <strong className="text-white">{alunosDaEscola.length}</strong>
                     {escolaSelecionada.assinatura?.qtd_alunos_contratada != null ? (
                       <>
                         <span>/ {escolaSelecionada.assinatura.qtd_alunos_contratada}</span>
                         <span>aluno{alunosDaEscola.length === 1 ? '' : 's'}</span>
+                        <span className="text-xs font-semibold text-[#3FD08A] bg-[#3FD08A]/10 border border-[#3FD08A]/20 px-2 py-0.5 rounded-full">
+                          {formatarMoedaBRL(
+                            calcularValorMensalPlano(
+                              escolaSelecionada.assinatura.qtd_alunos_contratada,
+                              PRECO_POR_ALUNO,
+                            ),
+                          )}/mês
+                        </span>
                       </>
                     ) : (
                       <span>aluno{alunosDaEscola.length === 1 ? '' : 's'} (sem limite)</span>
@@ -1165,7 +1185,7 @@ export default function AdminEscolas() {
                       onClick={() => abrirLimiteRapido(escolaSelecionada)}
                       className="ml-1 text-xs font-semibold text-azul hover:text-white underline underline-offset-4 transition"
                     >
-                      Alterar limite
+                      Alterar plano
                     </button>
                   </span>
                 </div>
@@ -1673,9 +1693,27 @@ export default function AdminEscolas() {
                       Sem limite
                     </button>
                   </div>
-                  <p className="mt-1.5 text-xs text-texto/45">
-                    Define quantos alunos (cadastrados + convites pendentes) a escola pode ter no plano.
-                  </p>
+                  {(() => {
+                    const qtdForm = parseLimiteAlunos(formEscola.qtd_alunos_contratada)
+                    const valorMensalForm = calcularValorMensalPlano(qtdForm, PRECO_POR_ALUNO)
+                    return valorMensalForm != null ? (
+                      <div className="mt-3 rounded-xl bg-[#3FD08A]/10 border border-[#3FD08A]/25 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="text-xs text-texto/75">
+                          <div className="font-semibold text-white">Valor mensal do plano</div>
+                          <div className="mt-0.5">
+                            {qtdForm} aluno{qtdForm === 1 ? '' : 's'} × {formatarMoedaBRL(PRECO_POR_ALUNO)}
+                          </div>
+                        </div>
+                        <div className="text-lg font-bold text-[#3FD08A] shrink-0">
+                          {formatarMoedaBRL(valorMensalForm)}<span className="text-xs font-medium text-texto/60">/mês</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-2 text-xs text-texto/45">
+                        Valor calculado automaticamente a {formatarMoedaBRL(PRECO_POR_ALUNO)} por aluno contratado.
+                      </p>
+                    )
+                  })()}
                 </div>
               </fieldset>
 
@@ -2046,6 +2084,43 @@ export default function AdminEscolas() {
                   </button>
                 </div>
               </div>
+
+              {(() => {
+                const limiteAnterior = escolaEditandoLimite.assinatura?.qtd_alunos_contratada ?? null
+                const novoLimite = parseLimiteAlunos(valorLimiteRapido)
+                const valorAnterior = calcularValorMensalPlano(limiteAnterior, PRECO_POR_ALUNO)
+                const novoValor = calcularValorMensalPlano(novoLimite, PRECO_POR_ALUNO)
+                return (
+                  <div className="rounded-xl bg-[#3FD08A]/10 border border-[#3FD08A]/25 p-4 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-texto/70">
+                      <span>Cálculo ({formatarMoedaBRL(PRECO_POR_ALUNO)} / aluno)</span>
+                      {valorAnterior != null && novoValor != null && valorAnterior !== novoValor && (
+                        <span className="line-through text-texto/45">{formatarMoedaBRL(valorAnterior)}/mês</span>
+                      )}
+                    </div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm text-texto/80">
+                        {novoLimite != null
+                          ? `${novoLimite} aluno${novoLimite === 1 ? '' : 's'} × ${formatarMoedaBRL(PRECO_POR_ALUNO)}`
+                          : 'Sem limite fixo'}
+                      </span>
+                      <span className="text-xl font-bold text-[#3FD08A]">
+                        {novoValor != null ? (
+                          <>
+                            {formatarMoedaBRL(novoValor)}
+                            <span className="text-xs font-medium text-texto/60">/mês</span>
+                          </>
+                        ) : (
+                          'Sob consulta'
+                        )}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-texto/55">
+                      O novo valor e o novo limite aparecerão imediatamente para você e para a diretoria da escola.
+                    </p>
+                  </div>
+                )
+              })()}
 
               {valorLimiteRapido !== '' &&
                 Number(valorLimiteRapido) < escolaEditandoLimite.qtdAlunos && (

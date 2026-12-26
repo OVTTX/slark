@@ -29,7 +29,7 @@ create table assinaturas (
   id uuid primary key default gen_random_uuid(),
   escola_id uuid references escolas(id) on delete cascade,
   status status_assinatura default 'trial',
-  preco_por_aluno numeric(10,2) not null default 18.00,
+  preco_por_aluno numeric(10,2) not null default 17.00,
   qtd_alunos_contratada int default 0,
   inicio date default current_date,
   proxima_cobranca date,

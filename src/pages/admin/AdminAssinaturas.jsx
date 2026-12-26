@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
-import { Building2, Pencil, Check, X, Loader2, Users } from 'lucide-react'
-
-function parseLimite(valor) {
-  const texto = String(valor ?? '').trim()
-  if (texto === '') return null
-  const num = Number(texto)
-  if (!Number.isFinite(num) || num < 0) return null
-  return Math.floor(num)
-}
+import {
+  PRECO_POR_ALUNO,
+  parseLimiteAlunos,
+  calcularValorMensalPlano,
+  formatarMoedaBRL,
+} from '../../lib/planoPreco'
+import { Building2, Pencil, Check, X, Loader2, Users, DollarSign } from 'lucide-react'
 
 export default function AdminAssinaturas({ compact = false }) {
   const [schools, setSchools] = useState([])
@@ -27,7 +25,7 @@ export default function AdminAssinaturas({ compact = false }) {
         supabase.from('escolas').select('id,nome,ativa,escola_farol').order('nome'),
         supabase
           .from('assinaturas')
-          .select('id,escola_id,status,plano,qtd_alunos_contratada,criada_em')
+          .select('id,escola_id,status,plano,preco_por_aluno,qtd_alunos_contratada,criada_em')
           .order('criada_em', { ascending: false })
           .order('id', { ascending: false }),
         supabase.from('alunos').select('escola_id'),
@@ -57,6 +55,15 @@ export default function AdminAssinaturas({ compact = false }) {
     void load()
   }, [])
 
+  const receitaMensalContratada = useMemo(() => {
+    return schools.reduce((acc, school) => {
+      const ativa = school.ativa && school.assinatura?.status !== 'cancelada'
+      if (!ativa) return acc
+      const valor = calcularValorMensalPlano(school.assinatura?.qtd_alunos_contratada, PRECO_POR_ALUNO)
+      return acc + (valor || 0)
+    }, 0)
+  }, [schools])
+
   function iniciarEdicaoLimite(school) {
     setEditandoId(school.id)
     const atual = school.assinatura?.qtd_alunos_contratada
@@ -67,11 +74,14 @@ export default function AdminAssinaturas({ compact = false }) {
     setSalvandoId(school.id)
     setError('')
     try {
-      const novoLimite = parseLimite(valorEditando)
+      const novoLimite = parseLimiteAlunos(valorEditando)
       if (school.assinatura?.id) {
         const { error: err } = await supabase
           .from('assinaturas')
-          .update({ qtd_alunos_contratada: novoLimite })
+          .update({
+            qtd_alunos_contratada: novoLimite,
+            preco_por_aluno: PRECO_POR_ALUNO,
+          })
           .eq('id', school.assinatura.id)
           .select('id')
           .single()
@@ -82,6 +92,7 @@ export default function AdminAssinaturas({ compact = false }) {
           status: school.ativa ? 'ativa' : 'cancelada',
           plano: 'base',
           qtd_alunos_contratada: novoLimite,
+          preco_por_aluno: PRECO_POR_ALUNO,
         })
         if (err) throw err
       }
@@ -98,8 +109,29 @@ export default function AdminAssinaturas({ compact = false }) {
     <div className={compact ? 'mt-6' : ''}>
       {!compact && <h1>Assinaturas</h1>}
       <p className="text-sm text-texto/60 mb-5">
-        Status, plano, limite de alunos contratados e participação no projeto Escola-Farol.
+        Status, plano, limite de alunos ({formatarMoedaBRL(PRECO_POR_ALUNO)}/aluno) e valor mensal atualizado automaticamente para você e para a diretoria.
       </p>
+
+      {!loading && schools.length > 0 && (
+        <div className="mb-5 rounded-2xl bg-card border px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#3FD08A]/15 text-[#3FD08A] flex items-center justify-center shrink-0">
+              <DollarSign size={18} />
+            </div>
+            <div>
+              <div className="text-xs text-texto/55">Receita mensal contratada (escolas ativas)</div>
+              <div className="text-xl font-bold text-[#3FD08A]">
+                {formatarMoedaBRL(receitaMensalContratada)}
+                <span className="text-xs font-medium text-texto/50">/mês</span>
+              </div>
+            </div>
+          </div>
+          <span className="text-xs text-texto/55 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
+            Tarifa padrão: <strong className="text-white">{formatarMoedaBRL(PRECO_POR_ALUNO)} / aluno</strong>
+          </span>
+        </div>
+      )}
+
       {error && (
         <p role="alert" className="mb-5 text-sm text-red-400">
           {error}
@@ -127,6 +159,7 @@ export default function AdminAssinaturas({ compact = false }) {
                   <th className="px-5 py-4 font-medium">Status</th>
                   <th className="px-5 py-4 font-medium">Plano</th>
                   <th className="px-5 py-4 font-medium whitespace-nowrap">Limite de alunos</th>
+                  <th className="px-5 py-4 font-medium whitespace-nowrap">Valor mensal</th>
                   <th className="px-5 py-4 font-medium whitespace-nowrap">Escola-Farol</th>
                   <th className="px-5 py-4 font-medium">
                     <span className="sr-only">Ações</span>
@@ -141,6 +174,8 @@ export default function AdminAssinaturas({ compact = false }) {
                   const atingido = limite != null && school.qtdAlunos >= limite
                   const estaEditando = editandoId === school.id
                   const estaSalvando = salvandoId === school.id
+                  const limitePreview = estaEditando ? parseLimiteAlunos(valorEditando) : limite
+                  const valorMensal = calcularValorMensalPlano(limitePreview, PRECO_POR_ALUNO)
 
                   return (
                     <tr key={school.id} className="border-b last:border-0">
@@ -210,6 +245,18 @@ export default function AdminAssinaturas({ compact = false }) {
                             </span>
                             <Pencil size={11} className="text-texto/40 ml-0.5" />
                           </button>
+                        )}
+                      </td>
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        {valorMensal != null ? (
+                          <div>
+                            <span className={`font-semibold ${estaEditando ? 'text-azul' : 'text-[#3FD08A]'}`}>
+                              {formatarMoedaBRL(valorMensal)}
+                            </span>
+                            <span className="text-xs text-texto/45">/mês</span>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-texto/45">—</span>
                         )}
                       </td>
                       <td className="px-5 py-4 text-texto/60">{school.escola_farol ? 'Sim' : 'Não'}</td>

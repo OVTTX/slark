@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
-import { DollarSign, CreditCard } from 'lucide-react'
+import { PRECO_POR_ALUNO, calcularValorMensalPlano, formatarMoedaBRL } from '../../lib/planoPreco'
+import { DollarSign, CreditCard, Users } from 'lucide-react'
 import FolhaPagamento from '../../components/financeiro/FolhaPagamento'
 import CobrancasAlunos from '../../components/financeiro/CobrancasAlunos'
 
@@ -88,11 +89,19 @@ function AssinaturaSlark() {
 
   const totalPago = pagamentos.filter((p) => p.status === 'pago').reduce((s, p) => s + Number(p.valor), 0)
   const totalPendente = pagamentos.filter((p) => p.status !== 'pago').reduce((s, p) => s + Number(p.valor), 0)
+  const precoPorAluno = PRECO_POR_ALUNO
+  const qtdContratada = assinatura?.qtd_alunos_contratada ?? null
+  const valorMensalPlano = calcularValorMensalPlano(qtdContratada, precoPorAluno)
 
   return (
     <div>
       <p className="mt-6 text-texto/60">Assinatura e histórico de cobranças da sua escola com a Slark.</p>
-      {assinatura && <p className="text-sm font-semibold text-texto/70">{assinatura.plano === 'live' ? 'Plano Live' : 'Plano Base'}</p>}
+      {assinatura && (
+        <p className="text-sm font-semibold text-texto/70">
+          {assinatura.plano === 'live' ? 'Plano Live' : 'Plano Base'}
+          {qtdContratada != null && ` · ${qtdContratada} aluno${qtdContratada === 1 ? '' : 's'} contratado${qtdContratada === 1 ? '' : 's'}`}
+        </p>
+      )}
 
       {erro && <p className="mt-6 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
 
@@ -100,20 +109,32 @@ function AssinaturaSlark() {
         <div className="mt-10 text-texto/50">Carregando dados financeiros…</div>
       ) : (
         <>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="rounded-2xl bg-card border p-6">
-              <div className="text-sm text-texto/60">Total pago</div>
-              <div className="mt-1 text-3xl font-bold text-[#3FD08A]">R$ {totalPago.toLocaleString('pt-BR')}</div>
-            </div>
-            <div className="rounded-2xl bg-card border p-6">
-              <div className="text-sm text-texto/60">Pendente</div>
-              <div className="mt-1 text-3xl font-bold text-[#F5C451]">R$ {totalPendente.toLocaleString('pt-BR')}</div>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="rounded-2xl bg-card border border-azul/25 p-6">
+              <div className="flex items-center gap-2 text-sm text-texto/60"><Users size={15} className="text-azul" /> Valor mensal do plano</div>
+              <div className="mt-1 text-3xl font-bold text-white">
+                {valorMensalPlano != null ? formatarMoedaBRL(valorMensalPlano) : 'Sob consulta'}
+              </div>
+              <div className="mt-1.5 text-xs text-texto/55">
+                {qtdContratada != null
+                  ? `${qtdContratada} aluno${qtdContratada === 1 ? '' : 's'} × ${formatarMoedaBRL(precoPorAluno)}`
+                  : 'Sem limite fixo definido'}
+              </div>
             </div>
             <div className="rounded-2xl bg-card border p-6">
               <div className="flex items-center gap-2 text-sm text-texto/60"><CreditCard size={15} /> Preço por aluno</div>
               <div className="mt-1 text-3xl font-bold text-white">
-                {assinatura ? `R$ ${Number(assinatura.preco_por_aluno).toLocaleString('pt-BR')}` : '—'}
+                {formatarMoedaBRL(precoPorAluno)}
               </div>
+              <div className="mt-1.5 text-xs text-texto/55">Por aluno contratado / mês</div>
+            </div>
+            <div className="rounded-2xl bg-card border p-6">
+              <div className="text-sm text-texto/60">Total pago</div>
+              <div className="mt-1 text-3xl font-bold text-[#3FD08A]">{formatarMoedaBRL(totalPago)}</div>
+            </div>
+            <div className="rounded-2xl bg-card border p-6">
+              <div className="text-sm text-texto/60">Pendente</div>
+              <div className="mt-1 text-3xl font-bold text-[#F5C451]">{formatarMoedaBRL(totalPendente)}</div>
             </div>
           </div>
 

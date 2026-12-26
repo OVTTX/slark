@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { PRECO_POR_ALUNO, calcularValorMensalPlano } from '../../lib/planoPreco'
 import AdminAssinaturas from './AdminAssinaturas'
 import { DollarSign, Plus, X, Loader2, Check, Wallet } from 'lucide-react'
 
@@ -68,7 +69,7 @@ function Pagamentos() {
         await Promise.all([
           supabase.from('pagamentos').select('*').order('competencia', { ascending: false }),
           supabase.from('escolas').select('id, nome'),
-          supabase.from('assinaturas').select('id, escola_id'),
+          supabase.from('assinaturas').select('id, escola_id, qtd_alunos_contratada, criada_em').order('criada_em', { ascending: false }),
         ])
       if (e1) throw e1
       if (e2) throw e2
@@ -218,7 +219,16 @@ function Pagamentos() {
               <div>
                 <label className="block text-sm font-medium text-texto/70 mb-1.5">Escola</label>
                 <select
-                  required value={form.escola_id} onChange={(e) => setForm({ ...form, escola_id: e.target.value })}
+                  required value={form.escola_id} onChange={(e) => {
+                    const escolaId = e.target.value
+                    const assinatura = assinaturas.find((a) => a.escola_id === escolaId)
+                    const valorCalculado = calcularValorMensalPlano(assinatura?.qtd_alunos_contratada, PRECO_POR_ALUNO)
+                    setForm({
+                      ...form,
+                      escola_id: escolaId,
+                      valor: valorCalculado != null ? String(valorCalculado) : form.valor,
+                    })
+                  }}
                   className="w-full px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
                 >
                   <option value="" disabled>Selecione…</option>
