@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { salasDoProfessor } from '../../lib/salasProfessor'
+import { gerarPlanilhaPresencasXlsx } from '../../lib/presencasPlanilha'
+import PresencasPlanilhaModal from '../../components/PresencasPlanilhaModal'
 import {
   Target, Loader2, Trophy, CalendarCheck, Users, Check,
-  Award, Crown, Brain, Lightbulb, MessageCircle, HeartHandshake, Eye, Search,
+  Award, Crown, Brain, Lightbulb, MessageCircle, HeartHandshake, Eye, Search, Download, UploadCloud,
 } from 'lucide-react'
 
 // selos antigos guardam um emoji em "icone" (ex: 🏆); os selos ligados a
@@ -203,6 +205,8 @@ function Presenca() {
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
+  const [modalImportar, setModalImportar] = useState(false)
+  const [exportando, setExportando] = useState(false)
 
   useEffect(() => {
     if (!perfil?.id) return
@@ -301,6 +305,33 @@ function Presenca() {
     }
   }
 
+  async function exportarPresencasSala() {
+    if (!salaId) return
+    setExportando(true)
+    setErro('')
+    try {
+      const { data: hist, error } = await supabase
+        .from('presencas')
+        .select('sala_id, aluno_id, data, presente')
+        .eq('sala_id', salaId)
+        .order('data', { ascending: false })
+      if (error) throw error
+      const salaAtual = salas.find((s) => s.id === salaId)
+      const todosAlunosSala = grupos.flatMap((g) => g.alunos).map((a) => ({ ...a, sala_id: salaId }))
+      gerarPlanilhaPresencasXlsx({
+        nomeArquivo: `presencas-${salaAtual?.nome || 'turma'}`,
+        alunos: todosAlunosSala,
+        salas,
+        presencas: hist || [],
+      })
+    } catch (e) {
+      console.error(e)
+      setErro('Não foi possível exportar as presenças dessa sala.')
+    } finally {
+      setExportando(false)
+    }
+  }
+
   return (
     <div className="mt-6">
       {salas.length === 0 && !carregando ? (
@@ -310,21 +341,52 @@ function Presenca() {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={salaId} onChange={(e) => setSalaId(e.target.value)}
-              className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
-            >
-              {salas.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
-            </select>
-            <input
-              type="date" value={data} onChange={(e) => setData(e.target.value)}
-              className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
-            />
-            {!carregando && totalAlunos > 0 && (
-              <span className="text-sm text-texto/50">{totalJaMarcados} de {totalAlunos} já registrados nessa data</span>
-            )}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <select
+                value={salaId} onChange={(e) => setSalaId(e.target.value)}
+                className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
+              >
+                {salas.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
+              </select>
+              <input
+                type="date" value={data} onChange={(e) => setData(e.target.value)}
+                className="px-4 py-2.5 rounded-xl bg-card border border-azul/15 text-white focus:outline-none focus:border-azul transition"
+              />
+              {!carregando && totalAlunos > 0 && (
+                <span className="text-sm text-texto/50">{totalJaMarcados} de {totalAlunos} já registrados nessa data</span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                disabled={exportando || !salaId}
+                onClick={exportarPresencasSala}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-azul/20 text-xs font-semibold text-white transition disabled:opacity-50"
+              >
+                {exportando ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />} Exportar .XLSX
+              </button>
+              <button
+                type="button"
+                disabled={!salaId}
+                onClick={() => setModalImportar(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-azul/15 hover:bg-azul/25 border border-azul/25 text-xs font-semibold text-azul transition disabled:opacity-50"
+              >
+                <UploadCloud size={13} /> Importar .XLSX
+              </button>
+            </div>
           </div>
+
+          <PresencasPlanilhaModal
+            aberto={modalImportar}
+            salas={salas}
+            alunos={grupos.flatMap((g) => g.alunos).map((a) => ({ ...a, sala_id: salaId }))}
+            salaPadraoId={salaId}
+            dataPadrao={data}
+            onFechar={() => setModalImportar(false)}
+            onImportado={carregarTurma}
+          />
 
           {erro && <p className="mt-4 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
           {aviso && <p className="mt-4 text-sm text-[#3FD08A] bg-[#3FD08A]/10 px-4 py-3 rounded-xl flex items-center gap-2"><Check size={15} /> {aviso}</p>}
@@ -401,6 +463,8 @@ function Selos() {
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
+  const [modalImportar, setModalImportar] = useState(false)
+  const [exportando, setExportando] = useState(false)
 
   async function carregar() {
     if (!perfil?.id) return
