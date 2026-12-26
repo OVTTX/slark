@@ -2,22 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { CATALOGO, PADRAO, acessoCompleto, ehVtx, podeUsar, preferenciasValidas, progressoNivel } from '../src/lib/personalizacao.js'
 
-test('admins and VTX accounts unlock the full catalog (except custom fonts for VTX)', () => {
-  const admin = { perfil: 'admin_slark' }
-  assert.ok(acessoCompleto(admin))
-  for (const item of CATALOGO) assert.ok(podeUsar(item, 0, true, admin))
-
-  for (const perfil of [{ perfil: 'aluno', nome: 'Conta VtX' }, { perfil: 'professor', email: 'vtx@example.com' }]) {
-    assert.ok(ehVtx(perfil))
+test('admins and VTX accounts unlock the full catalog including custom fonts without points', () => {
+  for (const perfil of [{ perfil: 'admin_slark' }, { perfil: 'aluno', nome: 'Conta VtX' }, { perfil: 'professor', email: 'vtx@example.com' }]) {
     assert.ok(acessoCompleto(perfil))
-    for (const item of CATALOGO) {
-      if (item.tipo === 'fonte' && item.id !== 'padrao') {
-        assert.equal(podeUsar(item, 9999, true, perfil), false)
-      } else {
-        assert.ok(podeUsar(item, 0, true, perfil))
-      }
-    }
-    assert.equal(preferenciasValidas({ ...PADRAO, fonte: 'clash' }, 9999, true, perfil).fonte, 'padrao')
+    for (const item of CATALOGO) assert.ok(podeUsar(item, 0, acessoCompleto(perfil)))
+    assert.equal(preferenciasValidas({ ...PADRAO, fonte: 'clash' }, 0, acessoCompleto(perfil)).fonte, 'clash')
   }
   assert.equal(acessoCompleto({ perfil: 'aluno', nome: 'Ana' }), false)
 })

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Check, Crown, Eye, LockKeyhole, Sparkles } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
 import { usePersonalizacao } from '../context/PersonalizacaoContext'
 import { CATALOGO, podeUsar, progressoNivel } from '../lib/personalizacao'
 const TODAS_CATEGORIAS = [
@@ -11,14 +10,12 @@ const TODAS_CATEGORIAS = [
 ]
 const numero = n => n.toLocaleString('pt-BR')
 export default function LojaPersonalizacao() {
-  const { perfil } = useAuth()
-  const { pontos, preferencias, completo, vtx, carregando, erro, salvando, aplicar, recarregar } = usePersonalizacao()
-  const categorias = vtx ? TODAS_CATEGORIAS.filter(([k]) => k !== 'fonte') : TODAS_CATEGORIAS
+  const { pontos, preferencias, completo, carregando, erro, salvando, aplicar, recarregar } = usePersonalizacao()
+  const categorias = TODAS_CATEGORIAS
   const [tipo, setTipo] = useState('skin')
   const [preview, setPreview] = useState(preferencias)
   const [aviso, setAviso] = useState('')
   useEffect(() => setPreview(preferencias), [preferencias.skin, preferencias.texto, preferencias.moldura, preferencias.fonte])
-  useEffect(() => { if (vtx && tipo === 'fonte') setTipo('skin') }, [vtx, tipo])
   useEffect(() => { void recarregar() }, [recarregar])
   const nivel = progressoNivel(pontos)
   const tema = CATALOGO.find(i => i.tipo === 'skin' && i.id === preview.skin)
@@ -41,7 +38,7 @@ export default function LojaPersonalizacao() {
     <div role="tablist" aria-label="Categorias de estilos" className="loja-tabs mt-7 flex flex-wrap gap-2">{categorias.map(([key, label], index) => <button role="tab" id={`estilo-tab-${key}`} aria-controls="estilos-catalogo" aria-selected={tipo === key} tabIndex={tipo === key ? 0 : -1} key={key} onClick={() => setTipo(key)} onKeyDown={e => { const len = categorias.length; const next = e.key === 'ArrowRight' ? (index + 1) % len : e.key === 'ArrowLeft' ? (index + len - 1) % len : null; if (next !== null) { e.preventDefault(); setTipo(categorias[next][0]); e.currentTarget.parentElement.children[next].focus() } }} className={`rounded-full border px-4 py-2.5 text-xs ${tipo === key ? 'bg-azul text-white' : 'text-texto/60 hover:bg-white/5'}`}>{label}</button>)}</div>
     {carregando && <p role="status" className="text-sm mt-5 text-texto/60">Buscando seus estilos…</p>}
     <div id="estilos-catalogo" role="tabpanel" aria-labelledby={`estilo-tab-${tipo}`} className="loja-grid mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">{CATALOGO.filter(i => i.tipo === tipo).map(item => {
-      const liberado = podeUsar(item, pontos, completo, perfil), ativo = preferencias[item.tipo] === item.id
+      const liberado = podeUsar(item, pontos, completo), ativo = preferencias[item.tipo] === item.id
       return <article key={item.id} className={`loja-item slark-panel p-5 ${ativo ? 'loja-item-ativo' : ''}`}>
         <div className="loja-amostra" style={{ background: item.fundo || 'var(--app-input)', color: tipo === 'texto' && preferencias.skin === 'ouro' ? (item.id === 'padrao' ? '#332A19' : item.id === 'dourado' ? '#805B13' : '#235379') : item.cor, fontFamily: tipo === 'fonte' ? item.fontFamily : undefined }} aria-hidden="true">{tipo === 'skin' ? <><span className="loja-mini-orbita"/><strong>Aa</strong></> : tipo === 'texto' || tipo === 'fonte' ? <strong>Aa</strong> : <span className={`loja-avatar moldura-${item.id}`}>S</span>}</div>
         <div className="flex items-center justify-between gap-2 mt-4"><h3 className="font-semibold text-white text-sm" style={tipo === 'fonte' ? { fontFamily: item.fontFamily } : undefined}>{item.nome}</h3>{ativo ? <Check size={16} className="text-azul"/> : !liberado ? <LockKeyhole size={14} className="text-texto/50"/> : null}</div>

@@ -1,4 +1,4 @@
--- Fontes de personalização por pontos (bloqueadas para contas VTX).
+-- Fontes de personalização por pontos (VTX e equipe têm acesso livre sem precisar de pontos).
 alter table public.personalizacoes_slark
   add column if not exists fonte text not null default 'padrao';
 
@@ -13,7 +13,6 @@ create or replace function public.validar_personalizacao_slark() returns trigger
 language plpgsql security invoker set search_path = '' as $$
 declare
   completo boolean;
-  eh_vtx boolean;
   pontos integer;
   necessario integer;
 begin
@@ -21,15 +20,9 @@ begin
     raise exception 'Esta personalização pertence a outra conta.' using errcode='42501';
   end if;
 
-  select
-    (u.perfil::text in ('admin_slark','professor','diretor') or u.nome ilike '%vtx%' or u.email ilike '%vtx%'),
-    (u.nome ilike '%vtx%' or u.email ilike '%vtx%')
-    into completo, eh_vtx
+  select (u.perfil::text in ('admin_slark','professor','diretor') or u.nome ilike '%vtx%' or u.email ilike '%vtx%')
+    into completo
   from public.usuarios u where u.id = auth.uid();
-
-  if coalesce(eh_vtx, false) and coalesce(new.fonte, 'padrao') <> 'padrao' then
-    raise exception 'Personalização de fontes não está disponível para contas VTX.' using errcode='42501';
-  end if;
 
   select coalesce(max(a.pontos), 0) into pontos from public.alunos a where a.usuario_id = auth.uid();
 

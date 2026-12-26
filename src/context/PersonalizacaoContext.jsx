@@ -32,14 +32,13 @@ export function PersonalizacaoProvider({ children }) {
     return ()=>{ request.current++;window.removeEventListener('focus',focus) }
   },[carregar])
   const current = state.id===id ? state : {pontos:0,preferencias:PADRAO,carregando:true,erro:''}
-  const preferencias = preferenciasValidas(current.preferencias,current.pontos,completo,perfil)
+  const preferencias = preferenciasValidas(current.preferencias,current.pontos,completo)
   async function aplicar(tipo,valor) {
     if (!id || current.carregando) throw Error('Aguarde o carregamento dos estilos e tente novamente.')
     if (salvando) throw Error('Aguarde o estilo anterior ser salvo.')
     if (current.erro) throw Error(current.erro)
     const item=CATALOGO.find(i=>i.tipo===tipo && i.id===valor)
-    if (tipo==='fonte' && valor!=='padrao' && vtx) throw Error('Personalização de fontes não está disponível para contas VTX.')
-    if (!podeUsar(item,current.pontos,completo,perfil)) throw Error('Você ainda não desbloqueou este estilo.')
+    if (!podeUsar(item,current.pontos,completo)) throw Error('Você ainda não desbloqueou este estilo.')
     const next={...preferencias,[tipo]:valor}
     setSalvando(true)
     try {

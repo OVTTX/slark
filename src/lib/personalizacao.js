@@ -32,15 +32,13 @@ export function ehVtx(perfil) {
 export function acessoCompleto(perfil) {
   return ['admin_slark', 'professor', 'diretor'].includes(perfil?.perfil) || ehVtx(perfil)
 }
-export function podeUsar(item, pontos = 0, completo = false, perfil = null) {
-  if (!item) return false
-  if (item.tipo === 'fonte' && item.id !== 'padrao' && ehVtx(perfil)) return false
-  return completo || Math.max(0, Number(pontos) || 0) >= item.pontos
+export function podeUsar(item, pontos = 0, completo = false) {
+  return Boolean(item) && (completo || Math.max(0, Number(pontos) || 0) >= item.pontos)
 }
-export function preferenciasValidas(preferencias, pontos, completo, perfil = null) {
+export function preferenciasValidas(preferencias, pontos, completo) {
   return Object.fromEntries(Object.entries(PADRAO).map(([tipo, fallback]) => {
     const item = CATALOGO.find(i => i.tipo === tipo && i.id === preferencias?.[tipo])
-    return [tipo, podeUsar(item, pontos, completo, perfil) ? item.id : fallback]
+    return [tipo, podeUsar(item, pontos, completo) ? item.id : fallback]
   }))
 }
 export function progressoNivel(pontos) {
