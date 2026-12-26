@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import {
   Bell, BookOpen, Megaphone, Rocket, Award, FolderKanban, Sparkles, Loader2, CheckCheck,
 } from 'lucide-react'
+import MuralComunicados from '../../components/MuralComunicados'
 
 const ICONE_TIPO = {
   aula_nova: BookOpen,
@@ -43,6 +44,7 @@ export default function AlunoNotificacoes() {
   const { perfil } = useAuth()
   const navigate = useNavigate()
   const [alunoId, setAlunoId] = useState(null)
+  const [salaId, setSalaId] = useState(null)
   const [notificacoes, setNotificacoes] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
@@ -53,10 +55,11 @@ export default function AlunoNotificacoes() {
     setCarregando(true)
     setErro('')
     try {
-      const { data: alunoData, error: eAluno } = await supabase.from('alunos').select('id').eq('usuario_id', perfil.id).maybeSingle()
+      const { data: alunoData, error: eAluno } = await supabase.from('alunos').select('id, sala_id').eq('usuario_id', perfil.id).maybeSingle()
       if (eAluno) throw eAluno
       if (!alunoData) { setNotificacoes([]); return }
       setAlunoId(alunoData.id)
+      setSalaId(alunoData.sala_id || null)
 
       const { data, error } = await supabase
         .from('notificacoes').select('*').eq('aluno_id', alunoData.id).order('criada_em', { ascending: false }).limit(100)
@@ -116,6 +119,8 @@ export default function AlunoNotificacoes() {
       </div>
 
       {erro && <p className="mt-6 text-sm text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">{erro}</p>}
+
+      <MuralComunicados papel="aluno" salaId={salaId} />
 
       {carregando ? (
         <div className="mt-10 text-texto/50">Carregando notificações…</div>

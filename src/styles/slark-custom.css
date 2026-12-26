@@ -33,6 +33,10 @@
 .slark-app[data-moldura=orbita] .app-profile-avatar {outline:2px solid #6FA8FF;outline-offset:3px;}
 .slark-app[data-moldura=constelacao] .app-profile-avatar {outline:2px dashed #A375DC;outline-offset:3px;}
 .slark-app[data-moldura=ouro] .app-profile-avatar {outline:2px solid #B18A35;outline-offset:3px;box-shadow:0 0 12px #B18A3540;}
+.slark-app[data-fonte=jakarta],.slark-app[data-fonte=jakarta] :is(h1,h2,h3,button,input,select,textarea,.font-display) {font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;}
+.slark-app[data-fonte=clash],.slark-app[data-fonte=clash] :is(h1,h2,h3,button,input,select,textarea,.font-display) {font-family:'Clash Display',ui-sans-serif,system-ui,sans-serif;}
+.slark-app[data-fonte=syne],.slark-app[data-fonte=syne] :is(h1,h2,h3,button,input,select,textarea,.font-display) {font-family:'Syne',ui-sans-serif,system-ui,sans-serif;}
+.slark-app[data-fonte=mono],.slark-app[data-fonte=mono] :is(h1,h2,h3,button,input,select,textarea,.font-display) {font-family:'JetBrains Mono',ui-monospace,monospace;}
 .loja-avatar {display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff12;font-weight:700;}
 .moldura-orbita {outline:2px solid #6FA8FF;outline-offset:3px;}
 .moldura-constelacao {outline:2px dashed #A375DC;outline-offset:3px;}

@@ -1,4 +1,4 @@
-export const PADRAO = Object.freeze({ skin: 'slark', texto: 'padrao', moldura: 'padrao' })
+export const PADRAO = Object.freeze({ skin: 'slark', texto: 'padrao', moldura: 'padrao', fonte: 'padrao' })
 export const CATALOGO = [
   { id:'slark', tipo:'skin', nome:'Slark Original', pontos:0, cor:'#0651C3', fundo:'#000026', descricao:'O seu universo em azul-noite.' },
   { id:'noir', tipo:'skin', nome:'Noir', pontos:0, cor:'#D1D1D1', fundo:'#000000', descricao:'Preto puro. Texto cinza-claro. O essencial em foco.' },
@@ -16,21 +16,31 @@ export const CATALOGO = [
   { id:'gelo', tipo:'texto', nome:'Gelo', pontos:100, cor:'#BDEEFF' },
   { id:'azul', tipo:'texto', nome:'Azul celeste', pontos:300, cor:'#9BC5FF' },
   { id:'dourado', tipo:'texto', nome:'Luz dourada', pontos:1000, cor:'#E8C878' },
+  { id:'padrao', tipo:'fonte', nome:'Fonte original', pontos:0, cor:'#FFFFFF', fontFamily:'inherit', descricao:'A tipografia padrão da Slark.' },
+  { id:'jakarta', tipo:'fonte', nome:'Plus Jakarta Sans', pontos:150, cor:'#BDEEFF', fontFamily:"'Plus Jakarta Sans', sans-serif", descricao:'Leitura limpa, moderna e equilibrada.' },
+  { id:'clash', tipo:'fonte', nome:'Clash Display Variable', pontos:400, cor:'#9BC5FF', fontFamily:"'Clash Display', sans-serif", descricao:'Tipografia variável geométrica e marcante.' },
+  { id:'syne', tipo:'fonte', nome:'Syne', pontos:800, cor:'#BF88FF', fontFamily:"'Syne', sans-serif", descricao:'Traço futurista e expressivo para destacar títulos.' },
+  { id:'mono', tipo:'fonte', nome:'JetBrains Mono', pontos:1200, cor:'#3FD08A', fontFamily:"'JetBrains Mono', monospace", descricao:'Estilo técnico e preciso inspirado em código.' },
   { id:'padrao', tipo:'moldura', nome:'Sem moldura', pontos:0, cor:'#7182A3' },
   { id:'orbita', tipo:'moldura', nome:'Órbita', pontos:200, cor:'#6FA8FF' },
   { id:'constelacao', tipo:'moldura', nome:'Constelação', pontos:500, cor:'#BF88FF' },
   { id:'ouro', tipo:'moldura', nome:'Moldura Gold', pontos:1500, cor:'#C79D42' },
 ]
+export function ehVtx(perfil) {
+  return /vtx/i.test(`${perfil?.nome || ''} ${perfil?.email || ''}`)
+}
 export function acessoCompleto(perfil) {
-  return ['admin_slark', 'professor', 'diretor'].includes(perfil?.perfil) || /vtx/i.test(`${perfil?.nome || ''} ${perfil?.email || ''}`)
+  return ['admin_slark', 'professor', 'diretor'].includes(perfil?.perfil) || ehVtx(perfil)
 }
-export function podeUsar(item, pontos = 0, completo = false) {
-  return Boolean(item) && (completo || Math.max(0, Number(pontos) || 0) >= item.pontos)
+export function podeUsar(item, pontos = 0, completo = false, perfil = null) {
+  if (!item) return false
+  if (item.tipo === 'fonte' && item.id !== 'padrao' && ehVtx(perfil)) return false
+  return completo || Math.max(0, Number(pontos) || 0) >= item.pontos
 }
-export function preferenciasValidas(preferencias, pontos, completo) {
+export function preferenciasValidas(preferencias, pontos, completo, perfil = null) {
   return Object.fromEntries(Object.entries(PADRAO).map(([tipo, fallback]) => {
     const item = CATALOGO.find(i => i.tipo === tipo && i.id === preferencias?.[tipo])
-    return [tipo, podeUsar(item, pontos, completo) ? item.id : fallback]
+    return [tipo, podeUsar(item, pontos, completo, perfil) ? item.id : fallback]
   }))
 }
 export function progressoNivel(pontos) {

@@ -4,6 +4,7 @@ import { Bell, Check, X } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { NOME_DIA_SEMANA } from '../../lib/gerarGrade'
+import MuralComunicados from '../../components/MuralComunicados'
 
 export default function ProfessorNotificacoes() {
   const { perfil } = useAuth()
@@ -42,6 +43,7 @@ export default function ProfessorNotificacoes() {
     <h1 className="flex items-center gap-3 text-3xl font-bold text-white"><Bell className="text-azul"/>Notificações</h1>
     <p className="mt-3 text-sm text-texto/60">A direção pode propor aulas fora da sua disponibilidade. Você escolhe aceitar ou recusar. A grade só muda com seu aceite.</p>
     <Link to="/professor/grade" className="inline-block mt-4 text-sm text-azul underline">Ver minha grade</Link>
+    <MuralComunicados papel="professor" />
     {erro && <div role="alert" className="mt-5 rounded-xl border p-4 text-sm text-red-400">{erro}<button className="ml-3 underline" onClick={carregar}>Atualizar</button></div>}
     {aviso && <p role="status" className="mt-4 text-sm text-texto">{aviso}</p>}
     {carregando ? <p className="mt-6">Buscando notificações…</p> : !pedidos.length ? <p className="mt-8 text-texto/60">Nenhuma solicitação de horário por enquanto.</p> : <div className="mt-6 space-y-4">

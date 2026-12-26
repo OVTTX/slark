@@ -2,7 +2,7 @@ import { createContext, useContext, useCallback, useEffect, useRef, useState } f
 import { useAuth } from './AuthContext'
 import { supabase } from '../lib/supabase'
 import { carregarEstilos, salvarEstilos } from '../lib/style-store'
-import { PADRAO, CATALOGO, acessoCompleto, podeUsar, preferenciasValidas } from '../lib/personalizacao'
+import { PADRAO, CATALOGO, acessoCompleto, ehVtx, podeUsar, preferenciasValidas } from '../lib/personalizacao'
 const Context = createContext(null)
 export function PersonalizacaoProvider({ children }) {
   const { perfil, demoAtiva } = useAuth()
@@ -13,6 +13,7 @@ export function PersonalizacaoProvider({ children }) {
   const [state,setState] = useState({ id:null, pontos:0, preferencias:PADRAO, carregando:true, erro:'' })
   const [salvando,setSalvando] = useState(false)
   const completo = acessoCompleto(perfil)
+  const vtx = ehVtx(perfil)
   const carregar = useCallback(async () => {
     const version = ++request.current
     if (!id) { setState({id:null,pontos:0,preferencias:PADRAO,carregando:false,erro:''});return }
@@ -31,13 +32,14 @@ export function PersonalizacaoProvider({ children }) {
     return ()=>{ request.current++;window.removeEventListener('focus',focus) }
   },[carregar])
   const current = state.id===id ? state : {pontos:0,preferencias:PADRAO,carregando:true,erro:''}
-  const preferencias = preferenciasValidas(current.preferencias,current.pontos,completo)
+  const preferencias = preferenciasValidas(current.preferencias,current.pontos,completo,perfil)
   async function aplicar(tipo,valor) {
     if (!id || current.carregando) throw Error('Aguarde o carregamento dos estilos e tente novamente.')
     if (salvando) throw Error('Aguarde o estilo anterior ser salvo.')
     if (current.erro) throw Error(current.erro)
     const item=CATALOGO.find(i=>i.tipo===tipo && i.id===valor)
-    if (!podeUsar(item,current.pontos,completo)) throw Error('Você ainda não desbloqueou este estilo.')
+    if (tipo==='fonte' && valor!=='padrao' && vtx) throw Error('Personalização de fontes não está disponível para contas VTX.')
+    if (!podeUsar(item,current.pontos,completo,perfil)) throw Error('Você ainda não desbloqueou este estilo.')
     const next={...preferencias,[tipo]:valor}
     setSalvando(true)
     try {
@@ -48,6 +50,6 @@ export function PersonalizacaoProvider({ children }) {
       }
     } finally {setSalvando(false)}
   }
-  return <Context.Provider value={{...current,preferencias,completo,salvando,aplicar,recarregar:carregar}}>{children}</Context.Provider>
+  return <Context.Provider value={{...current,preferencias,completo,vtx,salvando,aplicar,recarregar:carregar}}>{children}</Context.Provider>
 }
 export const usePersonalizacao=()=>useContext(Context)
