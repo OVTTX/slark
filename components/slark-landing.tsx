@@ -19,64 +19,99 @@ type Pillar = {
 }
 
 const WHATSAPP = "https://wa.me/5511945699915?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Slark%20para%20minha%20escola."
+const SITE_URL = "https://slark.site"
+const INSTAGRAM_URL = "https://instagram.com/larkedu"
 const PISA_SOURCE = "https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/brazil_61690648-en.html"
 
 const PILLARS: Pillar[] = [
   {
-    id: "app", audience: "PARA ALUNOS", label: "App Slark", meta: "Mapeamento & Gamificação", art: "aurora",
+    id: "app", audience: "PARA ALUNOS", label: "App Slark", meta: "Mapeamento, Trilhas & Estilos", art: "aurora",
     description: "Seu jeito de aprender encontra espaço para crescer.",
     files: [
-      { name: "Mapeamento de Características", meta: "IA & Perfil do Aluno" },
-      { name: "Times Complementares", meta: "Squads de Trabalho" },
-      { name: "Sistema de Selos", meta: "A cada 50 pontos" },
+      { name: "Mapeamento & Times", meta: "IA & Quartetos Complementares" },
+      { name: "Loja de Estilos & Fontes", meta: "Temas, Cores & Clash Display" },
+      { name: "Trilhas, Boletim & Avisos", meta: "Tempo Real & Gamificação" },
     ],
     details: [
-      "Com apoio de IA, a Slark mapeia características no contexto da aprendizagem: Observador, Detalhista, Criativo e Raciocínio Lógico. Esse mapa pode evoluir com o estudante; não é um diagnóstico de personalidade.",
-      "Times de 3 a 4 estudantes reúnem características que se complementam. Cada pessoa contribui com seu ponto de vista e aprende com os colegas.",
-      "Pontos e Selos reconhecem o progresso ao longo da jornada. A proposta prevê um novo Selo a cada 50 pontos conquistados.",
+      "Com apoio de IA, a Slark mapeia características no contexto da aprendizagem (Observador, Detalhista, Criativo e Raciocínio Lógico) e forma times de 3 a 4 estudantes onde cada perfil soma com os colegas.",
+      "Pontos e Selos desbloqueiam temas exclusivos (como Noir e Slark Gold), cores de títulos, molduras e fontes de personalização — incluindo Clash Display Variable — sem gastar seus pontos acumulados.",
+      "Trilhas interativas com entrega de trabalhos, boletim em tempo real, comunicados oficiais da diretoria com confirmação de leitura e rankings por turma e escola.",
     ],
   },
   {
-    id: "aula", audience: "PARA EDUCADORES", label: "Aula Slark", meta: "Suporte Docente por IA", art: "glacier",
+    id: "aula", audience: "PARA EDUCADORES", label: "Aula Slark", meta: "Suporte Docente & Presenças", art: "glacier",
     description: "Mais contexto para ensinar. Mais tempo para conectar.",
     files: [
-      { name: "Termômetro de Engajamento", meta: "Tempo Real" },
-      { name: "Diário de Aula Automático", meta: "Gerado com IA" },
-      { name: "Rede de Práticas Docentes", meta: "Troca entre Pares" },
+      { name: "Termômetro de Engajamento", meta: "Presença, Trilhas & Pontos" },
+      { name: "Chamada + Excel (.XLSX)", meta: "Exportar & Importar Planilhas" },
+      { name: "Ferramentas de Sala & IA", meta: "Diário, Grupos & Cronômetro" },
     ],
     details: [
-      "O Termômetro de Engajamento faz parte da proposta de acompanhamento da turma durante a aula, dando ao professor mais contexto para ajustar a dinâmica.",
-      "O diário apoiado por IA organiza registros da aula para revisão do professor. A tecnologia ajuda a documentar; a interpretação pedagógica continua com o educador.",
-      "A rede de práticas docentes propõe um espaço de troca de experiências entre professores, ampliando o repertório de estratégias para diferentes turmas.",
+      "O Termômetro de Engajamento combina presença (40%), progresso em trilhas (40%) e pontos (20%) em tempo real, redistribuindo pesos quando algum critério ainda não foi lançado.",
+      "Faça a chamada direto no app ou trabalhe com planilhas: exporte o histórico de presenças em .xlsx (lista + resumo por aluno) ou importe arquivos .xlsx/.csv no formato lista ou diário em matriz.",
+      "Ferramentas nativas para a rotina docente: sorteador, formação de grupos, cronômetro, notificações de grade, comunicados da diretoria e diário de aula apoiado por IA.",
     ],
   },
   {
-    id: "runaway", audience: "MATERIAL DIDÁTICO", label: "Ecossistema Runaway", meta: "Apostilas & Metodologia", art: "dusk",
+    id: "runaway", audience: "MATERIAL DIDÁTICO", label: "Ecossistema Runaway", meta: "Apostilas & Slark Live", art: "dusk",
     description: "Conteúdo que abre caminhos dentro e fora da sala.",
     files: [
       { name: "Apostilas Integradas com IA", meta: "Material Físico + Digital" },
-      { name: "Mapas Mentais", meta: "Final de cada Capítulo" },
-      { name: "Quizzes com Slark Live", meta: "Aprendizado Ativo" },
+      { name: "Mapas Mentais & Trilhas", meta: "Revisão e Trabalhos" },
+      { name: "Quizzes com Slark Live", meta: "Aprendizado Ativo ao Vivo" },
     ],
     details: [
       "O Runaway conecta material didático físico e digital à proposta de personalização da Slark, oferecendo apoio ao estudo e à exploração dos conteúdos.",
-      "Mapas mentais ao final dos capítulos organizam os principais conceitos para apoiar a revisão e conectar ideias.",
-      "Os quizzes com Slark Live conectam a turma a desafios em equipe, ao vivo. Os estudantes entram com o PIN compartilhado para participar da dinâmica.",
+      "Mapas mentais ao final dos capítulos e trilhas com barra fixa de trabalhos organizam os conceitos e facilitam o acompanhamento das entregas.",
+      "Os quizzes e torneios do Slark Live conectam a turma a desafios em equipe, ao vivo, com entrada rápida por PIN e pódio automático.",
     ],
   },
   {
-    id: "gestao", audience: "PARA GESTORES", label: "Dashboard Gestão", meta: "Métricas & Decisão", art: "ember",
-    description: "Uma visão da turma que começa em cada estudante.",
+    id: "gestao", audience: "PARA GESTORES", label: "Dashboard Gestão", meta: "Radar, Ficha 360° & Financeiro", art: "ember",
+    description: "Uma visão da escola inteira que começa em cada estudante.",
     files: [
-      { name: "Mapa de Competências", meta: "Visão por Turma" },
-      { name: "Perfis e Características", meta: "Análise Consolidada" },
-      { name: "Relatórios de Evolução", meta: "Decisão Orientada a Dados" },
+      { name: "Radar de Atenção & Ficha 360°", meta: "Alertas + Relatório em PDF" },
+      { name: "Salas, Alunos & Planilha Nativa", meta: "Cadastro em Lote CSV/XLSX" },
+      { name: "Comunicados & Financeiro", meta: "Mural, Inadimplência & Recibos" },
     ],
     details: [
-      "O mapa reúne informações de competências para apoiar a leitura da turma e o planejamento pedagógico da escola.",
-      "A visão consolidada aproxima a gestão das características dos estudantes. Os dados precisam ser interpretados no contexto da turma, sem transformar pessoas em rótulos.",
-      "O acompanhamento da evolução ajuda a equipe pedagógica a identificar necessidades e orientar decisões. A análise de dados apoia o julgamento de educadores e gestores.",
+      "O Radar de Atenção cruza frequência, boletim e entregas vencidas para destacar automaticamente alunos em risco. Com 1 clique, a Ficha 360° abre o histórico completo e gera PDF pronto para reunião de pais ou conselho de classe.",
+      "Salas e alunos unificados em uma só tela: cadastre turmas inteiras colando do Excel/Google Sheets na planilha nativa ou importando CSV/XLSX, gerencie times e acompanhe chamadas e correções de cada professor.",
+      "Dispare comunicados oficiais para toda a escola, professores ou salas específicas com confirmação de leitura, acompanhe inadimplência por sala, envie lembretes no WhatsApp, emita recibos em PDF e gerencie planos transparentes a R$ 17/aluno.",
     ],
+  },
+]
+
+const NEW_FEATURES = [
+  {
+    tag: "GESTÃO PEDAGÓGICA",
+    title: "Radar de Atenção & Ficha 360°",
+    text: "Identifique faltas seguidas, quedas no boletim e atividades pendentes antes da evasão. Abra a ficha completa de cada aluno e imprima em PDF para reuniões de pais e conselhos de classe.",
+  },
+  {
+    tag: "OPERACIONAL",
+    title: "Planilha Nativa, CSV & Presenças .XLSX",
+    text: "Cadastre turmas inteiras colando linhas direto do Excel ou Google Sheets — e exporte ou importe chamadas de presença em .xlsx com template pronto.",
+  },
+  {
+    tag: "COMUNICAÇÃO",
+    title: "Mural de Comunicados Oficiais",
+    text: "A diretoria publica avisos segmentados para toda a escola, só professores ou uma sala específica, com entrega no sininho e confirmação de leitura em tempo real.",
+  },
+  {
+    tag: "DOCÊNCIA",
+    title: "Acompanhamento Docente & Exportações",
+    text: "Visão consolidada de chamadas no mês, correções pendentes e trilhas publicadas por professor, além de exportação de boletins e relatórios em Excel e PDF.",
+  },
+  {
+    tag: "PERSONALIZAÇÃO",
+    title: "Loja de Estilos com Clash Display Variable",
+    text: "Novos dashboards no estilo Bento e personalização por pontos com temas exclusivos, cores de títulos, molduras e fontes como Clash Display Variable.",
+  },
+  {
+    tag: "FINANCEIRO",
+    title: "Planos Transparentes & Controle Escolar",
+    text: "Cálculo automático por aluno (R$ 17/aluno), simulador de vagas, taxa de inadimplência por sala, lembretes pelo WhatsApp e emissão rápida de recibos em PDF.",
   },
 ]
 
@@ -283,10 +318,29 @@ export default function SlarkLanding() {
           <div className="relative rounded-[28px] border border-[#E8E6FF]/20 bg-[#0E0B40]/80 p-6 shadow-[0_35px_90px_#00000040] sm:p-9"><div className="flex items-center justify-between text-[9px] tracking-widest text-[#E8E6FF]/45"><span>SLARK LIVE</span><span>EXEMPLO INTERATIVO</span></div><p className="mt-8 text-center text-[10px] tracking-[.2em] text-[#E8E6FF]/40">PIN ILUSTRATIVO</p><p className="mt-2 text-center text-5xl font-medium tracking-[.12em] sm:text-6xl">248 <span className="text-[#A3B6FF]">601</span></p><div className="mt-8 border-t border-[#E8E6FF]/15 pt-7"><h3 className="text-2xl font-medium tracking-tight">O que faz um time ir mais longe?</h3><div className="mt-5 grid gap-3">{["Pensar sempre igual", "Somar diferentes habilidades"].map((answer, index) => <button type="button" key={answer} aria-pressed={liveAnswer === index} onClick={() => setLiveAnswer(index)} className={`flex items-center gap-4 rounded-xl border px-4 py-4 text-left text-xs transition ${liveAnswer === index ? "border-[#8BA5FF] bg-[#2E5BFF]/20" : "border-[#E8E6FF]/15 hover:bg-[#E8E6FF]/5"}`}><span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[#E8E6FF]/10 text-[10px]">{index === 0 ? "A" : "B"}</span>{answer}</button>)}</div><p role="status" className="mt-5 min-h-10 text-xs leading-relaxed text-[#E8E6FF]/55">{liveAnswer === null ? "Escolha uma resposta e experimente a ideia." : liveAnswer === 1 ? "É isso! Características diferentes ampliam as possibilidades do time." : "Que tal somar os pontos fortes de cada pessoa? As diferenças também ensinam."}</p></div></div></div>
         </section>
 
-        <section id="contato" className="mx-auto max-w-7xl px-6 py-20 lg:px-10"><div className="slark-cta-frame relative overflow-hidden rounded-[32px] border border-[#E8E6FF]/15 bg-[linear-gradient(120deg,#0E0B40,#03005B)] px-7 py-14 text-center sm:px-12 sm:py-20"><span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 text-[240px] leading-none text-[#E8E6FF]/5">✳</span><p className="micro relative text-[#FBE3EA]/70">VAMOS CONVERSAR?</p><RevealText inheritTypography as="h2" className="relative mt-6 text-4xl font-medium leading-tight tracking-[-.05em] sm:text-6xl">A próxima conexão<br />{" "}<span className="editorial text-[#FBE3EA]">pode ser na sua escola.</span></RevealText><p className="relative mx-auto mt-6 max-w-lg text-sm leading-relaxed text-[#E8E6FF]/55">Conheça o Método Slark e converse com a equipe sobre uma demonstração para a sua instituição.</p><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="cta-primary relative mt-8 inline-flex items-center gap-8 rounded-full px-8 py-4 text-sm font-medium">Falar com a Slark <Arrow diagonal /></a></div></section>
+        <section id="novidades" className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24" aria-labelledby="novidades-titulo">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="micro flex items-center gap-2 text-[#E8E6FF]/45">05 / NOVIDADES NA PLATAFORMA <span className="rounded-full border border-[#8BA5FF]/40 bg-[#2E5BFF]/20 px-2 py-0.5 text-[9px] font-semibold text-[#B6C6FF]">NOVO</span></p>
+              <RevealText inheritTypography as="h2" id="novidades-titulo" className="mt-5 text-4xl font-medium leading-[1.08] tracking-[-.05em] sm:text-5xl">Mais poder para a escola.<br />{" "}<span className="editorial text-[#FBE3EA]">Mais clareza no dia a dia.</span></RevealText>
+            </div>
+            <p data-motion-reveal className="max-w-sm text-sm leading-relaxed text-[#E8E6FF]/55">Recursos recém-lançados para conectar diretoria, professores e estudantes em um único fluxo — da chamada em Excel à Ficha 360°.</p>
+          </div>
+          <div data-motion-group className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {NEW_FEATURES.map((item) => (
+              <article key={item.title} className="rounded-3xl border border-[#E8E6FF]/15 bg-[#0E0B40]/40 p-6 sm:p-7 transition-colors hover:border-[#8BA5FF]/40">
+                <span className="micro text-[#8BA5FF]">{item.tag}</span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight text-[#E8E6FF]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#E8E6FF]/55">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contato" className="mx-auto max-w-7xl px-6 py-20 lg:px-10"><div className="slark-cta-frame relative overflow-hidden rounded-[32px] border border-[#E8E6FF]/15 bg-[linear-gradient(120deg,#0E0B40,#03005B)] px-7 py-14 text-center sm:px-12 sm:py-20"><span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 text-[240px] leading-none text-[#E8E6FF]/5">✳</span><p className="micro relative text-[#FBE3EA]/70">VAMOS CONVERSAR?</p><RevealText inheritTypography as="h2" className="relative mt-6 text-4xl font-medium leading-tight tracking-[-.05em] sm:text-6xl">A próxima conexão<br />{" "}<span className="editorial text-[#FBE3EA]">pode ser na sua escola.</span></RevealText><p className="relative mx-auto mt-6 max-w-lg text-sm leading-relaxed text-[#E8E6FF]/55">Conheça o Método Slark e converse com a equipe sobre uma demonstração para a sua instituição.</p><div className="relative mt-8 flex flex-wrap items-center justify-center gap-4"><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="cta-primary inline-flex items-center gap-6 rounded-full px-8 py-4 text-sm font-medium">Falar no WhatsApp <Arrow diagonal /></a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-[#E8E6FF]/20 bg-[#E8E6FF]/5 px-6 py-4 text-sm text-[#E8E6FF] transition hover:bg-[#E8E6FF]/10">Instagram @larkedu <Arrow diagonal /></a><a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-[#E8E6FF]/20 bg-[#E8E6FF]/5 px-6 py-4 text-sm text-[#E8E6FF] transition hover:bg-[#E8E6FF]/10">slark.site <Arrow diagonal /></a></div></div></section>
       </main>
 
-      <footer className="border-t border-[#E8E6FF]/10"><div className="mx-auto max-w-7xl px-6 py-10 lg:px-10"><div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center"><div><a href="#" aria-label="Slark Educação, início"><Brand /></a><p className="mt-3 text-xs text-[#E8E6FF]/40">Cada mente é um universo.</p></div><div className="flex flex-wrap gap-6 text-xs text-[#E8E6FF]/65"><a href="https://slark.tech" target="_blank" rel="noopener noreferrer">slark.tech ↗</a><a href="https://instagram.com/slarkedu" target="_blank" rel="noopener noreferrer">@slarkedu ↗</a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="/login">Entrar no app ↗</a></div></div><div className="mt-9 flex flex-wrap justify-between gap-4 border-t border-[#E8E6FF]/10 pt-6 text-[10px] text-[#E8E6FF]/35"><span>© 2026 Slark Educação · Um produto Slark - Moorning Group</span><a href="/documentacao">Documentação ↗</a></div></div></footer>
+      <footer className="border-t border-[#E8E6FF]/10"><div className="mx-auto max-w-7xl px-6 py-10 lg:px-10"><div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center"><div><a href="#" aria-label="Slark Educação, início"><Brand /></a><p className="mt-3 text-xs text-[#E8E6FF]/40">Cada mente é um universo.</p></div><div className="flex flex-wrap gap-6 text-xs text-[#E8E6FF]/65"><a href={SITE_URL} target="_blank" rel="noopener noreferrer">slark.site ↗</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@larkedu ↗</a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="/login">Entrar no app ↗</a></div></div><div className="mt-9 flex flex-wrap justify-between gap-4 border-t border-[#E8E6FF]/10 pt-6 text-[10px] text-[#E8E6FF]/35"><span>© 2026 Slark Educação · Um produto Slark - Moorning Group</span><a href="/documentacao">Documentação ↗</a></div></div></footer>
 
       <dialog ref={dialog} aria-labelledby="slark-detail-title" onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} className="m-auto w-[calc(100%_-_2rem)] max-w-lg rounded-3xl border border-[#E8E6FF]/20 p-0 shadow-2xl">
         {selected && <div className="p-7 sm:p-9"><div className="flex items-start justify-between gap-4"><p className="micro text-[#AABFFF]">{selected.pillar.label}</p><button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Fechar detalhes" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#E8E6FF]/15 text-xl">×</button></div><RevealText inheritTypography as="h2" id="slark-detail-title" className="mt-5 text-3xl font-medium tracking-tight">{selected.pillar.files[selected.index].name}</RevealText><p className="mt-3 text-xs text-[#FBE3EA]/65">{selected.pillar.files[selected.index].meta}</p><p className="mt-6 text-sm leading-loose text-[#E8E6FF]/70">{selected.pillar.details[selected.index]}</p><p className="mt-6 border-t border-[#E8E6FF]/10 pt-5 text-[10px] leading-relaxed text-[#E8E6FF]/40">Conheça a proposta do ecossistema. Para consultar a disponibilidade de cada recurso na sua escola, fale com a equipe.</p><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="cta-primary mt-6 inline-flex items-center gap-5 rounded-full px-5 py-3 text-xs">Conversar sobre este recurso <Arrow diagonal /></a></div>}
