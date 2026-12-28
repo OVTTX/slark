@@ -804,67 +804,54 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 6. CTA Final & Footer em Liquid Glass */}
-      <footer id="contato" className="relative z-10 pt-16 pb-12">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <div className="lg-surface-strong relative overflow-hidden rounded-[40px] px-7 py-14 text-center sm:px-14 sm:py-20">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 900 420"
-              fill="none"
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
-            >
-              <circle cx="450" cy="210" r="140" stroke="white" strokeOpacity="0.45" strokeWidth="1" />
-              <circle cx="450" cy="210" r="230" stroke="white" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="4 8" />
-              <circle cx="450" cy="210" r="330" stroke="white" strokeOpacity="0.18" strokeWidth="0.75" />
-              <circle cx="310" cy="210" r="3" fill="white" />
-              <circle cx="680" cy="210" r="3" fill="white" />
-              <circle cx="450" cy="70" r="3" fill="white" />
-            </svg>
+      {/* 6. CTA Final & Footer em vidro fosco full-bleed (sem caixa no CTA nem retângulo no rodapé) */}
+      <footer
+        id="contato"
+        className="relative z-10 mt-16 border-t border-white/25 bg-black/30 backdrop-blur-xl"
+        style={{ WebkitBackdropFilter: "blur(24px) saturate(160%)" }}
+      >
+        <div className="mx-auto max-w-5xl px-5 pt-24 pb-20 text-center sm:px-8 sm:pt-32 sm:pb-24">
+          <h2 className="text-3xl font-medium italic tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.6)] sm:text-5xl lg:text-[62px]">
+            Leve a Slark para a sua escola!
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base font-normal italic leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)] sm:text-lg">
+            Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
+          </p>
 
-            <div className="relative">
-              <span className="lg-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-white uppercase">
-                Método Slark
-              </span>
-              <h2 className="mt-6 text-3xl font-bold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
-                Leve o Método Slark para sua escola.
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-                Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-                <a
-                  href={WHATSAPP_DEMO}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="lg-btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-                >
-                  Agendar Demonstração
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="/login"
-                  className="lg-btn-glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-                >
-                  Entrar na plataforma
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
+          {/* Dupla pílula Liquid Glass encapsulada */}
+          <div className="mt-10 flex justify-center">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+              <a
+                href={WHATSAPP_DEMO}
+                target="_blank"
+                rel="noreferrer"
+                className="lg-btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+              >
+                Agendar Demonstração
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/login"
+                className="lg-btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+              >
+                Entrar na plataforma
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
-          <div className="lg-surface flex flex-col items-center justify-between gap-5 rounded-3xl px-6 py-5 sm:flex-row">
+        {/* Rodapé igual, sem o retângulo de glass */}
+        <div className="mx-auto max-w-7xl px-5 pb-10 pt-6 sm:px-8">
+          <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
             <div className="flex items-center gap-3">
               <img src="/landing/logo.svg" alt="Slark" width={92} height={20} className="h-5 w-auto" />
-              <span className="text-xs text-white/75">
+              <span className="text-xs text-white/80">
                 © {new Date().getFullYear()} Slark Educação. Cada mente é um universo.
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-white/85">
+            <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-white/90">
               <a href={SITE_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
                 slark.site ↗
               </a>
