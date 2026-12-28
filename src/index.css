@@ -25,12 +25,12 @@
 }
 
 html, body, #root { min-height: 100%; }
-html, body { overflow-x: clip; max-width: 100vw; }
+html, body { overflow-x: clip; max-width: 100vw; scrollbar-width: none; -ms-overflow-style: none; }
 body { background: rgb(var(--c-bg)); -webkit-tap-highlight-color: transparent; transition: background-color .15s ease; }
 ::selection { background: #0651C3; color: #fff; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: rgba(90,140,240,.25); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(90,140,240,.4); }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 /* ---------- Otimizações para mobile ---------- */
 
