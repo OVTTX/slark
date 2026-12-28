@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
@@ -13,11 +14,9 @@ import {
   BarChart3,
   BookOpenCheck,
   Check,
-  Compass,
-  Layers,
+  Plus,
   Radio,
   Smartphone,
-  Users,
 } from "lucide-react"
 import { SlarkHeader } from "./ui/slark-header"
 
@@ -26,88 +25,139 @@ const WHATSAPP_DEMO =
 const SITE_URL = "https://slark.site"
 const INSTAGRAM_URL = "https://instagram.com/larkedu"
 
-const METHOD_PILLARS = [
-  {
-    code: "01",
-    title: "Diagnóstico Cognitivo por IA",
-    description:
-      "Mapeia padrões de raciocínio, atenção, criatividade e ritmo de aprendizagem de cada aluno sem padronizar mentes diferentes.",
-  },
-  {
-    code: "02",
-    title: "Trilhas Adaptativas & Quartetos",
-    description:
-      "Combina perfis complementares em equipes estratégicas e ajusta desafios, revisões e aprofundamentos conforme a evolução real.",
-  },
-  {
-    code: "03",
-    title: "Intervenção Pedagógica Precisa",
-    description:
-      "Transforma sinais de frequência, engajamento e desempenho em ações práticas para professores e coordenação antes que a lacuna cresça.",
-  },
+const MARQUEE_ITEMS = [
+  "MÉTODO SLARK",
+  "APP SLARK",
+  "AULA SLARK",
+  "SLARK LIVE",
+  "ECOSSISTEMA RUNAWAY",
+  "DASHBOARD ADMINISTRATIVO",
+  "RADAR DE ATENÇÃO",
+  "FICHA 360° EM PDF",
+  "PLANILHA NATIVA .XLSX",
+  "TERMÔMETRO DE ENGAJAMENTO",
 ]
 
-const ECOSYSTEM_CARDS = [
+const ECOSYSTEM_SHOWCASE = [
   {
     id: "app-slark",
     anchor: undefined,
-    tag: "ESTUDANTES",
+    index: "01",
+    category: "EXPERIÊNCIA DO ESTUDANTE",
     title: "App Slark",
     subtitle: "Jornada personalizada na palma da mão.",
     description:
-      "Trilhas interativas adaptadas por IA, boletim em tempo real, mural oficial de comunicados, rankings por turma e personalização da interface por conquistas.",
-    highlights: [
-      "Mapeamento contínuo de perfil de aprendizagem",
-      "Trilhas, entregas e feedbacks em tempo real",
-      "Gamificação positiva com temas e tipografias",
+      "Mapeamento contínuo de perfil de aprendizagem por IA, trilhas interativas, boletim em tempo real, mural oficial de comunicados e personalização de temas e tipografias por conquistas.",
+    metrics: [
+      { label: "Perfis cognitivos", value: "4 dimensões" },
+      { label: "Engajamento", value: "Gamificação ativa" },
     ],
+    tags: ["Trilhas IA", "Quartetos", "Boletim", "Estilos"],
     icon: Smartphone,
   },
   {
     id: "aula-slark",
     anchor: undefined,
-    tag: "EDUCADORES",
+    index: "02",
+    category: "ROTINA DOCENTE",
     title: "Aula Slark",
     subtitle: "Experiências ativas orientadas por dados.",
     description:
-      "Suporte docente completo em sala: Termômetro de Engajamento em tempo real, chamada integrada com exportação/importação .XLSX e ferramentas nativas de mediação.",
-    highlights: [
-      "Termômetro de Engajamento por turma e aluno",
-      "Chamada digital + planilhas Excel (.XLSX)",
-      "Formação inteligente de grupos e cronômetro",
+      "Termômetro de Engajamento por turma, chamada integrada com exportação e importação em Excel (.XLSX), sorteador, formação estratégica de grupos e cronômetro nativo de sala.",
+    metrics: [
+      { label: "Chamada & Diário", value: "Nativo + .XLSX" },
+      { label: "Leitura de turma", value: "Tempo real" },
     ],
+    tags: ["Termômetro", "Chamada .XLSX", "Ferramentas", "IA Docente"],
     icon: BookOpenCheck,
   },
   {
     id: "slark-live",
     anchor: "slark-live",
-    tag: "TEMPO REAL · IA",
+    index: "03",
+    category: "DINÂMICAS AO VIVO · IA",
     title: "Slark Live",
-    subtitle: "Quizzes e dinâmicas gamificadas em tempo real com adaptação por IA.",
+    subtitle: "Quizzes e dinâmicas gamificadas em tempo real.",
     description:
-      "Transforme revisões e diagnósticos em competições colaborativas ao vivo. Entrada instantânea por PIN, modo telão sem vazamento de gabarito e pódio automático.",
-    highlights: [
-      "Quizzes e torneios por equipes com entrada via PIN",
-      "Adaptação de ritmo e análise imediata de acertos",
-      "Pódio em tempo real integrado à pontuação da turma",
+      "Transforme revisões e diagnósticos em competições colaborativas por equipe. Entrada instantânea por PIN, modo telão protegido contra vazamento de gabarito e pódio automático.",
+    metrics: [
+      { label: "Entrada em sala", value: "PIN instantâneo" },
+      { label: "Formato", value: "Quizzes & Torneios" },
     ],
+    tags: ["Tempo Real", "Modo Telão", "Pódio Automático", "PIN"],
     icon: Radio,
     featured: true,
   },
   {
     id: "dashboard-admin",
     anchor: "dashboard",
-    tag: "GESTÃO B2B",
+    index: "04",
+    category: "GESTÃO ESCOLAR B2B",
     title: "Dashboard Administrativo",
-    subtitle: "Métricas e visão estratégica para gestores e escolas B2B.",
+    subtitle: "Visão estratégica da escola inteira em um lugar.",
     description:
-      "Visão executiva da escola inteira: Radar de Atenção para prevenção de evasão, Ficha 360° imprimível em PDF, cadastro em lote por Planilha Nativa e gestão financeira.",
-    highlights: [
-      "Radar de Atenção + Ficha 360° em PDF",
-      "Planilha Nativa com importação CSV/XLSX",
-      "Mural de Comunicados com confirmação de leitura",
+      "Radar de Atenção para antecipar riscos de evasão, Ficha 360° imprimível em PDF, Planilha Nativa para cadastrar turmas inteiras via CSV/XLSX, Mural de Comunicados e controle financeiro.",
+    metrics: [
+      { label: "Diagnóstico", value: "Radar + Ficha 360°" },
+      { label: "Operação", value: "CSV / XLSX nativo" },
     ],
+    tags: ["Radar de Atenção", "Ficha 360° PDF", "Comunicados", "Financeiro"],
     icon: BarChart3,
+  },
+]
+
+const METHOD_SERVICES = [
+  {
+    code: "01",
+    title: "Diagnóstico Cognitivo por IA",
+    scope: "Mapeamento individual",
+    description:
+      "Identifica como cada estudante observa, analisa, cria e resolve problemas — eliminando o ensino padronizado que nivela a turma por baixo.",
+  },
+  {
+    code: "02",
+    title: "Formação Estratégica de Quartetos",
+    scope: "Colaboração complementar",
+    description:
+      "Agrupa perfis complementares em equipes onde cada estudante ocupa um papel real, elevando autonomia, pertencimento e resultado coletivo.",
+  },
+  {
+    code: "03",
+    title: "Trilhas Adaptativas & Slark Live",
+    scope: "Ritmo vivo de sala",
+    description:
+      "Conecta conteúdos, trabalhos e dinâmicas ao vivo ao ritmo de cada turma, oferecendo dados imediatos para intervenções antes da prova.",
+  },
+  {
+    code: "04",
+    title: "Inteligência para Direção e Coordenação",
+    scope: "Prevenção e gestão B2B",
+    description:
+      "Cruza frequência, boletim e entregas no Radar de Atenção e gera a Ficha 360° em PDF pronta para conselhos de classe e reuniões com famílias.",
+  },
+]
+
+const PROCESS_STEPS = [
+  {
+    step: "01",
+    timing: "Dias 1–3",
+    title: "Importação & Estruturação",
+    description:
+      "Subimos salas, alunos e professores em minutos usando nossa Planilha Nativa com importação direta de CSV e Excel (.XLSX).",
+  },
+  {
+    step: "02",
+    timing: "Semana 1",
+    title: "Ativação Docente & Mapeamento",
+    description:
+      "Formação prática para o corpo docente, primeiros diagnósticos do Método Slark e formação inteligente dos quartetos por turma.",
+  },
+  {
+    step: "03",
+    timing: "Contínuo",
+    title: "Operação Viva & Evolução",
+    description:
+      "Acompanhamento em tempo real pelo Dashboard Administrativo, Radar de Atenção, Slark Live em sala e relatórios executivos para a gestão.",
   },
 ]
 
@@ -116,7 +166,7 @@ const RUNAWAY_PLANS = [
     name: "Slark Base",
     badge: "Essencial B2B",
     tagline:
-      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da escola.",
+      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola.",
     priceNote: "Sob medida por aluno ativo",
     featured: false,
     ctaLabel: "Solicitar proposta Base",
@@ -146,6 +196,29 @@ const RUNAWAY_PLANS = [
   },
 ]
 
+const FAQ_ITEMS = [
+  {
+    q: "Quanto tempo leva para implantar a Slark na escola?",
+    a: "A ativação técnica acontece em poucos dias: basta importar turmas e alunos via Planilha Nativa (.CSV ou .XLSX) e realizar o encontro de onboarding com professores e coordenação.",
+  },
+  {
+    q: "A IA substitui o professor em sala de aula?",
+    a: "Não. No Método Slark, a Inteligência Artificial elimina trabalho braçal e revela padrões de aprendizagem em tempo real para que o professor tenha mais contexto e tempo para mediar cada estudante.",
+  },
+  {
+    q: "Qual a diferença entre Slark Base e Slark Pro no Ecossistema Runaway?",
+    a: "O Slark Base entrega toda a fundação do Método Slark (App Slark, Aula Slark, Dashboard Administrativo e planilhas). O Slark Pro acrescenta Slark Live ilimitado, Radar de Atenção preditivo, Ficha 360° em PDF e consultoria pedagógica contínua.",
+  },
+  {
+    q: "Conseguimos importar alunos e presenças de planilhas que já usamos?",
+    a: "Sim. Tanto o cadastro em lote de alunos quanto o histórico de presenças aceitam colagem direta do Excel/Google Sheets ou upload de arquivos .XLSX e .CSV, além de exportação pronta para relatórios.",
+  },
+  {
+    q: "Como funciona o acesso para gestores, professores e alunos?",
+    a: "Cada perfil entra pela mesma plataforma com seu painel dedicado: Dashboard Administrativo para a diretoria, Aula Slark para educadores e App Slark para os estudantes, tanto no computador quanto no celular.",
+  },
+]
+
 function getScrollTop() {
   return Math.max(
     window.scrollY || 0,
@@ -161,6 +234,7 @@ export default function SlarkLanding() {
   const displayHeroProgressRef = useRef(0)
 
   const [videoReady, setVideoReady] = useState(false)
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   // Global & Hero scroll MotionValues
   const pageRaw = useMotionValue(0)
@@ -200,9 +274,7 @@ export default function SlarkLanding() {
               )
             }
           })
-          .catch(() => {
-            // Autoplay/unlock blocked; browser still allows scrubbing on loaded video
-          })
+          .catch(() => {})
       }
     }
 
@@ -244,7 +316,6 @@ export default function SlarkLanding() {
         Number.isFinite(video.duration) &&
         video.duration > 0
       ) {
-        // Reverse playback: scroll 0 -> 1 maps video.duration -> 0
         const maxTime = Math.max(0, video.duration - 0.04)
         const targetTime = Math.max(0, Math.min(maxTime, maxTime * (1 - settled)))
         if (Math.abs(video.currentTime - targetTime) > 0.018) {
@@ -305,19 +376,16 @@ export default function SlarkLanding() {
     }
   }, [heroRaw, pageRaw])
 
-  // Gentle neutral contrast scrim (zero purple) keeping aerial view bright & crisp
-  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.32, 0.58, 1], [0.06, 0.14, 0.4, 0.48])
+  // Gentle neutral contrast scrim keeping aerial view bright & crisp, deepening slightly below hero
+  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.25, 0.45, 1], [0.06, 0.14, 0.42, 0.5])
 
   // Synchronized copy across 400vh descent:
-  // 0% – 25%: Vista aérea
   const stage1Opacity = useTransform(heroProgress, [0, 0.18, 0.27], [1, 1, 0])
   const stage1Y = useTransform(heroProgress, [0, 0.27], [0, -40])
 
-  // 35% – 65%: Transição durante a descida
   const stage2Opacity = useTransform(heroProgress, [0.32, 0.42, 0.58, 0.68], [0, 1, 1, 0])
   const stage2Y = useTransform(heroProgress, [0.32, 0.48, 0.68], [32, 0, -28])
 
-  // 80% – 100%: Pouso exato no tabuleiro + CTAs
   const stage3Opacity = useTransform(heroProgress, [0.74, 0.85, 1], [0, 1, 1])
   const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
 
@@ -326,7 +394,7 @@ export default function SlarkLanding() {
       className="relative min-h-screen text-white antialiased selection:bg-white/30 selection:text-white"
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
     >
-      {/* Liquid Glass Design System (sem roxo) */}
+      {/* Liquid Glass & Studio Marquee Styles */}
       <style>{`
         .lg-surface {
           background: linear-gradient(
@@ -334,12 +402,12 @@ export default function SlarkLanding() {
             rgba(255, 255, 255, 0.16) 0%,
             rgba(255, 255, 255, 0.06) 48%,
             rgba(255, 255, 255, 0.12) 100%
-          ), rgba(8, 12, 16, 0.38);
+          ), rgba(8, 12, 16, 0.4);
           backdrop-filter: blur(28px) saturate(185%);
           -webkit-backdrop-filter: blur(28px) saturate(185%);
-          border: 1px solid rgba(255, 255, 255, 0.24);
+          border: 1px solid rgba(255, 255, 255, 0.22);
           box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
             inset 0 -1px 0 rgba(255, 255, 255, 0.08),
             0 20px 50px rgba(0, 0, 0, 0.34);
         }
@@ -349,12 +417,12 @@ export default function SlarkLanding() {
             rgba(255, 255, 255, 0.22) 0%,
             rgba(255, 255, 255, 0.08) 52%,
             rgba(255, 255, 255, 0.16) 100%
-          ), rgba(8, 12, 16, 0.46);
+          ), rgba(8, 12, 16, 0.48);
           backdrop-filter: blur(34px) saturate(200%);
           -webkit-backdrop-filter: blur(34px) saturate(200%);
           border: 1px solid rgba(255, 255, 255, 0.34);
           box-shadow:
-            inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
             inset 0 -1px 0 rgba(255, 255, 255, 0.12),
             0 28px 70px rgba(0, 0, 0, 0.42);
         }
@@ -404,14 +472,31 @@ export default function SlarkLanding() {
           border-color: rgba(255, 255, 255, 0.55);
           background: rgba(255, 255, 255, 0.22);
         }
+        @keyframes slark-marquee {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .slark-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: slark-marquee 34s linear infinite;
+          will-change: transform;
+        }
+        .slark-marquee-track:hover {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .slark-marquee-track {
+            animation: none;
+          }
+        }
       `}</style>
 
-      {/* VÍDEO COMO FUNDO FIXO — Reproduz de trás para frente (vista aérea -> tabuleiro no gramado) */}
+      {/* VÍDEO COMO FUNDO FIXO — Animação do xadrez (vista aérea -> pouso no tabuleiro) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0A0E12]"
       >
-        {/* Fallback instantâneo enquanto o vídeo carrega */}
         <img
           src="/landing/chess-aerial.jpg"
           alt=""
@@ -419,8 +504,6 @@ export default function SlarkLanding() {
             videoReady ? "opacity-0" : "opacity-100"
           }`}
         />
-
-        {/* Vídeo principal controlado ao contrário pelo scroll */}
         <video
           ref={videoRef}
           src="/landing/chess-descent.mp4"
@@ -430,8 +513,6 @@ export default function SlarkLanding() {
           preload="auto"
           className="h-full w-full object-cover object-center"
         />
-
-        {/* Véu neutro (sem roxo) apenas para contraste WCAG sobre o vídeo */}
         <motion.div
           style={{ opacity: contentBackdropOpacity }}
           className="absolute inset-0 bg-[#06090D]"
@@ -446,7 +527,7 @@ export default function SlarkLanding() {
         style={{ scaleX: smoothPageProgress }}
       />
 
-      {/* 1. Navbar unificada em Liquid Glass (mesma barra em todas as páginas) */}
+      {/* 1. Navbar unificada em Liquid Glass */}
       <SlarkHeader />
 
       {/* 2. Hero Scrollytelling (400vh — vídeo reproduzindo ao contrário: vista aérea -> tabuleiro) */}
@@ -494,13 +575,13 @@ export default function SlarkLanding() {
           >
             <div className="max-w-3xl">
               <p className="text-xs font-semibold tracking-[0.22em] text-white/85 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-                02 · Método Slark em Movimento
+                Método Slark em Movimento
               </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-[-0.035em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.72)] sm:text-5xl">
+              <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.72)] sm:text-5xl">
                 A Inteligência Artificial conecta cada estudante à sua melhor jornada.
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.72)] sm:text-base">
-                Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno — com o Método Slark.
+                Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno.
               </p>
             </div>
           </motion.div>
@@ -516,9 +597,9 @@ export default function SlarkLanding() {
           >
             <div className="max-w-3xl">
               <p className="text-xs font-semibold tracking-[0.22em] text-white/85 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-                03 · Método Slark em Posição
+                Método Slark em Posição
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.035em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
+              <h2 className="mt-3 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
                 Estratégia pedagógica viva para escolas que lideram o futuro.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-white/92 drop-shadow-[0_2px_18px_rgba(0,0,0,0.75)] sm:text-base">
@@ -538,57 +619,170 @@ export default function SlarkLanding() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="#metodo"
+                  href="#ecossistema"
                   className="lg-btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                 >
-                  Conhecer o Método Slark
+                  Explorar Ecossistema
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </motion.div>
-
         </div>
       </section>
 
-      {/* 3. Seção Método Slark (Liquid Glass sobre o fundo do tabuleiro) */}
-      <section id="metodo" className="relative z-10 py-24 sm:py-32">
+      {/* 3. Studio Ticker / Faixa contínua de capacidades */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 overflow-hidden border-y border-white/15 bg-black/25 py-4 backdrop-blur-xl"
+      >
+        <div className="slark-marquee-track items-center gap-10">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="flex items-center gap-10 text-[11px] font-semibold tracking-[0.26em] text-white/80 uppercase"
+            >
+              <span>{item}</span>
+              <span className="h-1 w-1 rounded-full bg-white/40" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Selected Ecosystem Showcase (estilo Design Studio — 4 frentes em destaque) */}
+      <section id="ecossistema" className="relative z-10 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.55 }}
-              className="flex flex-col justify-between py-2 lg:col-span-6"
+              className="max-w-2xl"
             >
-              <div>
-                <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
-                  <Compass className="h-3.5 w-3.5" />
-                  Método Slark
-                </span>
-                <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
-                  Metodologia ativa onde a IA amplifica o olhar humano.
-                </h2>
-                <p className="mt-5 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
-                  No <strong className="font-semibold text-white">Método Slark</strong>, cada estudante deixa de ser uma média estatística. Nossa Inteligência Artificial organiza perfis cognitivos, adapta trilhas de estudo e apoia o professor com dados claros — preservando o protagonismo humano em sala de aula.
-                </p>
-              </div>
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/75 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+                01 / Ecossistema do Produto
+              </p>
+              <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl lg:text-6xl">
+                Quatro frentes desenhadas para funcionar como uma só.
+              </h2>
+            </motion.div>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="max-w-sm text-sm font-medium leading-relaxed text-white/85 drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)] sm:text-base"
+            >
+              Do estudante à diretoria, cada ferramenta elimina atrito operacional e transforma dados em movimento pedagógico.
+            </motion.p>
+          </div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {ECOSYSTEM_SHOWCASE.map((item, idx) => {
+              const Icon = item.icon
+              return (
+                <motion.article
+                  key={item.id}
+                  id={item.anchor}
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.55, delay: idx * 0.06 }}
+                  className={`group flex flex-col justify-between rounded-[34px] p-7 transition-transform duration-300 hover:-translate-y-1.5 sm:p-9 ${
+                    item.featured ? "lg-surface-strong ring-1 ring-white/35" : "lg-surface"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-white/60">{item.index}</span>
+                        <span className="text-[11px] font-semibold tracking-[0.18em] text-white/80 uppercase">
+                          {item.category}
+                        </span>
+                      </div>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/12 text-white transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    </div>
+
+                    <h3 className="mt-7 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-base font-medium italic text-white/90">
+                      {item.subtitle}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-white/80">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-8">
+                    {/* Studio telemetry strip */}
+                    <div className="grid grid-cols-2 gap-3 border-y border-white/15 py-4">
+                      {item.metrics.map((metric) => (
+                        <div key={metric.label}>
+                          <div className="text-[11px] font-medium tracking-wider text-white/60 uppercase">
+                            {metric.label}
+                          </div>
+                          <div className="mt-1 text-sm font-semibold text-white">
+                            {metric.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Serviços & Metodologia — Método Slark (lista editorial numerada estilo Design Studio) */}
+      <section id="metodo" className="relative z-10 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-5"
+            >
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/75 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+                02 / Método Slark
+              </p>
+              <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
+                Metodologia ativa onde a IA amplifica o olhar humano.
+              </h2>
+              <p className="mt-5 text-base font-medium leading-relaxed text-white/88 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)]">
+                Cada estudante deixa de ser uma média estatística. Organizamos perfis cognitivos, trilhas adaptativas e dados claros para professores e gestores.
+              </p>
+
+              <div className="mt-8 grid grid-cols-3 gap-3">
                 {[
-                  { value: "4 perfis", label: "Mapeamento cognitivo complementar" },
-                  { value: "100%", label: "Integrado à rotina docente e gestora" },
-                  { value: "Tempo real", label: "Engajamento, trilhas e intervenções" },
+                  { value: "4", label: "Perfis cognitivos" },
+                  { value: "100%", label: "Rotina integrada" },
+                  { value: "Real", label: "Dados ao vivo" },
                 ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="lg-surface rounded-2xl p-4"
-                  >
-                    <div className="text-xl font-bold tracking-tight text-white">
+                  <div key={stat.label} className="lg-surface rounded-2xl p-4">
+                    <div className="text-2xl font-semibold tracking-tight text-white">
                       {stat.value}
                     </div>
-                    <div className="mt-1 text-xs leading-snug text-white/80">
+                    <div className="mt-1 text-[11px] leading-snug text-white/75">
                       {stat.label}
                     </div>
                   </div>
@@ -596,42 +790,36 @@ export default function SlarkLanding() {
               </div>
             </motion.div>
 
+            {/* Numbered editorial service rows */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="lg-surface flex flex-col justify-between rounded-[36px] p-7 sm:p-10 lg:col-span-6"
+              className="lg-surface rounded-[34px] p-6 sm:p-9 lg:col-span-7"
             >
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                <span className="text-xs font-semibold tracking-[0.18em] text-white/85 uppercase">
-                  Arquitetura da Aprendizagem
-                </span>
-                <span className="lg-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
-                  <Users className="h-3 w-3" />
-                  IA + Sala Ativa
-                </span>
-              </div>
-
-              <div className="mt-6 space-y-4">
-                {METHOD_PILLARS.map((pillar) => (
+              <div className="divide-y divide-white/15">
+                {METHOD_SERVICES.map((service) => (
                   <div
-                    key={pillar.code}
-                    className="rounded-2xl border border-white/20 bg-black/25 p-5 backdrop-blur-xl transition-colors hover:border-white/40 hover:bg-black/35"
+                    key={service.code}
+                    className="group py-6 first:pt-1 last:pb-1"
                   >
-                    <div className="flex items-start gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-xs font-bold text-white">
-                        {pillar.code}
-                      </span>
-                      <div>
-                        <h3 className="text-base font-semibold text-white">
-                          {pillar.title}
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-white/55">
+                          {service.code}
+                        </span>
+                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-white transition-transform duration-200 group-hover:translate-x-1 sm:text-2xl">
+                          {service.title}
                         </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-white/80">
-                          {pillar.description}
-                        </p>
                       </div>
+                      <span className="text-[11px] font-semibold tracking-[0.16em] text-white/65 uppercase">
+                        {service.scope}
+                      </span>
                     </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:pl-9">
+                      {service.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -640,8 +828,8 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 4. Ecossistema do Produto (Grid de 4 Cards Liquid Glass) */}
-      <section id="ecossistema" className="relative z-10 py-24 sm:py-32">
+      {/* 6. Processo de Implantação (3 etapas horizontais estilo Design Studio) */}
+      <section className="relative z-10 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -650,71 +838,47 @@ export default function SlarkLanding() {
             transition={{ duration: 0.55 }}
             className="max-w-2xl"
           >
-            <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
-              <Layers className="h-3.5 w-3.5" />
-              Ecossistema do Produto
-            </span>
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
-              Quatro frentes conectadas em tempo real.
-            </h2>
-            <p className="mt-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
-              Do estudante ao mantenedor, cada interface foi desenhada para eliminar ruído operacional e elevar o engajamento real.
+            <p className="text-xs font-semibold tracking-[0.22em] text-white/75 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+              03 / Processo
             </p>
+            <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
+              Da importação das turmas à escola operando em ritmo Slark.
+            </h2>
           </motion.div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {ECOSYSTEM_CARDS.map((card, index) => {
-              const Icon = card.icon
-              return (
-                <motion.article
-                  key={card.id}
-                  id={card.anchor}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className={`group flex flex-col rounded-[34px] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9 ${
-                    card.featured ? "lg-surface-strong" : "lg-surface"
-                  }`}
-                >
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {PROCESS_STEPS.map((item, idx) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="lg-surface flex flex-col justify-between rounded-[32px] p-7 sm:p-8"
+              >
+                <div>
                   <div className="flex items-center justify-between">
-                    <span className="lg-pill rounded-full px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-white uppercase">
-                      {card.tag}
+                    <span className="font-mono text-2xl font-light text-white/80">
+                      {item.step}
                     </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="h-5 w-5" />
-                    </div>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-white/90 uppercase">
+                      {item.timing}
+                    </span>
                   </div>
-
-                  <h3 className="mt-6 text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">
-                    {card.title}
+                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em] text-white">
+                    {item.title}
                   </h3>
-                  <p className="mt-2 text-sm font-semibold text-white/95 sm:text-base">
-                    {card.subtitle}
+                  <p className="mt-3 text-sm leading-relaxed text-white/80">
+                    {item.description}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-white/80">
-                    {card.description}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
-                    {card.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-xs text-white/90 sm:text-sm"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.article>
-              )
-            })}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Planos — Ecossistema Runaway (Slark Base vs Slark Pro em Liquid Glass) */}
+      {/* 7. Planos — Ecossistema Runaway (Slark Base vs Slark Pro) */}
       <section id="runaway" className="relative z-10 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <motion.div
@@ -724,10 +888,10 @@ export default function SlarkLanding() {
             transition={{ duration: 0.55 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
-              Ecossistema Runaway
-            </span>
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
+            <p className="text-xs font-semibold tracking-[0.22em] text-white/75 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+              04 / Ecossistema Runaway
+            </p>
+            <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
               Planos desenhados para o momento da sua instituição.
             </h2>
             <p className="mt-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
@@ -736,7 +900,7 @@ export default function SlarkLanding() {
             </p>
           </motion.div>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-2">
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-2">
             {RUNAWAY_PLANS.map((plan, idx) => (
               <motion.div
                 key={plan.name}
@@ -750,7 +914,7 @@ export default function SlarkLanding() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-2xl font-bold tracking-tight text-white">
+                    <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                       {plan.name}
                     </h3>
                     <span
@@ -804,7 +968,70 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 6. CTA Final & Footer em vidro fosco full-bleed (sem caixa no CTA nem retângulo no rodapé) */}
+      {/* 8. FAQ Interativo (estilo Design Studio) */}
+      <section className="relative z-10 py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.55 }}
+            className="text-center"
+          >
+            <p className="text-xs font-semibold tracking-[0.22em] text-white/75 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+              05 / Perguntas Frequentes
+            </p>
+            <h2 className="mt-4 text-3xl font-medium italic tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
+              Tudo o que gestores perguntam antes de começar.
+            </h2>
+          </motion.div>
+
+          <div className="lg-surface mt-12 divide-y divide-white/15 rounded-[34px] px-6 py-2 sm:px-9">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx
+              return (
+                <div key={item.q} className="py-5">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 text-left"
+                  >
+                    <span className="text-base font-semibold text-white sm:text-lg">
+                      {item.q}
+                    </span>
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-transform duration-300 ${
+                        isOpen ? "rotate-45" : ""
+                      }`}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pt-3 pr-10 text-sm leading-relaxed text-white/80 sm:text-base">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CTA Final & Footer em vidro fosco full-bleed (sem caixa no CTA nem retângulo no rodapé) */}
       <footer
         id="contato"
         className="relative z-10 mt-16 border-t border-white/25 bg-black/30 backdrop-blur-xl"
@@ -818,7 +1045,6 @@ export default function SlarkLanding() {
             Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
           </p>
 
-          {/* Dupla pílula Liquid Glass encapsulada */}
           <div className="mt-10 flex justify-center">
             <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl">
               <a
