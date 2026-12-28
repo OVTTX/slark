@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
@@ -16,24 +15,16 @@ import {
   Check,
   Compass,
   Layers,
-  Menu,
   Radio,
   Smartphone,
   Users,
-  X,
 } from "lucide-react"
+import { SlarkHeader } from "./ui/slark-header"
 
 const WHATSAPP_DEMO =
   "https://wa.me/5511945699915?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20M%C3%A9todo%20Slark%20para%20minha%20escola."
 const SITE_URL = "https://slark.site"
 const INSTAGRAM_URL = "https://instagram.com/larkedu"
-
-const NAV_LINKS = [
-  { href: "#metodo", label: "Método" },
-  { href: "#runaway", label: "Runaway" },
-  { href: "#slark-live", label: "Slark Live" },
-  { href: "#dashboard", label: "Dashboard" },
-]
 
 const METHOD_PILLARS = [
   {
@@ -169,8 +160,6 @@ export default function SlarkLanding() {
   const targetHeroProgressRef = useRef(0)
   const displayHeroProgressRef = useRef(0)
 
-  const [navScrolled, setNavScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [videoReady, setVideoReady] = useState(false)
 
   // Global & Hero scroll MotionValues
@@ -291,10 +280,6 @@ export default function SlarkLanding() {
       )
       const maxScroll = Math.max(1, docH - viewportH)
       pageRaw.set(Math.min(1, Math.max(0, scrollTop / maxScroll)))
-
-      const scrolled = scrollTop > 36
-      setNavScrolled(scrolled)
-      if (scrolled) setMobileMenuOpen(false)
 
       const heroEl = heroRef.current
       if (heroEl) {
@@ -461,111 +446,8 @@ export default function SlarkLanding() {
         style={{ scaleX: smoothPageProgress }}
       />
 
-      {/* 1. Navbar fixa centralizada em Liquid Glass (pílula principal + pílula Entre no app) */}
-      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
-        <div className="mx-auto flex max-w-5xl items-center justify-center gap-2.5">
-          {/* Pílula principal: Logo + Links + Agendar demo */}
-          <div
-            className={`flex items-center gap-4 rounded-full py-1.5 pl-5 pr-1.5 transition-all duration-300 sm:gap-6 sm:pl-6 ${
-              navScrolled ? "lg-surface-strong" : "lg-surface"
-            }`}
-          >
-            <a href="#topo" className="flex shrink-0 items-center focus:outline-none">
-              <img
-                src="/landing/logo.svg"
-                alt="Slark"
-                width={96}
-                height={20}
-                className="h-[18px] w-auto sm:h-5"
-              />
-            </a>
-
-            <nav aria-label="Navegação principal" className="hidden items-center gap-5 md:flex">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-[13px] font-medium text-white/85 transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <a
-              href={WHATSAPP_DEMO}
-              target="_blank"
-              rel="noreferrer"
-              className="lg-btn-glass hidden items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium md:inline-flex"
-            >
-              Agendar demo
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-
-            <button
-              type="button"
-              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={mobileMenuOpen}
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              className="lg-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-white md:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
-
-          {/* Pílula separada: Entre no app */}
-          <a
-            href="/login"
-            className={`hidden shrink-0 items-center justify-center rounded-full px-6 py-3 text-[13px] font-medium text-white transition-all hover:bg-white/20 md:inline-flex ${
-              navScrolled ? "lg-surface-strong" : "lg-surface"
-            }`}
-          >
-            Entre no app
-          </a>
-        </div>
-
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="lg-surface-strong mx-auto mt-3 max-w-md rounded-3xl p-4 md:hidden"
-            >
-              <nav className="flex flex-col gap-1">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-2xl px-4 py-3 text-sm font-medium text-white/90 transition-colors hover:bg-white/15"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <div className="mt-3 flex flex-col gap-2 border-t border-white/15 pt-3">
-                  <a
-                    href={WHATSAPP_DEMO}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="lg-btn-glass inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium"
-                  >
-                    Agendar demo
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="/login"
-                    className="lg-btn-primary rounded-full px-4 py-2.5 text-center text-sm font-semibold"
-                  >
-                    Entre no app
-                  </a>
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+      {/* 1. Navbar unificada em Liquid Glass (mesma barra em todas as páginas) */}
+      <SlarkHeader />
 
       {/* 2. Hero Scrollytelling (400vh — vídeo reproduzindo ao contrário: vista aérea -> tabuleiro) */}
       <section
