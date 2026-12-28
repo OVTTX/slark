@@ -493,8 +493,8 @@ export default function SlarkLanding() {
             }}
             className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
           >
-            <h1 className="max-w-4xl text-4xl font-medium italic tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-[68px]">
-              Cada mente é um universo.
+            <h1 className="max-w-5xl text-3xl font-medium italic leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[56px]">
+              O método de educação pra ensino médio que faz o aluno querer estudar
             </h1>
             <p className="mt-3 max-w-xl text-base font-normal italic text-white/95 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-xl">
               A escola não deixa-os igual, ela os une.
