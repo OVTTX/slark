@@ -378,12 +378,14 @@ export default function SlarkLanding() {
   // Synchronized copy across 400vh chess descent
   const stage1Opacity = useTransform(heroProgress, [0, 0.18, 0.27], [1, 1, 0])
   const stage1Y = useTransform(heroProgress, [0, 0.27], [0, -40])
+  const stage1PointerEvents = useTransform(heroProgress, (v) => (v < 0.26 ? "auto" : "none"))
 
   const stage2Opacity = useTransform(heroProgress, [0.32, 0.42, 0.58, 0.68], [0, 1, 1, 0])
   const stage2Y = useTransform(heroProgress, [0.32, 0.48, 0.68], [32, 0, -28])
 
   const stage3Opacity = useTransform(heroProgress, [0.74, 0.85, 1], [0, 1, 1])
   const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
+  const stage3PointerEvents = useTransform(heroProgress, (v) => (v > 0.72 ? "auto" : "none"))
 
   return (
     <div
@@ -486,9 +488,10 @@ export default function SlarkLanding() {
             style={{
               opacity: stage1Opacity,
               y: stage1Y,
+              pointerEvents: stage1PointerEvents,
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
           >
             <h1 className="max-w-4xl text-4xl font-medium italic tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-[68px]">
               Cada mente é um universo.
@@ -500,7 +503,7 @@ export default function SlarkLanding() {
               href={WHATSAPP_DEMO}
               target="_blank"
               rel="noreferrer"
-              className="hero-glass-btn mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium"
+              className="hero-glass-btn relative z-30 mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium"
             >
               Agendar demo
               <ArrowRight className="h-4 w-4" />
@@ -534,9 +537,10 @@ export default function SlarkLanding() {
             style={{
               opacity: stage3Opacity,
               y: stage3Y,
+              pointerEvents: stage3PointerEvents,
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-end px-5 pb-16 text-center sm:px-8 sm:pb-20"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-16 text-center sm:px-8 sm:pb-20"
           >
             <div className="max-w-3xl">
               <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#5B82FF] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
