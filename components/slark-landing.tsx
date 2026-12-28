@@ -9,7 +9,6 @@ import {
   useTransform,
 } from "framer-motion"
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
@@ -20,7 +19,6 @@ import {
   Menu,
   Radio,
   Smartphone,
-  Sparkles,
   Users,
   X,
 } from "lucide-react"
@@ -31,16 +29,10 @@ const SITE_URL = "https://slark.site"
 const INSTAGRAM_URL = "https://instagram.com/larkedu"
 
 const NAV_LINKS = [
-  { href: "#metodo", label: "Método Slark" },
+  { href: "#metodo", label: "Método" },
+  { href: "#runaway", label: "Runaway" },
   { href: "#slark-live", label: "Slark Live" },
-  { href: "#runaway", label: "Ecossistema Runaway" },
   { href: "#dashboard", label: "Dashboard" },
-]
-
-const SCROLL_STAGES = [
-  { id: "01", label: "Visão Sistêmica" },
-  { id: "02", label: "Transição" },
-  { id: "03", label: "Método Slark" },
 ]
 
 const METHOD_PILLARS = [
@@ -179,8 +171,6 @@ export default function SlarkLanding() {
 
   const [navScrolled, setNavScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [activeStage, setActiveStage] = useState(0)
-  const [heroInView, setHeroInView] = useState(true)
   const [videoReady, setVideoReady] = useState(false)
 
   // Global & Hero scroll MotionValues
@@ -313,11 +303,6 @@ export default function SlarkLanding() {
         const pHero = Math.min(1, Math.max(0, -rect.top / scrollableHero))
         targetHeroProgressRef.current = pHero
         heroRaw.set(pHero)
-        setHeroInView(rect.bottom > viewportH * 0.25)
-
-        if (pHero < 0.32) setActiveStage(0)
-        else if (pHero < 0.74) setActiveStage(1)
-        else setActiveStage(2)
       }
     }
 
@@ -335,8 +320,8 @@ export default function SlarkLanding() {
     }
   }, [heroRaw, pageRaw])
 
-  // Gentle neutral contrast scrim (zero purple) so Liquid Glass remains luminous over the video
-  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.35, 0.6, 1], [0.16, 0.22, 0.42, 0.5])
+  // Gentle neutral contrast scrim (zero purple) keeping aerial view bright & crisp
+  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.32, 0.58, 1], [0.06, 0.14, 0.4, 0.48])
 
   // Synchronized copy across 400vh descent:
   // 0% – 25%: Vista aérea
@@ -350,9 +335,6 @@ export default function SlarkLanding() {
   // 80% – 100%: Pouso exato no tabuleiro + CTAs
   const stage3Opacity = useTransform(heroProgress, [0.74, 0.85, 1], [0, 1, 1])
   const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
-
-  // Vertical timeline progress bar
-  const timelineScaleY = useTransform(heroProgress, [0, 1], [0.06, 1])
 
   return (
     <div
@@ -469,7 +451,7 @@ export default function SlarkLanding() {
           style={{ opacity: contentBackdropOpacity }}
           className="absolute inset-0 bg-[#06090D]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/35" />
       </div>
 
       {/* Barra de progresso global fina no topo */}
@@ -479,67 +461,67 @@ export default function SlarkLanding() {
         style={{ scaleX: smoothPageProgress }}
       />
 
-      {/* 1. Navbar fixa minimalista em Liquid Glass */}
-      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8">
-        <div
-          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 transition-all duration-300 sm:px-7 ${
-            navScrolled
-              ? "lg-surface-strong py-2.5"
-              : "border border-white/15 bg-black/20 py-3.5 backdrop-blur-md"
-          }`}
-        >
-          <a href="#topo" className="flex items-center gap-3 focus:outline-none">
-            <img
-              src="/landing/logo.svg"
-              alt="Slark"
-              width={104}
-              height={22}
-              className="h-5 w-auto sm:h-6"
-            />
-            <span className="hidden border-l border-white/25 pl-3 text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase sm:inline">
-              Educação
-            </span>
-          </a>
-
-          <nav aria-label="Navegação principal" className="hidden items-center gap-7 md:flex">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-white/85 transition-colors hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-2.5 md:flex">
-            <a
-              href="/login"
-              className="rounded-full px-4 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/15 hover:text-white"
-            >
-              Entrar
+      {/* 1. Navbar fixa centralizada em Liquid Glass (pílula principal + pílula Entre no app) */}
+      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+        <div className="mx-auto flex max-w-5xl items-center justify-center gap-2.5">
+          {/* Pílula principal: Logo + Links + Agendar demo */}
+          <div
+            className={`flex items-center gap-4 rounded-full py-1.5 pl-5 pr-1.5 transition-all duration-300 sm:gap-6 sm:pl-6 ${
+              navScrolled ? "lg-surface-strong" : "lg-surface"
+            }`}
+          >
+            <a href="#topo" className="flex shrink-0 items-center focus:outline-none">
+              <img
+                src="/landing/logo.svg"
+                alt="Slark"
+                width={96}
+                height={20}
+                className="h-[18px] w-auto sm:h-5"
+              />
             </a>
+
+            <nav aria-label="Navegação principal" className="hidden items-center gap-5 md:flex">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-[13px] font-medium text-white/85 transition-colors hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
             <a
               href={WHATSAPP_DEMO}
               target="_blank"
               rel="noreferrer"
-              className="lg-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold"
+              className="lg-btn-glass hidden items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium md:inline-flex"
             >
-              Agendar Demonstração
-              <ArrowUpRight className="h-4 w-4" />
+              Agendar demo
+              <ArrowRight className="h-3.5 w-3.5" />
             </a>
+
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="lg-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-white md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
 
-          <button
-            type="button"
-            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            className="lg-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-white md:hidden"
+          {/* Pílula separada: Entre no app */}
+          <a
+            href="/login"
+            className={`hidden shrink-0 items-center justify-center rounded-full px-6 py-3 text-[13px] font-medium text-white transition-all hover:bg-white/20 md:inline-flex ${
+              navScrolled ? "lg-surface-strong" : "lg-surface"
+            }`}
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            Entre no app
+          </a>
         </div>
 
         <AnimatePresence>
@@ -549,7 +531,7 @@ export default function SlarkLanding() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="lg-surface-strong mx-auto mt-3 max-w-7xl rounded-3xl p-4 md:hidden"
+              className="lg-surface-strong mx-auto mt-3 max-w-md rounded-3xl p-4 md:hidden"
             >
               <nav className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
@@ -564,19 +546,19 @@ export default function SlarkLanding() {
                 ))}
                 <div className="mt-3 flex flex-col gap-2 border-t border-white/15 pt-3">
                   <a
-                    href="/login"
-                    className="lg-btn-glass rounded-full px-4 py-2.5 text-center text-sm font-medium"
-                  >
-                    Entrar no app
-                  </a>
-                  <a
                     href={WHATSAPP_DEMO}
                     target="_blank"
                     rel="noreferrer"
-                    className="lg-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold"
+                    className="lg-btn-glass inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium"
                   >
-                    Agendar Demonstração
-                    <ArrowUpRight className="h-4 w-4" />
+                    Agendar demo
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href="/login"
+                    className="lg-btn-primary rounded-full px-4 py-2.5 text-center text-sm font-semibold"
+                  >
+                    Entre no app
                   </a>
                 </div>
               </nav>
@@ -593,38 +575,30 @@ export default function SlarkLanding() {
         className="relative z-10 h-[400vh] w-full"
       >
         <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-5 sm:px-8">
-          {/* 0% – 25% (Vista aérea) */}
+          {/* 0% – 25% (Primeira tela exata do design) */}
           <motion.div
             style={{
               opacity: stage1Opacity,
               y: stage1Y,
               willChange: "transform, opacity",
             }}
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+            className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
           >
-            <span className="lg-pill mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-white/95 uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-white" />
-              Educação Personalizada por IA · Método Slark
-            </span>
-            <h1 className="max-w-4xl text-4xl font-bold tracking-[-0.035em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl text-4xl font-medium italic tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-[68px]">
               Cada mente é um universo.
             </h1>
-            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] sm:text-lg">
-              Enxergue a estratégia por trás da aprendizagem personalizada.
+            <p className="mt-3 max-w-xl text-base font-normal italic text-white/95 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-xl">
+              A escola não deixa-os igual, ela os une.
             </p>
-
-            <div className="mt-12 flex flex-col items-center gap-3">
-              <span className="lg-pill rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-white/95 uppercase">
-                Role para descer ao tabuleiro
-              </span>
-              <motion.div
-                animate={{ y: [0, 7, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="lg-pill flex h-9 w-9 items-center justify-center rounded-full"
-              >
-                <ArrowDown className="h-4 w-4 text-white" />
-              </motion.div>
-            </div>
+            <a
+              href={WHATSAPP_DEMO}
+              target="_blank"
+              rel="noreferrer"
+              className="lg-btn-glass mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium"
+            >
+              Agendar demo
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </motion.div>
 
           {/* 35% – 65% (Durante a descida) */}
@@ -692,54 +666,6 @@ export default function SlarkLanding() {
             </div>
           </motion.div>
 
-          {/* Indicador vertical das 3 etapas (Liquid Glass) */}
-          <aside
-            aria-label="Etapas da descida"
-            className={`pointer-events-none fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 transition-opacity duration-300 lg:block xl:right-8 ${
-              heroInView ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <div className="lg-surface flex items-center gap-4 rounded-3xl px-4 py-4">
-              <div className="flex flex-col gap-5 text-right">
-                {SCROLL_STAGES.map((stage, idx) => {
-                  const isActive = activeStage === idx
-                  const isPassed = activeStage > idx
-                  return (
-                    <div
-                      key={stage.id}
-                      className={`transition-opacity duration-300 ${
-                        isActive ? "opacity-100" : isPassed ? "opacity-70" : "opacity-40"
-                      }`}
-                    >
-                      <div className="text-[10px] font-bold tracking-[0.2em] text-white/80 uppercase">
-                        {stage.id}
-                      </div>
-                      <div className="text-xs font-semibold text-white">{stage.label}</div>
-                    </div>
-                  )
-                })}
-              </div>
-
-              <div className="relative h-32 w-[3px] overflow-hidden rounded-full bg-white/20">
-                <motion.div
-                  style={{ scaleY: timelineScaleY, willChange: "transform" }}
-                  className="absolute inset-x-0 top-0 h-full origin-top rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
-                />
-              </div>
-            </div>
-          </aside>
-
-          {/* Indicador mobile */}
-          <div
-            className={`lg-pill pointer-events-none fixed bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold text-white transition-opacity duration-300 lg:hidden ${
-              heroInView ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            <span>
-              {SCROLL_STAGES[activeStage].id} · {SCROLL_STAGES[activeStage].label}
-            </span>
-          </div>
         </div>
       </section>
 
