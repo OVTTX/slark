@@ -173,12 +173,17 @@ function getScrollTop() {
 
 export default function SlarkLanding() {
   const heroRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const targetHeroProgressRef = useRef(0)
+  const displayHeroProgressRef = useRef(0)
+
   const [navScrolled, setNavScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeStage, setActiveStage] = useState(0)
   const [heroInView, setHeroInView] = useState(true)
+  const [videoReady, setVideoReady] = useState(false)
 
-  // Bulletproof scroll MotionValues (works regardless of window/body scroll container)
+  // Global & Hero scroll MotionValues
   const pageRaw = useMotionValue(0)
   const heroRaw = useMotionValue(0)
 
@@ -189,16 +194,105 @@ export default function SlarkLanding() {
   })
 
   const heroProgress = useSpring(heroRaw, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.2,
+    stiffness: 130,
+    damping: 26,
+    mass: 0.22,
   })
 
+  // Reverse-scrubbed video controller (duration -> 0) via rAF + lerp
   useEffect(() => {
-    let rafId = 0
+    const video = videoRef.current
+    if (!video) return
 
-    const update = () => {
-      rafId = 0
+    let unlocked = false
+    const unlockVideo = () => {
+      if (unlocked) return
+      unlocked = true
+      const playPromise = video.play()
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            video.pause()
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+              const p = displayHeroProgressRef.current
+              video.currentTime = Math.max(
+                0,
+                Math.min(video.duration - 0.04, video.duration * (1 - p))
+              )
+            }
+          })
+          .catch(() => {
+            // Autoplay/unlock blocked; browser still allows scrubbing on loaded video
+          })
+      }
+    }
+
+    const onLoadedMetadata = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        const p = targetHeroProgressRef.current
+        displayHeroProgressRef.current = p
+        video.currentTime = Math.max(
+          0,
+          Math.min(video.duration - 0.04, video.duration * (1 - p))
+        )
+        setVideoReady(true)
+      }
+    }
+
+    const onCanPlay = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        setVideoReady(true)
+      }
+    }
+
+    if (video.readyState >= 1) onLoadedMetadata()
+    video.addEventListener("loadedmetadata", onLoadedMetadata)
+    video.addEventListener("canplay", onCanPlay)
+    window.addEventListener("touchstart", unlockVideo, { passive: true, once: true })
+    window.addEventListener("pointerdown", unlockVideo, { passive: true, once: true })
+
+    let rafId = 0
+    const tick = () => {
+      const target = targetHeroProgressRef.current
+      const current = displayHeroProgressRef.current
+      const next = current + (target - current) * 0.14
+      const settled = Math.abs(target - next) < 0.0005 ? target : next
+      displayHeroProgressRef.current = settled
+
+      if (
+        video.readyState >= 2 &&
+        !video.seeking &&
+        Number.isFinite(video.duration) &&
+        video.duration > 0
+      ) {
+        // Reverse playback: scroll 0 -> 1 maps video.duration -> 0
+        const maxTime = Math.max(0, video.duration - 0.04)
+        const targetTime = Math.max(0, Math.min(maxTime, maxTime * (1 - settled)))
+        if (Math.abs(video.currentTime - targetTime) > 0.018) {
+          video.currentTime = targetTime
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      video.removeEventListener("loadedmetadata", onLoadedMetadata)
+      video.removeEventListener("canplay", onCanPlay)
+      window.removeEventListener("touchstart", unlockVideo)
+      window.removeEventListener("pointerdown", unlockVideo)
+    }
+  }, [])
+
+  // Scroll listener feeding global & hero progress (400vh container)
+  useEffect(() => {
+    let scrollRaf = 0
+
+    const updateScroll = () => {
+      scrollRaf = 0
       const scrollTop = getScrollTop()
       const viewportH = window.innerHeight || 1
       const docH = Math.max(
@@ -206,8 +300,7 @@ export default function SlarkLanding() {
         document.body.scrollHeight
       )
       const maxScroll = Math.max(1, docH - viewportH)
-      const pGlobal = Math.min(1, Math.max(0, scrollTop / maxScroll))
-      pageRaw.set(pGlobal)
+      pageRaw.set(Math.min(1, Math.max(0, scrollTop / maxScroll)))
 
       const scrolled = scrollTop > 36
       setNavScrolled(scrolled)
@@ -218,63 +311,55 @@ export default function SlarkLanding() {
         const rect = heroEl.getBoundingClientRect()
         const scrollableHero = Math.max(1, heroEl.offsetHeight - viewportH)
         const pHero = Math.min(1, Math.max(0, -rect.top / scrollableHero))
+        targetHeroProgressRef.current = pHero
         heroRaw.set(pHero)
         setHeroInView(rect.bottom > viewportH * 0.25)
 
-        if (pHero < 0.34) setActiveStage(0)
-        else if (pHero < 0.72) setActiveStage(1)
+        if (pHero < 0.32) setActiveStage(0)
+        else if (pHero < 0.74) setActiveStage(1)
         else setActiveStage(2)
       }
     }
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update)
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScroll)
     }
 
-    update()
+    updateScroll()
     window.addEventListener("scroll", onScroll, { passive: true, capture: true })
     window.addEventListener("resize", onScroll, { passive: true })
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId)
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf)
       window.removeEventListener("scroll", onScroll, true)
       window.removeEventListener("resize", onScroll)
     }
   }, [heroRaw, pageRaw])
 
-  // GPU-only camera descent: Image 1 (Vista Aérea) -> Image 2 (Posição Exata no Gramado)
-  const aerialScale = useTransform(heroProgress, [0, 0.68], [1.06, 1.32])
-  const aerialY = useTransform(heroProgress, [0, 0.68], ["0%", "-9%"])
-  const aerialOpacity = useTransform(heroProgress, [0, 0.3, 0.66], [1, 1, 0])
+  // Gentle neutral contrast scrim (zero purple) so Liquid Glass remains luminous over the video
+  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.35, 0.6, 1], [0.16, 0.22, 0.42, 0.5])
 
-  // Image 2 arrives smoothly and locks at full-screen (scale 1, y 0, opacity 1) as background
-  const groundScale = useTransform(heroProgress, [0.18, 0.78, 1], [1.18, 1, 1])
-  const groundY = useTransform(heroProgress, [0.18, 0.78, 1], ["8%", "0%", "0%"])
-  const groundOpacity = useTransform(heroProgress, [0.18, 0.68, 1], [0, 1, 1])
+  // Synchronized copy across 400vh descent:
+  // 0% – 25%: Vista aérea
+  const stage1Opacity = useTransform(heroProgress, [0, 0.18, 0.27], [1, 1, 0])
+  const stage1Y = useTransform(heroProgress, [0, 0.27], [0, -40])
 
-  // Gentle neutral depth veil when scrolling past the hero so Liquid Glass cards stay crystal-clear
-  const contentBackdropOpacity = useTransform(pageRaw, [0, 0.32, 0.55, 1], [0.18, 0.22, 0.42, 0.52])
+  // 35% – 65%: Transição durante a descida
+  const stage2Opacity = useTransform(heroProgress, [0.32, 0.42, 0.58, 0.68], [0, 1, 1, 0])
+  const stage2Y = useTransform(heroProgress, [0.32, 0.48, 0.68], [32, 0, -28])
 
-  // Stage 01 copy (0% -> 32%)
-  const stage1Opacity = useTransform(heroProgress, [0, 0.22, 0.34], [1, 1, 0])
-  const stage1Y = useTransform(heroProgress, [0, 0.34], [0, -44])
-
-  // Stage 02 transition copy (32% -> 68%)
-  const stage2Opacity = useTransform(heroProgress, [0.28, 0.44, 0.58, 0.72], [0, 1, 1, 0])
-  const stage2Y = useTransform(heroProgress, [0.28, 0.48, 0.72], [36, 0, -32])
-
-  // Stage 03 arrival copy + CTA (70% -> 100%)
-  const stage3Opacity = useTransform(heroProgress, [0.68, 0.84, 1], [0, 1, 1])
-  const stage3Y = useTransform(heroProgress, [0.68, 0.86, 1], [36, 0, 0])
+  // 80% – 100%: Pouso exato no tabuleiro + CTAs
+  const stage3Opacity = useTransform(heroProgress, [0.74, 0.85, 1], [0, 1, 1])
+  const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
 
   // Vertical timeline progress bar
-  const timelineScaleY = useTransform(heroProgress, [0, 1], [0.08, 1])
+  const timelineScaleY = useTransform(heroProgress, [0, 1], [0.06, 1])
 
   return (
     <div
       className="relative min-h-screen text-white antialiased selection:bg-white/30 selection:text-white"
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
     >
-      {/* Liquid Glass Design System */}
+      {/* Liquid Glass Design System (sem roxo) */}
       <style>{`
         .lg-surface {
           background: linear-gradient(
@@ -326,7 +411,7 @@ export default function SlarkLanding() {
           box-shadow:
             inset 0 1px 0 #ffffff,
             0 10px 28px rgba(0, 0, 0, 0.32);
-          transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .lg-btn-primary:hover {
           transform: translateY(-1px);
@@ -354,46 +439,32 @@ export default function SlarkLanding() {
         }
       `}</style>
 
-      {/* FOTO COMO FUNDO FIXO — Transição real da vista aérea (Img 1) até o gramado (Img 2) */}
+      {/* VÍDEO COMO FUNDO FIXO — Reproduz de trás para frente (vista aérea -> tabuleiro no gramado) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0A0E12]"
       >
-        {/* Imagem 2 (Posição Exata no Gramado) — cravada como fundo contínuo após a descida */}
-        <motion.div
-          style={{
-            scale: groundScale,
-            y: groundY,
-            opacity: groundOpacity,
-            willChange: "transform, opacity",
-          }}
-          className="absolute inset-0"
-        >
-          <img
-            src="/landing/chess-ground.jpg"
-            alt=""
-            className="h-full w-full object-cover object-center"
-          />
-        </motion.div>
+        {/* Fallback instantâneo enquanto o vídeo carrega */}
+        <img
+          src="/landing/chess-aerial.jpg"
+          alt=""
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+            videoReady ? "opacity-0" : "opacity-100"
+          }`}
+        />
 
-        {/* Imagem 1 (Vista Aérea) — visível em 0% e descendo suavemente */}
-        <motion.div
-          style={{
-            scale: aerialScale,
-            y: aerialY,
-            opacity: aerialOpacity,
-            willChange: "transform, opacity",
-          }}
-          className="absolute inset-0"
-        >
-          <img
-            src="/landing/chess-aerial.jpg"
-            alt=""
-            className="h-full w-full object-cover object-center"
-          />
-        </motion.div>
+        {/* Vídeo principal controlado ao contrário pelo scroll */}
+        <video
+          ref={videoRef}
+          src="/landing/chess-descent.mp4"
+          poster="/landing/chess-aerial.jpg"
+          muted
+          playsInline
+          preload="auto"
+          className="h-full w-full object-cover object-center"
+        />
 
-        {/* Véu neutro (sem roxo) apenas para garantir contraste WCAG dos textos sobre a foto */}
+        {/* Véu neutro (sem roxo) apenas para contraste WCAG sobre o vídeo */}
         <motion.div
           style={{ opacity: contentBackdropOpacity }}
           className="absolute inset-0 bg-[#06090D]"
@@ -401,7 +472,7 @@ export default function SlarkLanding() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/55" />
       </div>
 
-      {/* Barra de progresso fina no topo (branco cristalino, GPU scaleX) */}
+      {/* Barra de progresso global fina no topo */}
       <motion.div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-white/50 via-white to-white/75 shadow-[0_0_12px_rgba(255,255,255,0.65)]"
@@ -514,15 +585,15 @@ export default function SlarkLanding() {
         </AnimatePresence>
       </header>
 
-      {/* 2. Hero Scrollytelling (340vh de descida da vista aérea até o tabuleiro) */}
+      {/* 2. Hero Scrollytelling (400vh — vídeo reproduzindo ao contrário: vista aérea -> tabuleiro) */}
       <section
         id="topo"
         ref={heroRef}
         aria-label="Apresentação Slark"
-        className="relative z-10 h-[340vh] w-full"
+        className="relative z-10 h-[400vh] w-full"
       >
         <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-5 sm:px-8">
-          {/* Etapa 01: 0% do scroll — Vista Aérea */}
+          {/* 0% – 25% (Vista aérea) */}
           <motion.div
             style={{
               opacity: stage1Opacity,
@@ -539,7 +610,7 @@ export default function SlarkLanding() {
               Cada mente é um universo.
             </h1>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] sm:text-lg">
-              Do olhar estratégico sobre toda a escola até o movimento exato que desperta o potencial de cada estudante.
+              Enxergue a estratégia por trás da aprendizagem personalizada.
             </p>
 
             <div className="mt-12 flex flex-col items-center gap-3">
@@ -556,7 +627,7 @@ export default function SlarkLanding() {
             </div>
           </motion.div>
 
-          {/* Etapa 02: Transição intermediária */}
+          {/* 35% – 65% (Durante a descida) */}
           <motion.div
             style={{
               opacity: stage2Opacity,
@@ -567,18 +638,18 @@ export default function SlarkLanding() {
           >
             <div className="lg-surface max-w-2xl rounded-[32px] px-7 py-8 sm:px-10 sm:py-10">
               <p className="text-xs font-semibold tracking-[0.2em] text-white/75 uppercase">
-                02 · Transição de Perspectiva
+                02 · Método Slark em Movimento
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-                Ensinar no atacado nunca enxergou a jogada de cada aluno.
+                A Inteligência Artificial conecta cada estudante à sua melhor jornada.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-base">
-                A Inteligência Artificial da Slark desce do panorama institucional até o ritmo, o perfil e o próximo passo de cada estudante.
+                Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno — com o Método Slark.
               </p>
             </div>
           </motion.div>
 
-          {/* Etapa 03: 100% da descida — Cravado no tabuleiro + CTA em Liquid Glass */}
+          {/* 80% – 100% (Pouso exato no tabuleiro) */}
           <motion.div
             style={{
               opacity: stage3Opacity,
@@ -672,11 +743,10 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 3. Seção Método Slark (Liquid Glass flutuando sobre a foto de fundo) */}
+      {/* 3. Seção Método Slark (Liquid Glass sobre o fundo do tabuleiro) */}
       <section id="metodo" className="relative z-10 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-stretch gap-8 lg:grid-cols-12">
-            {/* Narrative card */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -718,7 +788,6 @@ export default function SlarkLanding() {
               </div>
             </motion.div>
 
-            {/* Pillars Liquid Glass stack */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -927,11 +996,10 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 6. CTA Final & Footer em Liquid Glass sobre a foto */}
+      {/* 6. CTA Final & Footer em Liquid Glass */}
       <footer id="contato" className="relative z-10 pt-16 pb-12">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="lg-surface-strong relative overflow-hidden rounded-[40px] px-7 py-14 text-center sm:px-14 sm:py-20">
-            {/* Órbitas geométricas sutis em branco/prata (sem roxo) */}
             <svg
               aria-hidden="true"
               viewBox="0 0 900 420"
@@ -979,7 +1047,6 @@ export default function SlarkLanding() {
           </div>
         </div>
 
-        {/* Footer bar em Liquid Glass */}
         <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
           <div className="lg-surface flex flex-col items-center justify-between gap-5 rounded-3xl px-6 py-5 sm:flex-row">
             <div className="flex items-center gap-3">
