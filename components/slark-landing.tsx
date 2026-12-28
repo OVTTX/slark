@@ -387,15 +387,15 @@ export default function SlarkLanding() {
 
   return (
     <div
-      className="min-h-screen bg-[#0A0A0A] text-[#F5F0E8] antialiased selection:bg-[#FF4D00] selection:text-[#0A0A0A]"
+      className="min-h-screen bg-[#0A0A0A] text-[#F5F7FF] antialiased selection:bg-[#2E5BFF] selection:text-white"
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
     >
       <style>{`
         .font-display {
-          font-family: 'Clash Display', 'Plus Jakarta Sans', sans-serif;
+          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
         .font-heading {
-          font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
         .font-mono-code {
           font-family: 'JetBrains Mono', monospace;
@@ -436,10 +436,10 @@ export default function SlarkLanding() {
         }
       `}</style>
 
-      {/* Barra fina de progresso no topo (#FF4D00) */}
+      {/* Barra fina de progresso no topo (#2E5BFF) */}
       <motion.div
         aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-[#FF4D00]"
+        className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-[#2E5BFF]"
         style={{ scaleX: smoothPageProgress }}
       />
 
@@ -517,13 +517,13 @@ export default function SlarkLanding() {
             className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
           >
             <div className="max-w-3xl">
-              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#FF4D00] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#5B82FF] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 MÉTODO SLARK EM MOVIMENTO
               </p>
-              <h2 className="font-display mt-4 text-3xl font-semibold tracking-[-0.03em] text-[#F5F0E8] drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-6xl">
+              <h2 className="font-display mt-4 text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-6xl">
                 A IA conecta cada estudante à sua melhor jornada.
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#F5F0E8]/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)] sm:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)] sm:text-base">
                 Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno.
               </p>
             </div>
@@ -539,10 +539,10 @@ export default function SlarkLanding() {
             className="absolute inset-0 z-10 flex flex-col items-center justify-end px-5 pb-16 text-center sm:px-8 sm:pb-20"
           >
             <div className="max-w-3xl">
-              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#FF4D00] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#5B82FF] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 MÉTODO SLARK EM POSIÇÃO
               </p>
-              <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#F5F0E8] drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
+              <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
                 Estratégia pedagógica viva para escolas que lideram o futuro.
               </h2>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -550,7 +550,7 @@ export default function SlarkLanding() {
                   href={WHATSAPP_DEMO}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF4D00] px-7 py-3 text-sm font-semibold text-[#0A0A0A] transition-transform hover:-translate-y-0.5 hover:bg-[#ff621f]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
                 >
                   Agendar Demonstração
                   <ArrowUpRight className="h-4 w-4" />
@@ -575,16 +575,16 @@ export default function SlarkLanding() {
       {/* 3. Kinetic Marquee Ticker */}
       <div
         aria-hidden="true"
-        className="overflow-hidden border-y border-[#F5F0E8]/10 bg-[#0A0A0A] py-5"
+        className="overflow-hidden border-y border-white/10 bg-[#0A0A0A] py-5"
       >
         <div className="slark-marquee-track items-center gap-10">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
             <span
               key={`${item}-${i}`}
-              className="font-mono-code flex items-center gap-10 text-xs font-medium tracking-[0.24em] text-[#F5F0E8]/75 uppercase"
+              className="font-mono-code flex items-center gap-10 text-xs font-medium tracking-[0.24em] text-white/75 uppercase"
             >
               <span>{item}</span>
-              <span className="text-[#FF4D00]">✦</span>
+              <span className="text-[#2E5BFF]">✦</span>
             </span>
           ))}
         </div>
@@ -593,7 +593,7 @@ export default function SlarkLanding() {
       {/* 4. Selected Ecosystem Showcase (estilo Design Studio — Selected Work) */}
       <section id="ecossistema" className="bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#F5F0E8]/10 pb-10 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -601,15 +601,15 @@ export default function SlarkLanding() {
               transition={{ duration: 0.5 }}
               className="max-w-2xl"
             >
-              <span className="font-mono-code text-xs tracking-[0.2em] text-[#FF4D00] uppercase">
+              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
                 01 / ECOSSISTEMA SELECIONADO
               </span>
-              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl lg:text-6xl">
+              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
                 Quatro frentes desenhadas para operar como uma só.
               </h2>
             </motion.div>
 
-            <p className="max-w-sm text-sm leading-relaxed text-[#F5F0E8]/60 sm:text-base">
+            <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-base">
               Do estudante à diretoria, cada produto elimina ruído operacional e transforma dados em evolução pedagógica real.
             </p>
           </div>
@@ -627,44 +627,44 @@ export default function SlarkLanding() {
                   transition={{ duration: 0.5, delay: idx * 0.06 }}
                   className={`group flex flex-col justify-between rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-9 ${
                     item.featured
-                      ? "border-[#FF4D00]/45 bg-[#12100E] hover:border-[#FF4D00]"
-                      : "border-[#F5F0E8]/10 bg-[#111111] hover:border-[#F5F0E8]/30"
+                      ? "border-[#2E5BFF]/50 bg-[#0D1120] hover:border-[#2E5BFF]"
+                      : "border-white/10 bg-[#111114] hover:border-white/30"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono-code text-xs font-semibold text-[#FF4D00]">
+                        <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
                           {item.index}
                         </span>
-                        <span className="font-mono-code text-[11px] tracking-[0.16em] text-[#F5F0E8]/55 uppercase">
+                        <span className="font-mono-code text-[11px] tracking-[0.16em] text-white/55 uppercase">
                           {item.category}
                         </span>
                       </div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F5F0E8]/12 bg-[#0A0A0A] text-[#F5F0E8] transition-colors group-hover:border-[#FF4D00]/50 group-hover:text-[#FF4D00]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/12 bg-[#0A0A0A] text-white transition-colors group-hover:border-[#2E5BFF]/60 group-hover:text-[#5B82FF]">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
 
-                    <h3 className="font-display mt-7 text-3xl font-semibold tracking-[-0.025em] text-[#F5F0E8] sm:text-4xl">
+                    <h3 className="font-display mt-7 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-base font-medium text-[#F5F0E8]/85">
+                    <p className="mt-2 text-base font-medium text-white/85">
                       {item.subtitle}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#F5F0E8]/60">
+                    <p className="mt-4 text-sm leading-relaxed text-white/60">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="mt-8">
-                    <div className="grid grid-cols-2 gap-4 border-y border-[#F5F0E8]/10 py-4">
+                    <div className="grid grid-cols-2 gap-4 border-y border-white/10 py-4">
                       {item.metrics.map((metric) => (
                         <div key={metric.label}>
-                          <div className="font-mono-code text-[10px] tracking-[0.16em] text-[#F5F0E8]/45 uppercase">
+                          <div className="font-mono-code text-[10px] tracking-[0.16em] text-white/45 uppercase">
                             {metric.label}
                           </div>
-                          <div className="mt-1 text-sm font-semibold text-[#F5F0E8]">
+                          <div className="mt-1 text-sm font-semibold text-white">
                             {metric.value}
                           </div>
                         </div>
@@ -675,7 +675,7 @@ export default function SlarkLanding() {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono-code rounded-full border border-[#F5F0E8]/12 bg-[#0A0A0A] px-3 py-1 text-[11px] text-[#F5F0E8]/75"
+                          className="font-mono-code rounded-full border border-white/12 bg-[#0A0A0A] px-3 py-1 text-[11px] text-white/75"
                         >
                           {tag}
                         </span>
@@ -690,7 +690,7 @@ export default function SlarkLanding() {
       </section>
 
       {/* 5. Serviços & Metodologia — Método Slark (lista editorial numerada com hairline dividers) */}
-      <section id="metodo" className="border-t border-[#F5F0E8]/10 bg-[#0A0A0A] py-24 sm:py-32">
+      <section id="metodo" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <motion.div
@@ -700,13 +700,13 @@ export default function SlarkLanding() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-5"
             >
-              <span className="font-mono-code text-xs tracking-[0.2em] text-[#FF4D00] uppercase">
+              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
                 02 / MÉTODO SLARK
               </span>
-              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl">
+              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Metodologia ativa onde a IA amplifica o olhar humano.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#F5F0E8]/65">
+              <p className="mt-5 text-base leading-relaxed text-white/65">
                 Cada estudante deixa de ser uma média estatística. Organizamos perfis cognitivos, trilhas adaptativas e dados claros para professores e gestores.
               </p>
 
@@ -718,12 +718,12 @@ export default function SlarkLanding() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-[#F5F0E8]/10 bg-[#111111] p-4"
+                    className="rounded-2xl border border-white/10 bg-[#111114] p-4"
                   >
-                    <div className="font-display text-2xl font-semibold text-[#F5F0E8]">
+                    <div className="font-display text-2xl font-semibold text-white">
                       {stat.value}
                     </div>
-                    <div className="mt-1 text-[11px] leading-snug text-[#F5F0E8]/55">
+                    <div className="mt-1 text-[11px] leading-snug text-white/55">
                       {stat.label}
                     </div>
                   </div>
@@ -731,26 +731,26 @@ export default function SlarkLanding() {
               </div>
             </motion.div>
 
-            <div className="divide-y divide-[#F5F0E8]/12 border-y border-[#F5F0E8]/12 lg:col-span-7">
+            <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
               {METHOD_SERVICES.map((service) => (
                 <div
                   key={service.code}
-                  className="group py-7 transition-colors hover:bg-[#111111]/60 sm:px-5"
+                  className="group py-7 transition-colors hover:bg-[#111114]/70 sm:px-5"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono-code text-xs font-semibold text-[#FF4D00]">
+                      <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
                         {service.code}
                       </span>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F0E8] transition-transform duration-200 group-hover:translate-x-1.5">
+                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white transition-transform duration-200 group-hover:translate-x-1.5">
                         {service.title}
                       </h3>
                     </div>
-                    <span className="font-mono-code text-[10px] tracking-[0.18em] text-[#F5F0E8]/45 uppercase">
+                    <span className="font-mono-code text-[10px] tracking-[0.18em] text-white/45 uppercase">
                       {service.scope}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#F5F0E8]/60 sm:pl-9">
+                  <p className="mt-3 text-sm leading-relaxed text-white/60 sm:pl-9">
                     {service.description}
                   </p>
                 </div>
@@ -761,13 +761,13 @@ export default function SlarkLanding() {
       </section>
 
       {/* 6. Processo de Implantação (3 colunas arquiteturais) */}
-      <section className="border-t border-[#F5F0E8]/10 bg-[#0A0A0A] py-24 sm:py-32">
+      <section className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#FF4D00] uppercase">
+            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
               03 / PROCESSO
             </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl">
+            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Da importação das turmas à escola operando em ritmo Slark.
             </h2>
           </div>
@@ -780,21 +780,21 @@ export default function SlarkLanding() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-3xl border border-[#F5F0E8]/10 bg-[#111111] p-7 sm:p-8"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#111114] p-7 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-4xl font-light text-[#F5F0E8]/30">
+                    <span className="font-display text-4xl font-light text-white/30">
                       {item.step}
                     </span>
-                    <span className="font-mono-code rounded-full border border-[#FF4D00]/40 bg-[#FF4D00]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#FF4D00] uppercase">
+                    <span className="font-mono-code rounded-full border border-[#2E5BFF]/45 bg-[#2E5BFF]/15 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#7D9DFF] uppercase">
                       {item.timing}
                     </span>
                   </div>
-                  <h3 className="font-display mt-7 text-2xl font-semibold tracking-[-0.02em] text-[#F5F0E8]">
+                  <h3 className="font-display mt-7 text-2xl font-semibold tracking-[-0.02em] text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#F5F0E8]/60">
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">
                     {item.description}
                   </p>
                 </div>
@@ -805,18 +805,18 @@ export default function SlarkLanding() {
       </section>
 
       {/* 7. Planos — Ecossistema Runaway (Slark Base vs Slark Pro) */}
-      <section id="runaway" className="border-t border-[#F5F0E8]/10 bg-[#0A0A0A] py-24 sm:py-32">
+      <section id="runaway" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#FF4D00] uppercase">
+            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
               04 / ECOSSISTEMA RUNAWAY
             </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl">
+            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Planos claros para o momento da sua instituição.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#F5F0E8]/65">
-              Escolha entre <strong className="font-semibold text-[#F5F0E8]">Slark Base</strong> e{" "}
-              <strong className="font-semibold text-[#F5F0E8]">Slark Pro</strong> — transparência total por aluno ativo e implantação acompanhada.
+            <p className="mt-4 text-base leading-relaxed text-white/65">
+              Escolha entre <strong className="font-semibold text-white">Slark Base</strong> e{" "}
+              <strong className="font-semibold text-white">Slark Pro</strong> — transparência total por aluno ativo e implantação acompanhada.
             </p>
           </div>
 
@@ -830,31 +830,31 @@ export default function SlarkLanding() {
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className={`flex flex-col justify-between rounded-3xl border p-8 sm:p-10 ${
                   plan.featured
-                    ? "border-[#FF4D00]/60 bg-[#14110E]"
-                    : "border-[#F5F0E8]/12 bg-[#111111]"
+                    ? "border-[#2E5BFF]/65 bg-[#0D1224]"
+                    : "border-white/12 bg-[#111114]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-display text-3xl font-semibold tracking-tight text-[#F5F0E8]">
+                    <h3 className="font-display text-3xl font-semibold tracking-tight text-white">
                       {plan.name}
                     </h3>
                     <span
                       className={`font-mono-code rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase ${
                         plan.featured
-                          ? "bg-[#FF4D00] text-[#0A0A0A]"
-                          : "border border-[#F5F0E8]/15 bg-[#0A0A0A] text-[#F5F0E8]/75"
+                          ? "bg-[#2E5BFF] text-white"
+                          : "border border-white/15 bg-[#0A0A0A] text-white/75"
                       }`}
                     >
                       {plan.badge}
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#F5F0E8]/65">
+                  <p className="mt-4 text-sm leading-relaxed text-white/65">
                     {plan.tagline}
                   </p>
 
-                  <div className="font-mono-code mt-6 border-y border-[#F5F0E8]/10 py-4 text-xs tracking-wider text-[#F5F0E8]/80 uppercase">
+                  <div className="font-mono-code mt-6 border-y border-white/10 py-4 text-xs tracking-wider text-white/80 uppercase">
                     {plan.priceNote}
                   </div>
 
@@ -862,13 +862,13 @@ export default function SlarkLanding() {
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-3 text-sm text-[#F5F0E8]/85"
+                        className="flex items-start gap-3 text-sm text-white/85"
                       >
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                             plan.featured
-                              ? "bg-[#FF4D00]/20 text-[#FF4D00]"
-                              : "bg-[#F5F0E8]/10 text-[#F5F0E8]"
+                              ? "bg-[#2E5BFF]/20 text-[#5B82FF]"
+                              : "bg-white/10 text-white"
                           }`}
                         >
                           <Check className="h-3.5 w-3.5" />
@@ -885,8 +885,8 @@ export default function SlarkLanding() {
                   rel="noreferrer"
                   className={`mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all ${
                     plan.featured
-                      ? "bg-[#FF4D00] text-[#0A0A0A] hover:bg-[#ff621f]"
-                      : "border border-[#F5F0E8]/20 bg-[#0A0A0A] text-[#F5F0E8] hover:border-[#F5F0E8]/50"
+                      ? "bg-[#2E5BFF] text-white hover:bg-[#4770FF]"
+                      : "border border-white/20 bg-[#0A0A0A] text-white hover:border-white/50"
                   }`}
                 >
                   {plan.ctaLabel}
@@ -899,18 +899,18 @@ export default function SlarkLanding() {
       </section>
 
       {/* 8. FAQ Interativo */}
-      <section className="border-t border-[#F5F0E8]/10 bg-[#0A0A0A] py-24 sm:py-32">
+      <section className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="text-center">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#FF4D00] uppercase">
+            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
               05 / PERGUNTAS FREQUENTES
             </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl">
+            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Tudo o que gestores perguntam antes de começar.
             </h2>
           </div>
 
-          <div className="mt-12 divide-y divide-[#F5F0E8]/12 border-y border-[#F5F0E8]/12">
+          <div className="mt-12 divide-y divide-white/12 border-y border-white/12">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx
               return (
@@ -921,14 +921,14 @@ export default function SlarkLanding() {
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 text-left"
                   >
-                    <span className="text-base font-semibold text-[#F5F0E8] sm:text-lg">
+                    <span className="text-base font-semibold text-white sm:text-lg">
                       {item.q}
                     </span>
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                         isOpen
-                          ? "rotate-45 border-[#FF4D00] bg-[#FF4D00] text-[#0A0A0A]"
-                          : "border-[#F5F0E8]/20 text-[#F5F0E8]"
+                          ? "rotate-45 border-[#2E5BFF] bg-[#2E5BFF] text-white"
+                          : "border-white/20 text-white"
                       }`}
                     >
                       <Plus className="h-4 w-4" />
@@ -944,7 +944,7 @@ export default function SlarkLanding() {
                         transition={{ duration: 0.24, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="pt-3 pr-10 text-sm leading-relaxed text-[#F5F0E8]/65 sm:text-base">
+                        <p className="pt-3 pr-10 text-sm leading-relaxed text-white/65 sm:text-base">
                           {item.a}
                         </p>
                       </motion.div>
@@ -958,19 +958,19 @@ export default function SlarkLanding() {
       </section>
 
       {/* 9. Booking CTA Band & Footer editorial (#0A0A0A) */}
-      <footer id="contato" className="border-t border-[#F5F0E8]/12 bg-[#0A0A0A]">
+      <footer id="contato" className="border-t border-white/12 bg-[#0A0A0A]">
         <div className="mx-auto max-w-5xl px-5 pt-24 pb-20 text-center sm:px-8 sm:pt-32 sm:pb-24">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F5F0E8]/15 bg-[#111111] px-4 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#FF4D00]" />
-            <span className="font-mono-code text-[11px] tracking-[0.16em] text-[#F5F0E8]/80 uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111114] px-4 py-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#2E5BFF]" />
+            <span className="font-mono-code text-[11px] tracking-[0.16em] text-white/80 uppercase">
               AGENDA ABERTA PARA ESCOLAS
             </span>
           </div>
 
-          <h2 className="font-display mt-7 text-4xl font-semibold tracking-[-0.03em] text-[#F5F0E8] sm:text-6xl lg:text-7xl">
+          <h2 className="font-display mt-7 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
             Leve a Slark para a sua escola!
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#F5F0E8]/65 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
           </p>
 
@@ -979,14 +979,14 @@ export default function SlarkLanding() {
               href={WHATSAPP_DEMO}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FF4D00] px-8 py-4 text-sm font-semibold text-[#0A0A0A] transition-transform hover:-translate-y-0.5 hover:bg-[#ff621f]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-8 py-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
             >
               Agendar Demonstração
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full border border-[#F5F0E8]/20 bg-[#111111] px-8 py-4 text-sm font-semibold text-[#F5F0E8] transition-colors hover:border-[#F5F0E8]/50"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#111114] px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-white/50"
             >
               Entrar na plataforma
               <ArrowRight className="h-4 w-4" />
@@ -995,29 +995,29 @@ export default function SlarkLanding() {
         </div>
 
         {/* Footer limpo sem retângulo */}
-        <div className="mx-auto max-w-7xl border-t border-[#F5F0E8]/10 px-5 py-8 sm:px-8">
+        <div className="mx-auto max-w-7xl border-t border-white/10 px-5 py-8 sm:px-8">
           <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
             <div className="flex items-center gap-3">
               <img src="/landing/logo.svg" alt="Slark" width={92} height={20} className="h-5 w-auto" />
-              <span className="text-xs text-[#F5F0E8]/55">
+              <span className="text-xs text-white/55">
                 © {new Date().getFullYear()} Slark Educação. Cada mente é um universo.
               </span>
             </div>
 
-            <div className="font-mono-code flex flex-wrap items-center justify-center gap-6 text-xs text-[#F5F0E8]/70">
-              <a href={SITE_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#FF4D00]">
+            <div className="font-mono-code flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
+              <a href={SITE_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
                 slark.site ↗
               </a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#FF4D00]">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
                 @larkedu ↗
               </a>
-              <a href={WHATSAPP_DEMO} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#FF4D00]">
+              <a href={WHATSAPP_DEMO} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
                 WhatsApp ↗
               </a>
-              <a href="/documentacao" className="transition-colors hover:text-[#FF4D00]">
+              <a href="/documentacao" className="transition-colors hover:text-[#5B82FF]">
                 Documentação
               </a>
-              <a href="/login" className="transition-colors hover:text-[#FF4D00]">
+              <a href="/login" className="transition-colors hover:text-[#5B82FF]">
                 Entrar no app ↗
               </a>
             </div>
