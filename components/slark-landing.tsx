@@ -636,14 +636,14 @@ export default function SlarkLanding() {
             }}
             className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
           >
-            <div className="lg-surface max-w-2xl rounded-[32px] px-7 py-8 sm:px-10 sm:py-10">
-              <p className="text-xs font-semibold tracking-[0.2em] text-white/75 uppercase">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/85 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
                 02 · Método Slark em Movimento
               </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-[-0.035em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.72)] sm:text-5xl">
                 A Inteligência Artificial conecta cada estudante à sua melhor jornada.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.72)] sm:text-base">
                 Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno — com o Método Slark.
               </p>
             </div>
@@ -658,20 +658,20 @@ export default function SlarkLanding() {
             }}
             className="absolute inset-0 flex flex-col items-center justify-end px-5 pb-16 text-center sm:px-8 sm:pb-20"
           >
-            <div className="lg-surface-strong max-w-3xl rounded-[34px] px-6 py-7 sm:px-10 sm:py-9">
-              <p className="text-xs font-semibold tracking-[0.2em] text-white/75 uppercase">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/85 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
                 03 · Método Slark em Posição
               </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.035em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
                 Estratégia pedagógica viva para escolas que lideram o futuro.
               </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/88 sm:text-base">
+              <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-white/92 drop-shadow-[0_2px_18px_rgba(0,0,0,0.75)] sm:text-base">
                 Conecte <strong className="font-semibold text-white">App Slark</strong>,{" "}
                 <strong className="font-semibold text-white">Aula Slark</strong>,{" "}
                 <strong className="font-semibold text-white">Slark Live</strong> e{" "}
                 <strong className="font-semibold text-white">Dashboard Administrativo</strong> em um único ecossistema inteligente.
               </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={WHATSAPP_DEMO}
                   target="_blank"
@@ -752,17 +752,17 @@ export default function SlarkLanding() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.55 }}
-              className="lg-surface-strong flex flex-col justify-between rounded-[36px] p-7 sm:p-10 lg:col-span-6"
+              className="flex flex-col justify-between py-2 lg:col-span-6"
             >
               <div>
                 <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
                   <Compass className="h-3.5 w-3.5" />
                   Método Slark
                 </span>
-                <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+                <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
                   Metodologia ativa onde a IA amplifica o olhar humano.
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+                <p className="mt-5 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
                   No <strong className="font-semibold text-white">Método Slark</strong>, cada estudante deixa de ser uma média estatística. Nossa Inteligência Artificial organiza perfis cognitivos, adapta trilhas de estudo e apoia o professor com dados claros — preservando o protagonismo humano em sala de aula.
                 </p>
               </div>
@@ -775,7 +775,7 @@ export default function SlarkLanding() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
+                    className="lg-surface rounded-2xl p-4"
                   >
                     <div className="text-xl font-bold tracking-tight text-white">
                       {stat.value}
@@ -840,16 +840,16 @@ export default function SlarkLanding() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.55 }}
-            className="lg-surface max-w-2xl rounded-[32px] p-7 sm:p-9"
+            className="max-w-2xl"
           >
             <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
               <Layers className="h-3.5 w-3.5" />
               Ecossistema do Produto
             </span>
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
               Quatro frentes conectadas em tempo real.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="mt-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
               Do estudante ao mantenedor, cada interface foi desenhada para eliminar ruído operacional e elevar o engajamento real.
             </p>
           </motion.div>
@@ -914,15 +914,15 @@ export default function SlarkLanding() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.55 }}
-            className="lg-surface mx-auto max-w-2xl rounded-[32px] p-7 text-center sm:p-9"
+            className="mx-auto max-w-2xl text-center"
           >
             <span className="lg-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-white uppercase">
               Ecossistema Runaway
             </span>
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.72)] sm:text-5xl">
               Planos desenhados para o momento da sua instituição.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="mt-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-lg">
               Escolha entre <strong className="font-semibold text-white">Slark Base</strong> e{" "}
               <strong className="font-semibold text-white">Slark Pro</strong> — transparência total por estudante ativo e implantação acompanhada.
             </p>
