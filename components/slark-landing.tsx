@@ -1550,20 +1550,31 @@ export default function SlarkLanding() {
             </div>
           </div>
 
-          {/* Signature Giant Display Wordmark (Overstory motif) */}
-          <div
-            aria-hidden="true"
-            className="mt-16 select-none text-center font-bold leading-[0.82] tracking-[-0.07em]"
-            style={{ fontSize: "clamp(78px, 22vw, 320px)" }}
-          >
-            {"SLARK".split("").map((char, idx) => (
-              <span
-                key={`${char}-${idx}`}
-                className="inline-block bg-gradient-to-b from-[#5B82FF] via-[#2E5BFF]/70 to-[#070B1E] bg-clip-text text-transparent transition-transform duration-300 hover:-translate-y-3"
-              >
-                {char}
-              </span>
-            ))}
+          {/* Signature Giant Official SLARK SVG Wordmark */}
+          <div aria-hidden="true" className="mt-16 select-none px-1 sm:mt-20">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 884.84 176.18"
+              className="mx-auto h-auto w-full max-w-[1160px]"
+              fill="url(#slarkFooterGrad)"
+            >
+              <defs>
+                <linearGradient id="slarkFooterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#5B82FF" />
+                  <stop offset="58%" stopColor="#2E5BFF" stopOpacity="0.72" />
+                  <stop offset="100%" stopColor="#070B1E" stopOpacity="0.08" />
+                </linearGradient>
+              </defs>
+              <path d="M132.13,54.37h33.55s-3.1-29.42-33.55-45.42S48,3.28,48,3.28C48,3.28,0,13.08,8.78,64.18c0,0-3.61,29.42,67.1,36.13,18.71,1.78,32.3,2.4,41.35,4.58,11.02,2.66,21.32,8.52,20.28,21.31-1.65,20.43-23.39,25.18-40.23,25.85-9.73.39-19.5-.39-29.15-1.67,0,0-34.58-5.16-35.1-33.03H0s-2.06,58.84,82.84,58.84,85.94-49.55,85.94-49.55c0,0,20.13-50.06-93.94-53.68,0,0-37.23-3.05-36.65-22.19.52-17.03,17.03-30.97,61.42-24.26,0,0,30.97,2.58,32.52,27.87Z" />
+              <rect x="183.23" y="2.24" width="29.94" height="169.29" />
+              <rect x="723.96" y="2.24" width="29.94" height="172.23" />
+              <polygon points="803.74 108.31 847.21 176.18 877.15 176.18 834.32 108.31 803.74 108.31" />
+              <polygon points="884.84 2.24 753.9 174.47 723.96 174.47 854.26 2.24 884.84 2.24" />
+              <polygon points="183.23 171.53 183.23 141.6 317.94 141.6 304 171.53 183.23 171.53" />
+              <polygon points="419.59 138.88 373.22 136.44 318.74 174.47 349.62 104.7 419.59 138.88" />
+              <path d="M440.48,5.18h-38.61l-34.27,68.29-49.66,1.23,204.72,99.77L440.48,5.18ZM419.59,26.89l38.02,82.45-61.76-29.96,23.74-52.49Z" />
+              <path d="M710.9,174.47l-47.39-72.18c17.82-8.39,30.24-24.75,31.32-43.8.05-.9.08-1.8.08-2.7,0-.99-.04-1.98-.1-2.96-.01-.2-.04-.4-.05-.6-.06-.81-.14-1.61-.24-2.41-.02-.15-.04-.31-.07-.46-.12-.87-.26-1.74-.43-2.59-.01-.07-.03-.14-.04-.21-.19-.95-.4-1.89-.65-2.82h0s0,0,0,0c-6.01-22.89-28.74-40-56.03-40.43v-.02h-101.56v75.1h-65.8v29.94h65.8v66.16h29.94v-66.16h71.26l44.02,66.16h29.95ZM565.68,33.21h63.8v.17c.99-.07,1.99-.12,3-.12,17.45,0,31.71,8.71,32.57,22.53-.87,13.81-15.12,22.52-32.57,22.52-.15,0-.31.02-.46.05h-66.34v-45.16Z" />
+            </svg>
           </div>
 
           {/* Bottom Legal Bar */}
