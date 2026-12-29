@@ -189,10 +189,8 @@ const PRICING_PLANS = [
   {
     name: "Slark Base",
     badge: "ESSENCIAL B2B",
-    price: "R$ 17",
-    priceUnit: "/ aluno / mês",
     tagline:
-      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola com previsibilidade total.",
+      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola com implantação acompanhada.",
     featured: false,
     ctaLabel: "Solicitar proposta Base",
     features: [
@@ -206,8 +204,6 @@ const PRICING_PLANS = [
   {
     name: "Slark Pro",
     badge: "RECOMENDADO",
-    price: "Sob consulta",
-    priceUnit: "plano completo",
     tagline:
       "Potência máxima com Slark Live ao vivo, Ecossistema Runaway integrado, inteligência estratégica avançada e acompanhamento dedicado.",
     featured: true,
@@ -237,7 +233,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Qual a diferença entre os planos Slark Base e Slark Pro?",
-    a: "O Slark Base custa R$ 17 por aluno/mês e entrega toda a fundação do Método Slark (App Slark, Aula Slark, Dashboard Administrativo e planilhas). O Slark Pro acrescenta Slark Live ilimitado, Ecossistema Runaway completo, Radar de Atenção preditivo e Ficha 360° em PDF.",
+    a: "O Slark Base entrega toda a fundação do Método Slark (App Slark, Aula Slark, Dashboard Administrativo e planilhas). O Slark Pro acrescenta Slark Live ilimitado, Ecossistema Runaway completo, Radar de Atenção preditivo e Ficha 360° em PDF.",
   },
   {
     q: "Conseguimos importar alunos e presenças de planilhas que já usamos?",
@@ -890,19 +886,19 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 8. Aba dedicada de Preços & Planos (#precos) */}
+      {/* 8. Seção dedicada de Planos (#precos) — sem preços exibidos */}
       <section id="precos" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              05 / PREÇOS & PLANOS
+              05 / PLANOS
             </span>
             <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Planos claros para o momento da sua instituição.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/65">
               Escolha entre <strong className="font-semibold text-white">Slark Base</strong> e{" "}
-              <strong className="font-semibold text-white">Slark Pro</strong> — transparência total por aluno ativo e implantação acompanhada.
+              <strong className="font-semibold text-white">Slark Pro</strong> — proposta sob medida para a realidade da sua escola.
             </p>
           </div>
 
@@ -936,16 +932,7 @@ export default function SlarkLanding() {
                     </span>
                   </div>
 
-                  <div className="mt-6 flex items-baseline gap-2 border-y border-white/10 py-5">
-                    <span className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-                      {plan.price}
-                    </span>
-                    <span className="font-mono-code text-xs tracking-wider text-white/60 uppercase">
-                      {plan.priceUnit}
-                    </span>
-                  </div>
-
-                  <p className="mt-5 text-sm leading-relaxed text-white/65">
+                  <p className="mt-5 border-b border-white/10 pb-6 text-sm leading-relaxed text-white/65">
                     {plan.tagline}
                   </p>
 
