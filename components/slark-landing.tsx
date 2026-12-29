@@ -9,14 +9,12 @@ import {
   useTransform,
 } from "framer-motion"
 import {
+  ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
-  BarChart3,
-  BookOpenCheck,
   Check,
   Plus,
-  Radio,
-  Smartphone,
 } from "lucide-react"
 import { SlarkHeader } from "./ui/slark-header"
 
@@ -25,170 +23,171 @@ const WHATSAPP_DEMO =
 const SITE_URL = "https://slark.site"
 const INSTAGRAM_URL = "https://instagram.com/larkedu"
 
-const MARQUEE_ITEMS = [
-  "MÉTODO SLARK",
-  "APP SLARK",
-  "AULA SLARK",
-  "SLARK LIVE",
-  "ECOSSISTEMA RUNAWAY",
-  "DASHBOARD ADMINISTRATIVO",
-  "RADAR DE ATENÇÃO",
-  "FICHA 360° PDF",
-  "PLANILHA NATIVA .XLSX",
-  "TERMÔMETRO DE ENGAJAMENTO",
-]
-
-const ECOSYSTEM_SHOWCASE = [
-  {
-    id: "app-slark",
-    anchor: undefined,
-    index: "01",
-    category: "EXPERIÊNCIA DO ESTUDANTE",
-    title: "App Slark",
-    subtitle: "Jornada personalizada na palma da mão.",
-    description:
-      "Mapeamento contínuo de perfil cognitivo por IA, trilhas interativas, boletim em tempo real, mural oficial de comunicados e personalização de temas e tipografias por conquistas.",
-    metrics: [
-      { label: "PERFIS COGNITIVOS", value: "4 dimensões" },
-      { label: "ENGAJAMENTO", value: "Gamificação ativa" },
-    ],
-    tags: ["Trilhas IA", "Quartetos", "Boletim", "Estilos"],
-    icon: Smartphone,
-  },
-  {
-    id: "aula-slark",
-    anchor: undefined,
-    index: "02",
-    category: "ROTINA DOCENTE",
-    title: "Aula Slark",
-    subtitle: "Experiências ativas orientadas por dados.",
-    description:
-      "Termômetro de Engajamento por turma, chamada integrada com exportação e importação em Excel (.XLSX), sorteador, formação estratégica de grupos e cronômetro nativo de sala.",
-    metrics: [
-      { label: "CHAMADA & DIÁRIO", value: "Nativo + .XLSX" },
-      { label: "LEITURA DE TURMA", value: "Tempo real" },
-    ],
-    tags: ["Termômetro", "Chamada .XLSX", "Ferramentas", "IA Docente"],
-    icon: BookOpenCheck,
-  },
-  {
-    id: "slark-live",
-    anchor: "slark-live",
-    index: "03",
-    category: "DINÂMICAS AO VIVO · IA",
-    title: "Slark Live",
-    subtitle: "Quizzes e dinâmicas gamificadas em tempo real.",
-    description:
-      "Transforme revisões e diagnósticos em competições colaborativas por equipe. Entrada instantânea por PIN, modo telão protegido contra vazamento de gabarito e pódio automático.",
-    metrics: [
-      { label: "ENTRADA EM SALA", value: "PIN instantâneo" },
-      { label: "FORMATO", value: "Quizzes & Torneios" },
-    ],
-    tags: ["Tempo Real", "Modo Telão", "Pódio Automático", "PIN"],
-    icon: Radio,
-    featured: true,
-  },
-  {
-    id: "dashboard-admin",
-    anchor: "dashboard",
-    index: "04",
-    category: "GESTÃO ESCOLAR B2B",
-    title: "Dashboard Administrativo",
-    subtitle: "Visão estratégica da escola inteira em um lugar.",
-    description:
-      "Radar de Atenção para antecipar riscos de evasão, Ficha 360° imprimível em PDF, Planilha Nativa para cadastrar turmas inteiras via CSV/XLSX, Mural de Comunicados e controle financeiro.",
-    metrics: [
-      { label: "DIAGNÓSTICO", value: "Radar + Ficha 360°" },
-      { label: "OPERAÇÃO", value: "CSV / XLSX nativo" },
-    ],
-    tags: ["Radar de Atenção", "Ficha 360° PDF", "Comunicados", "Financeiro"],
-    icon: BarChart3,
-  },
+const STATS = [
+  { value: "4", label: "perfis cognitivos mapeados por IA" },
+  { value: "100%", label: "integrado à rotina do Ensino Médio" },
+  { value: "360°", label: "ficha individual pronta em PDF" },
+  { value: ".XLSX", label: "planilha nativa para alunos e presenças" },
 ]
 
 const METHOD_SERVICES = [
   {
     code: "01",
-    title: "Diagnóstico Cognitivo por IA",
-    scope: "MAPEAMENTO INDIVIDUAL",
+    title: "Mapeamento Cognitivo por IA",
+    duration: "Contínuo",
     description:
-      "Identifica como cada estudante observa, analisa, cria e resolve problemas — eliminando o ensino padronizado que nivela a turma por baixo.",
+      "Identifica como cada estudante observa, analisa, cria e resolve problemas — eliminando o ensino padronizado que desmotiva o Ensino Médio.",
+    chips: ["Observador", "Detalhista", "Criativo", "Raciocínio Lógico"],
+    previewLabel: "PERFIS COGNITIVOS",
+    previewStat: "4 dimensões ativas",
   },
   {
     code: "02",
-    title: "Formação Estratégica de Quartetos",
-    scope: "COLABORAÇÃO COMPLEMENTAR",
+    title: "Quartetos Complementares",
+    duration: "Por turma",
     description:
-      "Agrupa perfis complementares em equipes onde cada estudante ocupa um papel real, elevando autonomia, pertencimento e resultado coletivo.",
+      "Forma equipes de 3 a 4 estudantes combinando perfis que se somam. Cada aluno ocupa um papel real nas entregas e projetos da sala.",
+    chips: ["Colaboração", "Papéis claros", "Pertencimento", "Autonomia"],
+    previewLabel: "TIMES COMPLEMENTARES",
+    previewStat: "Equilíbrio automático",
   },
   {
     code: "03",
-    title: "Trilhas Adaptativas & Slark Live",
-    scope: "RITMO VIVO DE SALA",
+    title: "Trilhas & Resolução de Problemas",
+    duration: "Sala + Casa",
     description:
-      "Conecta conteúdos, trabalhos e dinâmicas ao vivo ao ritmo de cada turma, oferecendo dados imediatos para intervenções antes da prova.",
+      "Trilhas interativas com barra fixa de trabalhos, entregas organizadas e feedbacks claros — pensadas para o ritmo de quem está no Ensino Médio.",
+    chips: ["Trilhas ativas", "Entregas", "Boletim ao vivo", "Gamificação"],
+    previewLabel: "APP SLARK",
+    previewStat: "Progresso em tempo real",
   },
   {
     code: "04",
-    title: "Inteligência para Direção e Coordenação",
-    scope: "PREVENÇÃO & GESTÃO B2B",
+    title: "Slark Live em Tempo Real",
+    duration: "Ao vivo",
     description:
-      "Cruza frequência, boletim e entregas no Radar de Atenção e gera a Ficha 360° em PDF pronta para conselhos de classe e reuniões com famílias.",
+      "Quizzes, revisões e torneios por equipes com entrada rápida por PIN, telão protegido contra vazamento de gabarito e pódio automático.",
+    chips: ["Entrada por PIN", "Modo Telão", "Torneios", "Pódio"],
+    previewLabel: "SLARK LIVE",
+    previewStat: "Competição colaborativa",
+  },
+  {
+    code: "05",
+    title: "Radar de Atenção & Ficha 360°",
+    duration: "Gestão B2B",
+    description:
+      "Cruza frequência, boletim e entregas vencidas para sinalizar alunos em risco antes da evasão, com Ficha 360° em PDF para reuniões de pais.",
+    chips: ["Radar preditivo", "Ficha 360° PDF", "Mural Oficial", "Docentes"],
+    previewLabel: "DASHBOARD GESTÃO",
+    previewStat: "Decisão baseada em dados",
   },
 ]
 
-const PROCESS_STEPS = [
+const ECOSYSTEM_WORK = [
   {
-    step: "01",
-    timing: "DIAS 1–3",
-    title: "Importação & Estruturação",
-    description:
-      "Subimos salas, alunos e professores em minutos usando nossa Planilha Nativa com importação direta de CSV e Excel (.XLSX).",
+    id: "app-slark",
+    anchor: undefined,
+    client: "App Slark",
+    category: "Estudantes · Ensino Médio",
+    headline: "Trilhas, boletim e conquistas na palma da mão.",
+    metric: "4 perfis",
+    metricLabel: "mapeamento contínuo por IA",
+    tint: "from-[#dce7ff] via-[#eef3ff] to-[#f7f9ff]",
+    mockType: "app" as const,
   },
   {
-    step: "02",
-    timing: "SEMANA 1",
-    title: "Ativação Docente & Mapeamento",
-    description:
-      "Formação prática para o corpo docente, primeiros diagnósticos do Método Slark e formação inteligente dos quartetos por turma.",
+    id: "aula-slark",
+    anchor: undefined,
+    client: "Aula Slark",
+    category: "Educadores · Rotina Docente",
+    headline: "Termômetro de Engajamento e chamada em Excel (.XLSX).",
+    metric: "100%",
+    metricLabel: "integrado ao diário de sala",
+    tint: "from-[#e2f0ff] via-[#eef6ff] to-[#f8fbff]",
+    mockType: "aula" as const,
   },
   {
-    step: "03",
-    timing: "CONTÍNUO",
-    title: "Operação Viva & Evolução",
-    description:
-      "Acompanhamento em tempo real pelo Dashboard Administrativo, Radar de Atenção, Slark Live em sala e relatórios executivos para a gestão.",
+    id: "slark-live",
+    anchor: "slark-live",
+    client: "Slark Live",
+    category: "Tempo Real · Quizzes & Torneios",
+    headline: "Dinâmicas gamificadas ao vivo com entrada por PIN.",
+    metric: "Ao vivo",
+    metricLabel: "telão seguro + pódio automático",
+    tint: "from-[#dbe4ff] via-[#e9efff] to-[#f4f7ff]",
+    mockType: "live" as const,
+  },
+  {
+    id: "dashboard-admin",
+    anchor: "dashboard",
+    client: "Dashboard Administrativo",
+    category: "Gestão B2B · Diretoria",
+    headline: "Radar de Atenção, Ficha 360° em PDF e Planilha Nativa.",
+    metric: "360°",
+    metricLabel: "visão completa de toda a escola",
+    tint: "from-[#e4e9f7] via-[#eff2fa] to-[#f7f9fc]",
+    mockType: "dashboard" as const,
   },
 ]
 
-const RUNAWAY_PILLARS = [
+const RUNAWAY_STEPS = [
   {
     code: "01",
-    tag: "FÍSICO + DIGITAL",
+    stage: "Fundação",
+    timing: "Físico + Digital",
     title: "Apostilas Integradas com IA",
     description:
-      "Material didático físico e digital conectado diretamente às trilhas do App Slark, trazendo problemas reais, aprofundamento guiado e apoio ao estudo de acordo com o perfil de cada estudante.",
+      "O Ecossistema Runaway conecta material didático físico e digital à proposta de personalização da Slark, com situações-problema reais pensadas para o Ensino Médio.",
   },
   {
     code: "02",
-    tag: "REVISÃO & ENTREGAS",
+    stage: "Conexão",
+    timing: "Revisão & Entregas",
     title: "Mapas Mentais & Trilhas",
     description:
-      "Cada capítulo se fecha com mapas mentais visuais e trilhas interativas com barra fixa de trabalhos — organizando os conceitos e facilitando o acompanhamento das entregas em tempo real.",
+      "Cada capítulo termina com mapas mentais visuais e se conecta diretamente às trilhas interativas do App Slark, com barra fixa de trabalhos e acompanhamento em tempo real.",
   },
   {
     code: "03",
-    tag: "APRENDIZADO ATIVO",
+    stage: "Energia",
+    timing: "Sala Ativa",
     title: "Quizzes & Torneios no Slark Live",
     description:
-      "Os conteúdos do Runaway viram desafios em equipe ao vivo na sala de aula com entrada rápida por PIN, telão protegido e pódio automático conectado à pontuação da turma.",
+      "Os conteúdos do Runaway viram competições colaborativas ao vivo em sala de aula com entrada por PIN, leitura imediata de acertos e pódio automático por equipe.",
   },
 ]
 
-const PRICING_PLANS = [
+const VOICES = [
+  {
+    quote:
+      "Quando o aluno enxerga o próprio papel dentro do time e resolve problemas reais, estudar deixa de ser obrigação e vira desafio.",
+    author: "Método Slark",
+    role: "Aprendizagem Ativa no Ensino Médio",
+    initials: "MS",
+    tag: "App Slark",
+  },
+  {
+    quote:
+      "Em vez de descobrir a dificuldade só no conselho de classe, o Termômetro de Engajamento e o Radar de Atenção mostram quem precisa de apoio hoje.",
+    author: "Gestão Pedagógica",
+    role: "Radar de Atenção & Ficha 360°",
+    initials: "GP",
+    tag: "Dashboard",
+  },
+  {
+    quote:
+      "Importar turmas inteiras pela Planilha Nativa e exportar chamadas em Excel tirou horas de trabalho manual da nossa equipe docente.",
+    author: "Operação Escolar",
+    role: "Planilha Nativa & Chamada .XLSX",
+    initials: "OE",
+    tag: "Aula Slark",
+  },
+]
+
+const PLANS = [
   {
     name: "Slark Base",
-    badge: "ESSENCIAL B2B",
+    badge: "Essencial B2B",
     tagline:
       "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola com implantação acompanhada.",
     featured: false,
@@ -203,7 +202,7 @@ const PRICING_PLANS = [
   },
   {
     name: "Slark Pro",
-    badge: "RECOMENDADO",
+    badge: "Mais escolhido",
     tagline:
       "Potência máxima com Slark Live ao vivo, Ecossistema Runaway integrado, inteligência estratégica avançada e acompanhamento dedicado.",
     featured: true,
@@ -249,6 +248,136 @@ function getScrollTop() {
   )
 }
 
+function ProductMockup({ type }: { type: "app" | "aula" | "live" | "dashboard" }) {
+  if (type === "app") {
+    return (
+      <div className="w-full max-w-[380px] rounded-2xl border border-[#080B18]/10 bg-white p-4 shadow-[0_18px_45px_rgba(8,11,24,0.08)]">
+        <div className="flex items-center justify-between border-b border-[#080B18]/8 pb-2.5 text-[11px] font-medium text-[#4A5368]">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#2E5BFF]" />
+            app.slark.site
+          </span>
+          <span className="rounded-full bg-[#2E5BFF]/10 px-2 py-0.5 text-[10px] font-semibold text-[#2E5BFF]">
+            Criativo · 92% PIA
+          </span>
+        </div>
+        <div className="mt-3 space-y-2.5">
+          <div className="rounded-xl bg-[#F4F6FB] p-3">
+            <div className="text-[11px] font-semibold text-[#080B18]">
+              Trilha · Setores Econômicos do Brasil
+            </div>
+            <div className="mt-1 text-[10px] text-[#4A5368]">
+              Quarteto Águia · 3 de 4 missões concluídas
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#080B18]/10">
+              <div className="h-full w-3/4 rounded-full bg-[#2E5BFF]" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-[#080B18]/8 p-2.5">
+              <div className="text-[10px] text-[#4A5368]">Pontuação</div>
+              <div className="text-base font-bold text-[#080B18]">1.420 pts</div>
+            </div>
+            <div className="rounded-xl border border-[#080B18]/8 p-2.5">
+              <div className="text-[10px] text-[#4A5368]">Ranking Sala</div>
+              <div className="text-base font-bold text-[#2E5BFF]">1º lugar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (type === "aula") {
+    return (
+      <div className="w-full max-w-[380px] rounded-2xl border border-[#080B18]/10 bg-white p-4 shadow-[0_18px_45px_rgba(8,11,24,0.08)]">
+        <div className="flex items-center justify-between border-b border-[#080B18]/8 pb-2.5 text-[11px] font-medium text-[#4A5368]">
+          <span>Termômetro de Engajamento</span>
+          <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            .XLSX sincronizado
+          </span>
+        </div>
+        <div className="mt-3 space-y-2">
+          {[
+            { name: "2º Ano A · Geografia", pct: 91 },
+            { name: "2º Ano B · História", pct: 84 },
+            { name: "3º Ano A · Física", pct: 76 },
+          ].map((row) => (
+            <div key={row.name} className="rounded-xl bg-[#F4F6FB] px-3 py-2">
+              <div className="flex items-center justify-between text-[11px] font-medium text-[#080B18]">
+                <span>{row.name}</span>
+                <span className="font-semibold text-[#2E5BFF]">{row.pct}%</span>
+              </div>
+              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#080B18]/10">
+                <div
+                  className="h-full rounded-full bg-[#2E5BFF]"
+                  style={{ width: `${row.pct}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (type === "live") {
+    return (
+      <div className="w-full max-w-[380px] rounded-2xl border border-[#080B18]/10 bg-[#070B1E] p-4 text-white shadow-[0_18px_45px_rgba(8,11,24,0.16)]">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 text-[11px] text-white/70">
+          <span className="flex items-center gap-1.5 font-semibold text-white">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#2E5BFF]" />
+            Slark Live · Ao Vivo
+          </span>
+          <span className="rounded-full bg-[#2E5BFF] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+            PIN 090 720
+          </span>
+        </div>
+        <div className="mt-3 rounded-xl bg-white/8 p-3">
+          <div className="text-[11px] font-semibold text-white">
+            Rodada 04 · Resolução em equipe
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[10px]">
+            <div className="rounded-lg bg-[#2E5BFF] px-2.5 py-1.5 font-semibold">
+              Quarteto Alfa · 940
+            </div>
+            <div className="rounded-lg bg-white/10 px-2.5 py-1.5 text-white/85">
+              Quarteto Vega · 890
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-full max-w-[380px] rounded-2xl border border-[#080B18]/10 bg-white p-4 shadow-[0_18px_45px_rgba(8,11,24,0.08)]">
+      <div className="flex items-center justify-between border-b border-[#080B18]/8 pb-2.5 text-[11px] font-medium text-[#4A5368]">
+        <span>Dashboard · Radar de Atenção</span>
+        <span className="rounded-full bg-[#2E5BFF]/10 px-2 py-0.5 text-[10px] font-semibold text-[#2E5BFF]">
+          Ficha 360° PDF
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {[
+          { k: "Frequência", v: "94%" },
+          { k: "Entregas", v: "88%" },
+          { k: "Alertas", v: "3" },
+        ].map((item) => (
+          <div key={item.k} className="rounded-xl bg-[#F4F6FB] p-2.5">
+            <div className="text-[10px] text-[#4A5368]">{item.k}</div>
+            <div className="mt-0.5 text-base font-bold text-[#080B18]">{item.v}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-2.5 flex items-center justify-between rounded-xl border border-[#2E5BFF]/20 bg-[#2E5BFF]/5 px-3 py-2 text-[11px]">
+        <span className="font-medium text-[#080B18]">Mural de Comunicados</span>
+        <span className="font-semibold text-[#2E5BFF]">96% lido</span>
+      </div>
+    </div>
+  )
+}
+
 export default function SlarkLanding() {
   const heroRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -256,6 +385,9 @@ export default function SlarkLanding() {
   const displayHeroProgressRef = useRef(0)
 
   const [videoReady, setVideoReady] = useState(false)
+  const [openService, setOpenService] = useState<number>(0)
+  const [hoveredService, setHoveredService] = useState<number | null>(null)
+  const [activeVoice, setActiveVoice] = useState<number>(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   const pageRaw = useMotionValue(0)
@@ -273,7 +405,15 @@ export default function SlarkLanding() {
     mass: 0.22,
   })
 
-  // Reverse-scrubbed chess video controller (duration -> 0) inside Hero only
+  // Auto-advance testimonials carousel every 7s (like Overstory)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActiveVoice((prev) => (prev + 1) % VOICES.length)
+    }, 7000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  // Reverse-scrubbed chess video controller (duration -> 0) inside Hero
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -397,7 +537,7 @@ export default function SlarkLanding() {
     }
   }, [heroRaw, pageRaw])
 
-  // Synchronized copy across 400vh chess descent
+  // Synchronized hero stages
   const stage1Opacity = useTransform(heroProgress, [0, 0.18, 0.27], [1, 1, 0])
   const stage1Y = useTransform(heroProgress, [0, 0.27], [0, -40])
   const stage1PointerEvents = useTransform(heroProgress, (v) => (v < 0.26 ? "auto" : "none"))
@@ -409,21 +549,16 @@ export default function SlarkLanding() {
   const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
   const stage3PointerEvents = useTransform(heroProgress, (v) => (v > 0.72 ? "auto" : "none"))
 
+  const bottomVeilOpacity = useTransform(heroProgress, [0.82, 1], [0, 1])
+
+  const previewServiceIndex = hoveredService ?? openService
+
   return (
     <div
-      className="min-h-screen bg-[#0A0A0A] text-[#F5F7FF] antialiased selection:bg-[#2E5BFF] selection:text-white"
+      className="min-h-screen bg-[#F4F6FB] text-[#080B18] antialiased selection:bg-[#2E5BFF] selection:text-white"
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
     >
       <style>{`
-        .font-display {
-          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        }
-        .font-heading {
-          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        }
-        .font-mono-code {
-          font-family: 'JetBrains Mono', monospace;
-        }
         .hero-glass-btn {
           background: linear-gradient(
             135deg,
@@ -442,21 +577,13 @@ export default function SlarkLanding() {
           border-color: rgba(255, 255, 255, 0.6);
           background: rgba(255, 255, 255, 0.22);
         }
-        @keyframes slark-marquee {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
+        @keyframes slark-bar-fill {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
         }
-        .slark-marquee-track {
-          display: flex;
-          width: max-content;
-          animation: slark-marquee 32s linear infinite;
-          will-change: transform;
-        }
-        .slark-marquee-track:hover {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .slark-marquee-track { animation: none; }
+        .slark-voice-bar {
+          transform-origin: left;
+          animation: slark-bar-fill 7s linear forwards;
         }
       `}</style>
 
@@ -467,18 +594,17 @@ export default function SlarkLanding() {
         style={{ scaleX: smoothPageProgress }}
       />
 
-      {/* 1. Navbar unificada */}
+      {/* 0. Barra de menu Halden — INTACTA */}
       <SlarkHeader />
 
-      {/* 2. Hero Scrollytelling — ÚNICA seção com o vídeo do xadrez (400vh, descida aérea -> tabuleiro) */}
+      {/* 1. Hero Scrollytelling com animação reversa do xadrez (400vh) */}
       <section
         id="topo"
         ref={heroRef}
         aria-label="Apresentação Slark"
-        className="relative h-[400vh] w-full bg-[#0A0A0A]"
+        className="relative h-[400vh] w-full bg-[#070B1E]"
       >
         <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-          {/* Fallback instantâneo enquanto o vídeo carrega */}
           <img
             src="/landing/chess-aerial.jpg"
             alt=""
@@ -487,8 +613,6 @@ export default function SlarkLanding() {
               videoReady ? "opacity-0" : "opacity-100"
             }`}
           />
-
-          {/* Vídeo do xadrez rodando ao contrário (duration -> 0) */}
           <video
             ref={videoRef}
             src="/landing/chess-descent.mp4"
@@ -499,13 +623,19 @@ export default function SlarkLanding() {
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           />
 
-          {/* Gradiente sutil para contraste + fusão com #0A0A0A na base */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-[#0A0A0A]/85"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/55"
           />
 
-          {/* 0% – 25%: Primeira tela exata */}
+          {/* Soft mist veil rising at the very end into Overstory light paper */}
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: bottomVeilOpacity }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#F4F6FB] via-[#F4F6FB]/75 to-transparent"
+          />
+
+          {/* 0% – 25%: Primeira tela aprovada */}
           <motion.div
             style={{
               opacity: stage1Opacity,
@@ -532,7 +662,7 @@ export default function SlarkLanding() {
             </a>
           </motion.div>
 
-          {/* 35% – 65%: Transição durante a descida */}
+          {/* 35% – 65%: Transição */}
           <motion.div
             style={{
               opacity: stage2Opacity,
@@ -542,15 +672,12 @@ export default function SlarkLanding() {
             className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
           >
             <div className="max-w-3xl">
-              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#5B82FF] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-                MÉTODO SLARK EM MOVIMENTO
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/85 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                ( ✦ ) Método Slark em Movimento
               </p>
-              <h2 className="font-display mt-4 text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-6xl">
                 A IA conecta cada estudante à sua melhor jornada.
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)] sm:text-base">
-                Do panorama completo da escola até o ritmo, o perfil cognitivo e a próxima conquista de cada aluno.
-              </p>
             </div>
           </motion.div>
 
@@ -562,13 +689,10 @@ export default function SlarkLanding() {
               pointerEvents: stage3PointerEvents,
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-16 text-center sm:px-8 sm:pb-20"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 text-center sm:px-8 sm:pb-24"
           >
             <div className="max-w-3xl">
-              <p className="font-mono-code text-xs font-medium tracking-[0.22em] text-[#5B82FF] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-                MÉTODO SLARK EM POSIÇÃO
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
                 Estratégia pedagógica viva para escolas que lideram o futuro.
               </h2>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -576,7 +700,7 @@ export default function SlarkLanding() {
                   href={WHATSAPP_DEMO}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(46,91,255,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
                 >
                   Agendar Demonstração
                   <ArrowUpRight className="h-4 w-4" />
@@ -595,344 +719,538 @@ export default function SlarkLanding() {
       </section>
 
       {/* ===================================================================== */}
-      {/* STUDIO EDITORIAL CANVAS (#0A0A0A, #F5F0E8, #FF4D00 — estilo Overstory) */}
+      {/* 2. ( 01 ) MANIFESTO & STATS — Overstory Light Paper (#F4F6FB)         */}
       {/* ===================================================================== */}
-
-      {/* 3. Kinetic Marquee Ticker */}
-      <div
-        aria-hidden="true"
-        className="overflow-hidden border-y border-white/10 bg-[#0A0A0A] py-5"
-      >
-        <div className="slark-marquee-track items-center gap-10">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span
-              key={`${item}-${i}`}
-              className="font-mono-code flex items-center gap-10 text-xs font-medium tracking-[0.24em] text-white/75 uppercase"
-            >
-              <span>{item}</span>
-              <span className="text-[#2E5BFF]">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 4. Selected Ecosystem Showcase (estilo Design Studio — Selected Work) */}
-      <section id="ecossistema" className="bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl"
-            >
-              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-                01 / ECOSSISTEMA SELECIONADO
-              </span>
-              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-                Quatro frentes desenhadas para operar como uma só.
-              </h2>
-            </motion.div>
-
-            <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-base">
-              Do estudante à diretoria, cada produto elimina ruído operacional e transforma dados em evolução pedagógica real.
-            </p>
+      <section className="bg-[#F4F6FB] py-24 sm:py-32">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+            <span className="font-semibold text-[#2E5BFF]">( 01 )</span>
+            <span>Sobre o Método Slark</span>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {ECOSYSTEM_SHOWCASE.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <motion.article
-                  key={item.id}
-                  id={item.anchor}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.06 }}
-                  className={`group flex flex-col justify-between rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-9 ${
-                    item.featured
-                      ? "border-[#2E5BFF]/50 bg-[#0D1120] hover:border-[#2E5BFF]"
-                      : "border-white/10 bg-[#111114] hover:border-white/30"
-                  }`}
+          {/* Editorial Manifesto with inline pills (signature Overstory motif) */}
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="mt-8 max-w-5xl text-[clamp(28px,4vw,58px)] font-medium leading-[1.12] tracking-[-0.035em] text-[#080B18]"
+          >
+            Somos uma plataforma de educação personalizada para o Ensino Médio.{" "}
+            <span className="inline-flex -space-x-2 align-middle">
+              {[
+                { label: "O", bg: "#2E5BFF" },
+                { label: "D", bg: "#0F172A" },
+                { label: "C", bg: "#1D4ED8" },
+                { label: "R", bg: "#3B82F6" },
+              ].map((badge) => (
+                <span
+                  key={badge.label}
+                  className="inline-flex h-[0.88em] w-[0.88em] items-center justify-center rounded-full border-2 border-[#F4F6FB] text-[0.38em] font-bold text-white"
+                  style={{ backgroundColor: badge.bg }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
-                          {item.index}
-                        </span>
-                        <span className="font-mono-code text-[11px] tracking-[0.16em] text-white/55 uppercase">
-                          {item.category}
-                        </span>
-                      </div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/12 bg-[#0A0A0A] text-white transition-colors group-hover:border-[#2E5BFF]/60 group-hover:text-[#5B82FF]">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    <h3 className="font-display mt-7 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-base font-medium text-white/85">
-                      {item.subtitle}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-white/60">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-8">
-                    <div className="grid grid-cols-2 gap-4 border-y border-white/10 py-4">
-                      {item.metrics.map((metric) => (
-                        <div key={metric.label}>
-                          <div className="font-mono-code text-[10px] tracking-[0.16em] text-white/45 uppercase">
-                            {metric.label}
-                          </div>
-                          <div className="mt-1 text-sm font-semibold text-white">
-                            {metric.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono-code rounded-full border border-white/12 bg-[#0A0A0A] px-3 py-1 text-[11px] text-white/75"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Serviços & Metodologia — Método Slark (lista editorial numerada com hairline dividers) */}
-      <section id="metodo" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5"
-            >
-              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-                02 / MÉTODO SLARK
-              </span>
-              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-                Metodologia ativa onde a IA amplifica o olhar humano.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-white/65">
-                Cada estudante deixa de ser uma média estatística. Organizamos perfis cognitivos, trilhas adaptativas e dados claros para professores e gestores.
-              </p>
-
-              <div className="mt-9 grid grid-cols-3 gap-3">
-                {[
-                  { value: "4", label: "Perfis cognitivos" },
-                  { value: "100%", label: "Rotina integrada" },
-                  { value: "Real", label: "Dados ao vivo" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-white/10 bg-[#111114] p-4"
-                  >
-                    <div className="font-display text-2xl font-semibold text-white">
-                      {stat.value}
-                    </div>
-                    <div className="mt-1 text-[11px] leading-snug text-white/55">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
-              {METHOD_SERVICES.map((service) => (
-                <div
-                  key={service.code}
-                  className="group py-7 transition-colors hover:bg-[#111114]/70 sm:px-5"
-                >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
-                        {service.code}
-                      </span>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white transition-transform duration-200 group-hover:translate-x-1.5">
-                        {service.title}
-                      </h3>
-                    </div>
-                    <span className="font-mono-code text-[10px] tracking-[0.18em] text-white/45 uppercase">
-                      {service.scope}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-white/60 sm:pl-9">
-                    {service.description}
-                  </p>
-                </div>
+                  {badge.label}
+                </span>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
+            </span>{" "}
+            Transformamos salas passivas em times que resolvem problemas reais{" "}
+            <span className="inline-flex h-[0.82em] items-center rounded-full bg-[#2E5BFF] px-3.5 align-middle">
+              <svg
+                width="34"
+                height="16"
+                viewBox="0 0 34 16"
+                fill="none"
+                aria-hidden="true"
+                className="h-[0.42em] w-auto"
+              >
+                <path
+                  d="M2 13L10 7L17 10L31 2"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>{" "}
+            com inteligência artificial, dados ao vivo e autonomia para professores e gestores.
+          </motion.p>
 
-      {/* 6. Processo de Implantação (3 colunas arquiteturais) */}
-      <section className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              03 / PROCESSO
-            </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              Da importação das turmas à escola operando em ritmo Slark.
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PROCESS_STEPS.map((item, idx) => (
+          {/* 4-Column Stats Grid with hairline top rules */}
+          <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+            {STATS.map((stat, idx) => (
               <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 20 }}
+                key={stat.label}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#111114] p-7 sm:p-8"
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="border-t border-[#080B18]/12 pt-5"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-4xl font-light text-white/30">
-                      {item.step}
-                    </span>
-                    <span className="font-mono-code rounded-full border border-[#2E5BFF]/45 bg-[#2E5BFF]/15 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#7D9DFF] uppercase">
-                      {item.timing}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-7 text-2xl font-semibold tracking-[-0.02em] text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/60">
-                    {item.description}
-                  </p>
+                <div className="text-[clamp(36px,4.2vw,60px)] font-semibold leading-none tracking-[-0.04em] text-[#080B18] tabular-nums">
+                  {stat.value}
                 </div>
+                <p className="mt-3 text-sm leading-snug text-[#4A5368]">
+                  {stat.label}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. Ecossistema Runaway — Explicação dedicada do material didático integrado */}
-      <section id="runaway" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl"
-            >
-              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-                04 / ECOSSISTEMA RUNAWAY
-              </span>
-              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-                Conteúdo que abre caminhos dentro e fora da sala.
+      {/* ===================================================================== */}
+      {/* 3. ( 02 ) MÉTODO SLARK — Interactive Services Accordion               */}
+      {/* ===================================================================== */}
+      <section id="metodo" className="bg-[#F4F6FB] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+                <span className="font-semibold text-[#2E5BFF]">( 02 )</span>
+                <span>Método Slark</span>
+              </div>
+              <h2 className="mt-4 text-[clamp(32px,4.2vw,56px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#080B18]">
+                Uma metodologia completa para o aluno, o docente e a gestão.
               </h2>
-            </motion.div>
+            </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
-              O <strong className="font-semibold text-white">Ecossistema Runaway</strong> une material didático físico e digital à inteligência da Slark — transformando leitura passiva em resolução de problemas, mapas mentais e desafios ao vivo.
-            </p>
+            {/* Subtle floating preview card (Overstory hover preview motif) */}
+            <div className="hidden w-[250px] shrink-0 rounded-2xl border border-[#080B18]/10 bg-white p-4 shadow-[0_14px_34px_rgba(8,11,24,0.07)] lg:block">
+              <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.16em] text-[#2E5BFF] uppercase">
+                <span>{METHOD_SERVICES[previewServiceIndex].previewLabel}</span>
+                <span>{METHOD_SERVICES[previewServiceIndex].code}</span>
+              </div>
+              <div className="mt-2 text-base font-semibold tracking-tight text-[#080B18]">
+                {METHOD_SERVICES[previewServiceIndex].previewStat}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {METHOD_SERVICES[previewServiceIndex].chips.slice(0, 3).map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full bg-[#F4F6FB] px-2.5 py-0.5 text-[10px] font-medium text-[#4A5368]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {RUNAWAY_PILLARS.map((pillar, idx) => (
-              <motion.article
-                key={pillar.code}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#111114] p-7 transition-colors hover:border-[#2E5BFF]/50 sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
-                      {pillar.code}
+          {/* 5-Row Accordion List */}
+          <div className="mt-14 border-t border-[#080B18]/12">
+            {METHOD_SERVICES.map((svc, idx) => {
+              const isOpen = openService === idx
+              return (
+                <div
+                  key={svc.code}
+                  onMouseEnter={() => setHoveredService(idx)}
+                  onMouseLeave={() => setHoveredService(null)}
+                  className={`border-b border-[#080B18]/12 transition-colors duration-300 ${
+                    isOpen ? "bg-[#2E5BFF]/[0.05]" : "hover:bg-[#2E5BFF]/[0.035]"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenService(isOpen ? -1 : idx)}
+                    className="grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 px-2 py-6 text-left sm:grid-cols-[70px_1fr_140px_48px] sm:px-4 sm:py-7"
+                  >
+                    <span className="font-mono text-xs font-semibold text-[#2E5BFF]">
+                      {svc.code}
                     </span>
-                    <span className="font-mono-code rounded-full border border-white/12 bg-[#0A0A0A] px-3 py-1 text-[10px] tracking-[0.16em] text-white/70 uppercase">
-                      {pillar.tag}
+                    <span
+                      className={`text-[clamp(22px,3vw,42px)] font-medium leading-tight tracking-[-0.03em] text-[#080B18] transition-transform duration-300 ${
+                        isOpen ? "translate-x-2" : "group-hover:translate-x-2"
+                      }`}
+                    >
+                      {svc.title}
                     </span>
-                  </div>
-                  <h3 className="font-display mt-7 text-2xl font-semibold tracking-[-0.02em] text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
-                    {pillar.description}
-                  </p>
+                    <span className="hidden text-right text-sm font-medium text-[#4A5368] sm:block">
+                      {svc.duration}
+                    </span>
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 ${
+                        isOpen
+                          ? "rotate-45 border-[#080B18] bg-[#080B18] text-white"
+                          : "border-[#080B18]/20 bg-white text-[#080B18]"
+                      }`}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-7 pl-2 pr-4 sm:pl-[86px] sm:pr-16">
+                          <p className="max-w-2xl text-sm leading-relaxed text-[#4A5368] sm:text-base">
+                            {svc.description}
+                          </p>
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {svc.chips.map((chip) => (
+                              <span
+                                key={chip}
+                                className="rounded-full border border-[#080B18]/12 bg-white px-3.5 py-1 text-xs font-medium text-[#080B18]"
+                              >
+                                {chip}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </motion.article>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* 8. Seção dedicada de Planos (#precos) — sem preços exibidos */}
-      <section id="precos" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              05 / PLANOS
+      {/* ===================================================================== */}
+      {/* 4. ( 03 ) ECOSSISTEMA DO PRODUTO — Overstory Card Showcase + Mockups  */}
+      {/* ===================================================================== */}
+      <section id="ecossistema" className="bg-[#F4F6FB] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+                <span className="font-semibold text-[#2E5BFF]">( 03 )</span>
+                <span>Ecossistema do Produto</span>
+              </div>
+              <h2 className="mt-4 text-[clamp(32px,4.2vw,56px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#080B18]">
+                Interfaces que alunos e escolas amam usar.
+              </h2>
+            </div>
+            <span className="font-mono text-xs font-medium text-[#4A5368]">
+              04 frentes integradas
             </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {ECOSYSTEM_WORK.map((card, idx) => (
+              <motion.article
+                key={card.id}
+                id={card.anchor}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                className="group overflow-hidden rounded-[28px] border border-[#080B18]/10 bg-white shadow-[0_12px_36px_rgba(8,11,24,0.04)] transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(8,11,24,0.1)]"
+              >
+                {/* Top artwork zone with embedded UI mockup */}
+                <div
+                  className={`relative flex min-h-[250px] items-center justify-center bg-gradient-to-br ${card.tint} p-6 sm:min-h-[280px] sm:p-8`}
+                >
+                  <div className="transition-transform duration-300 group-hover:-translate-y-2">
+                    <ProductMockup type={card.mockType} />
+                  </div>
+                </div>
+
+                {/* Bottom Overstory card footer */}
+                <div className="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-end sm:p-8">
+                  <div className="max-w-md">
+                    <div className="flex items-center gap-2.5 text-xs font-semibold text-[#4A5368]">
+                      <span className="text-[#080B18]">{card.client}</span>
+                      <span>·</span>
+                      <span>{card.category}</span>
+                    </div>
+                    <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em] text-[#080B18] sm:text-2xl">
+                      {card.headline}
+                    </h3>
+                  </div>
+
+                  <div className="shrink-0 sm:text-right">
+                    <div className="text-2xl font-bold tracking-tight text-[#2E5BFF] sm:text-3xl">
+                      {card.metric}
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#4A5368]">
+                      {card.metricLabel}
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Closing Accent CTA Card (signature Overstory card #5) */}
+          <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[28px] bg-[#2E5BFF] p-8 text-white sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.18em] text-white/75 uppercase">
+                PRÓXIMO PASSO
+              </p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-4xl">
+                Sua escola, a próxima a operar com a Slark.
+              </h3>
+            </div>
+            <a
+              href={WHATSAPP_DEMO}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#080B18] px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            >
+              Agendar demonstração
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 5. ( 04 ) ECOSSISTEMA RUNAWAY — Overstory Sticky 2-Column Process     */}
+      {/* ===================================================================== */}
+      <section
+        id="runaway"
+        className="border-t border-[#080B18]/10 bg-gradient-to-b from-[#F4F6FB] to-[#EAF0FF] py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+              <span className="font-semibold text-[#2E5BFF]">( 04 )</span>
+              <span>Ecossistema Runaway</span>
+            </div>
+            <h2 className="mt-4 text-[clamp(32px,4.2vw,56px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#080B18]">
+              Conteúdo que abre caminhos dentro e fora da sala.
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-12 lg:grid-cols-12">
+            {/* Left Sticky Visual Column */}
+            <div className="lg:col-span-5">
+              <div className="sticky top-28 rounded-[28px] border border-[#080B18]/10 bg-white p-7 shadow-[0_20px_50px_rgba(8,11,24,0.06)] sm:p-9">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF]/10 px-3 py-1 text-xs font-semibold text-[#2E5BFF]">
+                  Material Didático + IA
+                </span>
+                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-[#080B18]">
+                  Do livro físico ao pódio do Slark Live.
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#4A5368]">
+                  O Runaway integra apostilas físicas, mapas mentais, trilhas digitais e quizzes ao vivo em um único fluxo contínuo de aprendizagem.
+                </p>
+
+                {/* Visual flow diagram */}
+                <div className="mt-7 space-y-3">
+                  {[
+                    { n: "01", t: "Apostilas Integradas", sub: "Problemas reais do Ensino Médio" },
+                    { n: "02", t: "Mapas Mentais & Trilhas", sub: "Revisão visual + barra de trabalhos" },
+                    { n: "03", t: "Quizzes no Slark Live", sub: "Dinâmicas em equipe por PIN" },
+                  ].map((node) => (
+                    <div
+                      key={node.n}
+                      className="flex items-center gap-3.5 rounded-2xl border border-[#080B18]/8 bg-[#F4F6FB] p-3.5"
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2E5BFF] font-mono text-xs font-semibold text-white">
+                        {node.n}
+                      </span>
+                      <div>
+                        <div className="text-sm font-semibold text-[#080B18]">{node.t}</div>
+                        <div className="text-xs text-[#4A5368]">{node.sub}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Steps Column */}
+            <div className="space-y-10 lg:col-span-7">
+              {RUNAWAY_STEPS.map((step, idx) => (
+                <motion.div
+                  key={step.code}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                  className="border-t border-[#080B18]/15 pt-8"
+                >
+                  <div className="flex items-center justify-between text-sm">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs font-semibold text-[#4A5368]">
+                        {step.code}
+                      </span>
+                      <span className="text-lg font-medium italic text-[#2E5BFF]">
+                        {step.stage}
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold tracking-wider text-[#4A5368] uppercase">
+                      {step.timing}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#080B18]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4A5368]">
+                    {step.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 6. ( ✦ ) DARK CANOPY BAND — Overstory Quote Carousel (#070B1E)        */}
+      {/* ===================================================================== */}
+      <section className="relative overflow-hidden bg-[#070B1E] py-24 text-white sm:py-32">
+        {/* Subtle blurred chessboard texture + blue ambient glow */}
+        <img
+          src="/landing/chess-ground.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-15 blur-xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#2E5BFF]/25 blur-[110px]"
+        />
+
+        <div className="relative mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="flex items-center gap-3 text-[13px] font-medium text-white/70">
+            <span className="font-semibold text-[#5B82FF]">( ✦ )</span>
+            <span>Na prática escolar</span>
+          </div>
+
+          <div className="mt-10 min-h-[210px] sm:min-h-[230px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeVoice}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.35 }}
+              >
+                <blockquote className="max-w-4xl text-[clamp(26px,3.6vw,52px)] font-medium leading-[1.15] tracking-[-0.03em] text-white">
+                  “{VOICES[activeVoice].quote}”
+                </blockquote>
+
+                <div className="mt-10 flex flex-wrap items-center gap-5">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#2E5BFF] to-[#5B82FF] text-sm font-bold text-white">
+                    {VOICES[activeVoice].initials}
+                  </div>
+                  <div>
+                    <div className="text-base font-semibold text-white">
+                      {VOICES[activeVoice].author}
+                    </div>
+                    <div className="text-xs text-white/65">
+                      {VOICES[activeVoice].role}
+                    </div>
+                  </div>
+                  <span className="hidden h-7 w-px bg-white/20 sm:block" />
+                  <span className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1 text-xs font-semibold text-white/90">
+                    {VOICES[activeVoice].tag}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Carousel Controls */}
+          <div className="mt-12 flex items-center gap-4">
+            <button
+              type="button"
+              aria-label="Anterior"
+              onClick={() =>
+                setActiveVoice((prev) => (prev - 1 + VOICES.length) % VOICES.length)
+              }
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-[#070B1E]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-2.5">
+              {VOICES.map((v, idx) => (
+                <button
+                  key={v.author}
+                  type="button"
+                  aria-label={`Depoimento ${idx + 1}`}
+                  onClick={() => setActiveVoice(idx)}
+                  className="relative h-[3px] w-12 overflow-hidden rounded-full bg-white/20"
+                >
+                  {activeVoice === idx && (
+                    <span
+                      key={`bar-${activeVoice}`}
+                      className="slark-voice-bar absolute inset-0 rounded-full bg-[#2E5BFF]"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              aria-label="Próximo"
+              onClick={() => setActiveVoice((prev) => (prev + 1) % VOICES.length)}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-[#070B1E]"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 7. ( 05 ) PLANOS — Overstory Cards (ZERO PREÇOS)                      */}
+      {/* ===================================================================== */}
+      <section id="precos" className="bg-[#F4F6FB] py-24 sm:py-32">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="inline-flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+              <span className="font-semibold text-[#2E5BFF]">( 05 )</span>
+              <span>Planos</span>
+            </div>
+            <h2 className="mt-4 text-[clamp(32px,4.2vw,56px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#080B18]">
               Planos claros para o momento da sua instituição.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/65">
-              Escolha entre <strong className="font-semibold text-white">Slark Base</strong> e{" "}
-              <strong className="font-semibold text-white">Slark Pro</strong> — proposta sob medida para a realidade da sua escola.
+            <p className="mt-4 text-base leading-relaxed text-[#4A5368]">
+              Escolha entre <strong className="font-semibold text-[#080B18]">Slark Base</strong> e{" "}
+              <strong className="font-semibold text-[#080B18]">Slark Pro</strong> — proposta sob medida para a realidade da sua escola.
             </p>
           </div>
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-2">
-            {PRICING_PLANS.map((plan, idx) => (
+            {PLANS.map((plan, idx) => (
               <motion.div
                 key={plan.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className={`flex flex-col justify-between rounded-3xl border p-8 sm:p-10 ${
+                className={`flex flex-col justify-between rounded-[26px] border p-8 sm:p-10 ${
                   plan.featured
-                    ? "border-[#2E5BFF]/65 bg-[#0D1224]"
-                    : "border-white/12 bg-[#111114]"
+                    ? "border-[#2E5BFF] bg-[#070B1E] text-white shadow-[0_24px_60px_rgba(7,11,30,0.22)]"
+                    : "border-[#080B18]/12 bg-white text-[#080B18]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-display text-3xl font-semibold tracking-tight text-white">
+                    <h3 className="text-3xl font-semibold tracking-[-0.03em]">
                       {plan.name}
                     </h3>
                     <span
-                      className={`font-mono-code rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase ${
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                         plan.featured
                           ? "bg-[#2E5BFF] text-white"
-                          : "border border-white/15 bg-[#0A0A0A] text-white/75"
+                          : "bg-[#F4F6FB] text-[#4A5368]"
                       }`}
                     >
                       {plan.badge}
                     </span>
                   </div>
 
-                  <p className="mt-5 border-b border-white/10 pb-6 text-sm leading-relaxed text-white/65">
+                  <p
+                    className={`mt-5 border-b pb-6 text-sm leading-relaxed ${
+                      plan.featured
+                        ? "border-white/12 text-white/75"
+                        : "border-[#080B18]/10 text-[#4A5368]"
+                    }`}
+                  >
                     {plan.tagline}
                   </p>
 
@@ -940,13 +1258,15 @@ export default function SlarkLanding() {
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-3 text-sm text-white/85"
+                        className={`flex items-start gap-3 text-sm ${
+                          plan.featured ? "text-white/90" : "text-[#080B18]/85"
+                        }`}
                       >
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                             plan.featured
-                              ? "bg-[#2E5BFF]/20 text-[#5B82FF]"
-                              : "bg-white/10 text-white"
+                              ? "bg-[#2E5BFF]/25 text-[#5B82FF]"
+                              : "bg-[#2E5BFF]/10 text-[#2E5BFF]"
                           }`}
                         >
                           <Check className="h-3.5 w-3.5" />
@@ -964,7 +1284,7 @@ export default function SlarkLanding() {
                   className={`mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all ${
                     plan.featured
                       ? "bg-[#2E5BFF] text-white hover:bg-[#4770FF]"
-                      : "border border-white/20 bg-[#0A0A0A] text-white hover:border-white/50"
+                      : "border border-[#080B18]/20 bg-white text-[#080B18] hover:border-[#080B18] hover:bg-[#080B18] hover:text-white"
                   }`}
                 >
                   {plan.ctaLabel}
@@ -976,129 +1296,287 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 9. FAQ Interativo */}
-      <section className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="text-center">
-            <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              06 / PERGUNTAS FREQUENTES
-            </span>
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              Tudo o que gestores perguntam antes de começar.
-            </h2>
-          </div>
+      {/* ===================================================================== */}
+      {/* 8. ( 06 ) FAQ — Overstory 2-Column Asymmetric Split                   */}
+      {/* ===================================================================== */}
+      <section id="faq" className="border-t border-[#080B18]/10 bg-[#F4F6FB] py-24 sm:py-32">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Left Column + Contact Card */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3 text-[13px] font-medium text-[#4A5368]">
+                <span className="font-semibold text-[#2E5BFF]">( 06 )</span>
+                <span>Dúvidas</span>
+              </div>
+              <h2 className="mt-4 text-[clamp(32px,4vw,52px)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#080B18]">
+                O que gestores perguntam primeiro.
+              </h2>
 
-          <div className="mt-12 divide-y divide-white/12 border-y border-white/12">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx
-              return (
-                <div key={item.q} className="py-6">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left"
-                  >
-                    <span className="text-base font-semibold text-white sm:text-lg">
-                      {item.q}
-                    </span>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isOpen
-                          ? "rotate-45 border-[#2E5BFF] bg-[#2E5BFF] text-white"
-                          : "border-white/20 text-white"
-                      }`}
+              <div className="mt-8 rounded-[22px] border border-[#080B18]/10 bg-white p-6 shadow-[0_12px_32px_rgba(8,11,24,0.04)]">
+                <p className="text-sm font-medium leading-relaxed text-[#4A5368]">
+                  Ficou alguma dúvida sobre implantação ou turmas? Converse direto com nosso time.
+                </p>
+                <a
+                  href={WHATSAPP_DEMO}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#080B18]/20 px-5 py-2.5 text-sm font-semibold text-[#080B18] transition-colors hover:border-[#080B18] hover:bg-[#080B18] hover:text-white"
+                >
+                  Chamar no WhatsApp
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Accordion */}
+            <div className="border-t border-[#080B18]/12 lg:col-span-7">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaq === idx
+                return (
+                  <div key={item.q} className="border-b border-[#080B18]/12 py-5">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 text-left"
                     >
-                      <Plus className="h-4 w-4" />
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: "easeOut" }}
-                        className="overflow-hidden"
+                      <span className="text-base font-semibold text-[#080B18] sm:text-lg">
+                        {item.q}
+                      </span>
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isOpen
+                            ? "rotate-45 border-[#080B18] bg-[#080B18] text-white"
+                            : "border-[#080B18]/20 bg-white text-[#080B18]"
+                        }`}
                       >
-                        <p className="pt-3 pr-10 text-sm leading-relaxed text-white/65 sm:text-base">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.24, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-3 pr-10 text-sm leading-relaxed text-[#4A5368] sm:text-base">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 9. Booking CTA Band & Footer editorial (#0A0A0A) */}
-      <footer id="contato" className="border-t border-white/12 bg-[#0A0A0A]">
-        <div className="mx-auto max-w-5xl px-5 pt-24 pb-20 text-center sm:px-8 sm:pt-32 sm:pb-24">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111114] px-4 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#2E5BFF]" />
-            <span className="font-mono-code text-[11px] tracking-[0.16em] text-white/80 uppercase">
-              AGENDA ABERTA PARA ESCOLAS
-            </span>
-          </div>
+      {/* ===================================================================== */}
+      {/* 9. BOOKING FINALE CTA — Overstory Framed Chessboard Window            */}
+      {/* ===================================================================== */}
+      <section className="bg-[#F4F6FB] px-4 pb-10 sm:px-8 sm:pb-14">
+        <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[32px] bg-[#070B1E] px-6 py-24 text-center text-white sm:px-12 sm:py-32">
+          <img
+            src="/landing/chess-ground.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070B1E]/60 via-[#070B1E]/45 to-[#070B1E]/80"
+          />
 
-          <h2 className="font-display mt-7 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
-            Leve a Slark para a sua escola!
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-            <a
-              href={WHATSAPP_DEMO}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-8 py-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
-            >
-              Agendar Demonstração
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#111114] px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-white/50"
-            >
-              Entrar na plataforma
-              <ArrowRight className="h-4 w-4" />
-            </a>
+          <div className="relative mx-auto max-w-3xl">
+            <h2 className="text-[clamp(36px,5.5vw,84px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)]">
+              Leve a Slark para a sua escola!
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+              Agende uma demonstração estratégica com nosso time e descubra como a personalização por IA transforma engajamento, desempenho e gestão escolar.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href={WHATSAPP_DEMO}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(46,91,255,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#4770FF]"
+              >
+                Agendar Demonstração
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/login"
+                className="hero-glass-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+              >
+                Entrar na plataforma
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Footer limpo sem retângulo */}
-        <div className="mx-auto max-w-7xl border-t border-white/10 px-5 py-8 sm:px-8">
-          <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
-            <div className="flex items-center gap-3">
-              <img src="/landing/logo.svg" alt="Slark" width={92} height={20} className="h-5 w-auto" />
-              <span className="text-xs text-white/55">
-                © {new Date().getFullYear()} Slark Educação. Cada mente é um universo.
+      {/* ===================================================================== */}
+      {/* 10. FOOTER — Overstory Deep Navy + Giant Display Wordmark             */}
+      {/* ===================================================================== */}
+      <footer id="contato" className="overflow-hidden bg-[#070B1E] pt-20 text-white">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Left brand column */}
+            <div className="lg:col-span-5">
+              <img
+                src="/landing/logo.svg"
+                alt="Slark"
+                width={108}
+                height={24}
+                className="h-6 w-auto"
+              />
+              <p className="mt-5 max-w-sm text-lg font-medium leading-snug text-white/85">
+                O método de educação que faz o aluno querer estudar.
+              </p>
+              <a
+                href={WHATSAPP_DEMO}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#2E5BFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4770FF]"
+              >
+                Falar com a Slark
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            {/* Right 3 link columns */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+              <div>
+                <h4 className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                  Plataforma
+                </h4>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li>
+                    <a href="#metodo" className="transition-colors hover:text-white">
+                      Método Slark
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#ecossistema" className="transition-colors hover:text-white">
+                      App & Aula Slark
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#slark-live" className="transition-colors hover:text-white">
+                      Slark Live
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#dashboard" className="transition-colors hover:text-white">
+                      Dashboard
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                  Ecossistema
+                </h4>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li>
+                    <a href="#runaway" className="transition-colors hover:text-white">
+                      Ecossistema Runaway
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#precos" className="transition-colors hover:text-white">
+                      Planos
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/documentacao" className="transition-colors hover:text-white">
+                      Documentação
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/login" className="transition-colors hover:text-white">
+                      Entrar no app
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
+                  Canais
+                </h4>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li>
+                    <a
+                      href={SITE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-white"
+                    >
+                      slark.site ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-white"
+                    >
+                      @larkedu ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={WHATSAPP_DEMO}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                    >
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      WhatsApp ↗
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Signature Giant Display Wordmark (Overstory motif) */}
+          <div
+            aria-hidden="true"
+            className="mt-16 select-none text-center font-bold leading-[0.82] tracking-[-0.07em]"
+            style={{ fontSize: "clamp(78px, 22vw, 320px)" }}
+          >
+            {"SLARK".split("").map((char, idx) => (
+              <span
+                key={`${char}-${idx}`}
+                className="inline-block bg-gradient-to-b from-[#5B82FF] via-[#2E5BFF]/70 to-[#070B1E] bg-clip-text text-transparent transition-transform duration-300 hover:-translate-y-3"
+              >
+                {char}
               </span>
-            </div>
+            ))}
+          </div>
 
-            <div className="font-mono-code flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
-              <a href={SITE_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
-                slark.site ↗
-              </a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
-                @larkedu ↗
-              </a>
-              <a href={WHATSAPP_DEMO} target="_blank" rel="noreferrer" className="transition-colors hover:text-[#5B82FF]">
-                WhatsApp ↗
-              </a>
-              <a href="/documentacao" className="transition-colors hover:text-[#5B82FF]">
-                Documentação
-              </a>
-              <a href="/login" className="transition-colors hover:text-[#5B82FF]">
-                Entrar no app ↗
-              </a>
-            </div>
+          {/* Bottom Legal Bar */}
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/12 py-7 text-xs text-white/55 sm:flex-row">
+            <span>© {new Date().getFullYear()} Slark Educação.</span>
+            <span>Cada mente é um universo.</span>
+            <a
+              href="#topo"
+              className="inline-flex items-center gap-1.5 font-medium text-white/80 transition-colors hover:text-white"
+            >
+              Voltar ao topo
+              <ArrowUp className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </footer>
