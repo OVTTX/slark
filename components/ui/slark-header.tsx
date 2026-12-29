@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { href: "/#metodo", label: "Método" },
   { href: "/#runaway", label: "Runaway" },
   { href: "/#slark-live", label: "Slark Live" },
-  { href: "/#dashboard", label: "Dashboard" },
+  { href: "/#precos", label: "Preços" },
 ]
 
 const MOBILE_LINKS = [
@@ -17,6 +17,7 @@ const MOBILE_LINKS = [
   { href: "/#runaway", label: "Runaway" },
   { href: "/#slark-live", label: "Slark Live" },
   { href: "/#dashboard", label: "Dashboard" },
+  { href: "/#precos", label: "Preços" },
   { href: "/documentacao", label: "Documentação" },
   { href: "/login", label: "Entre no app" },
 ]

@@ -161,13 +161,38 @@ const PROCESS_STEPS = [
   },
 ]
 
-const RUNAWAY_PLANS = [
+const RUNAWAY_PILLARS = [
+  {
+    code: "01",
+    tag: "FÍSICO + DIGITAL",
+    title: "Apostilas Integradas com IA",
+    description:
+      "Material didático físico e digital conectado diretamente às trilhas do App Slark, trazendo problemas reais, aprofundamento guiado e apoio ao estudo de acordo com o perfil de cada estudante.",
+  },
+  {
+    code: "02",
+    tag: "REVISÃO & ENTREGAS",
+    title: "Mapas Mentais & Trilhas",
+    description:
+      "Cada capítulo se fecha com mapas mentais visuais e trilhas interativas com barra fixa de trabalhos — organizando os conceitos e facilitando o acompanhamento das entregas em tempo real.",
+  },
+  {
+    code: "03",
+    tag: "APRENDIZADO ATIVO",
+    title: "Quizzes & Torneios no Slark Live",
+    description:
+      "Os conteúdos do Runaway viram desafios em equipe ao vivo na sala de aula com entrada rápida por PIN, telão protegido e pódio automático conectado à pontuação da turma.",
+  },
+]
+
+const PRICING_PLANS = [
   {
     name: "Slark Base",
     badge: "ESSENCIAL B2B",
+    price: "R$ 17",
+    priceUnit: "/ aluno / mês",
     tagline:
-      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola.",
-    priceNote: "Sob medida por aluno ativo",
+      "Estrutura completa do Método Slark para iniciar a transformação pedagógica da sua escola com previsibilidade total.",
     featured: false,
     ctaLabel: "Solicitar proposta Base",
     features: [
@@ -181,17 +206,18 @@ const RUNAWAY_PLANS = [
   {
     name: "Slark Pro",
     badge: "RECOMENDADO",
+    price: "Sob consulta",
+    priceUnit: "plano completo",
     tagline:
-      "Potência máxima com Slark Live ao vivo, inteligência estratégica avançada e acompanhamento dedicado.",
-    priceNote: "Plano completo para redes e colégios",
+      "Potência máxima com Slark Live ao vivo, Ecossistema Runaway integrado, inteligência estratégica avançada e acompanhamento dedicado.",
     featured: true,
     ctaLabel: "Agendar Demonstração Pro",
     features: [
       "Tudo do plano Slark Base incluso",
       "Slark Live ilimitado: quizzes, torneios e dinâmicas ao vivo com IA",
+      "Ecossistema Runaway completo (apostilas integradas + mapas mentais)",
       "Radar de Atenção preditivo e Ficha 360° exportável em PDF",
-      "Acompanhamento Docente consolidado e relatórios executivos B2B",
-      "Material integrado do Ecossistema Runaway e consultoria pedagógica",
+      "Acompanhamento Docente consolidado e consultoria pedagógica contínua",
     ],
   },
 ]
@@ -206,16 +232,16 @@ const FAQ_ITEMS = [
     a: "Não. No Método Slark, a Inteligência Artificial elimina trabalho braçal e revela padrões de aprendizagem em tempo real para que o professor tenha mais contexto e tempo para mediar cada estudante.",
   },
   {
-    q: "Qual a diferença entre Slark Base e Slark Pro no Ecossistema Runaway?",
-    a: "O Slark Base entrega toda a fundação do Método Slark (App Slark, Aula Slark, Dashboard Administrativo e planilhas). O Slark Pro acrescenta Slark Live ilimitado, Radar de Atenção preditivo, Ficha 360° em PDF e consultoria pedagógica contínua.",
+    q: "O que é o Ecossistema Runaway?",
+    a: "É o ecossistema de material didático físico e digital da Slark integrado à IA, com apostilas focadas em resolução de problemas, mapas mentais ao fim dos capítulos, trilhas de trabalhos e quizzes prontos para o Slark Live.",
+  },
+  {
+    q: "Qual a diferença entre os planos Slark Base e Slark Pro?",
+    a: "O Slark Base custa R$ 17 por aluno/mês e entrega toda a fundação do Método Slark (App Slark, Aula Slark, Dashboard Administrativo e planilhas). O Slark Pro acrescenta Slark Live ilimitado, Ecossistema Runaway completo, Radar de Atenção preditivo e Ficha 360° em PDF.",
   },
   {
     q: "Conseguimos importar alunos e presenças de planilhas que já usamos?",
     a: "Sim. Tanto o cadastro em lote de alunos quanto o histórico de presenças aceitam colagem direta do Excel/Google Sheets ou upload de arquivos .XLSX e .CSV, além de exportação pronta para relatórios.",
-  },
-  {
-    q: "Como funciona o acesso para gestores, professores e alunos?",
-    a: "Cada perfil entra pela mesma plataforma com seu painel dedicado: Dashboard Administrativo para a diretoria, Aula Slark para educadores e App Slark para os estudantes, tanto no computador quanto no celular.",
   },
 ]
 
@@ -808,12 +834,68 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 7. Planos — Ecossistema Runaway (Slark Base vs Slark Pro) */}
+      {/* 7. Ecossistema Runaway — Explicação dedicada do material didático integrado */}
       <section id="runaway" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+              className="max-w-2xl"
+            >
+              <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
+                04 / ECOSSISTEMA RUNAWAY
+              </span>
+              <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+                Conteúdo que abre caminhos dentro e fora da sala.
+              </h2>
+            </motion.div>
+
+            <p className="max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
+              O <strong className="font-semibold text-white">Ecossistema Runaway</strong> une material didático físico e digital à inteligência da Slark — transformando leitura passiva em resolução de problemas, mapas mentais e desafios ao vivo.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {RUNAWAY_PILLARS.map((pillar, idx) => (
+              <motion.article
+                key={pillar.code}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#111114] p-7 transition-colors hover:border-[#2E5BFF]/50 sm:p-8"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono-code text-xs font-semibold text-[#5B82FF]">
+                      {pillar.code}
+                    </span>
+                    <span className="font-mono-code rounded-full border border-white/12 bg-[#0A0A0A] px-3 py-1 text-[10px] tracking-[0.16em] text-white/70 uppercase">
+                      {pillar.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-7 text-2xl font-semibold tracking-[-0.02em] text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                    {pillar.description}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Aba dedicada de Preços & Planos (#precos) */}
+      <section id="precos" className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              04 / ECOSSISTEMA RUNAWAY
+              05 / PREÇOS & PLANOS
             </span>
             <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Planos claros para o momento da sua instituição.
@@ -825,7 +907,7 @@ export default function SlarkLanding() {
           </div>
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-2">
-            {RUNAWAY_PLANS.map((plan, idx) => (
+            {PRICING_PLANS.map((plan, idx) => (
               <motion.div
                 key={plan.name}
                 initial={{ opacity: 0, y: 20 }}
@@ -854,13 +936,18 @@ export default function SlarkLanding() {
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-white/65">
+                  <div className="mt-6 flex items-baseline gap-2 border-y border-white/10 py-5">
+                    <span className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                      {plan.price}
+                    </span>
+                    <span className="font-mono-code text-xs tracking-wider text-white/60 uppercase">
+                      {plan.priceUnit}
+                    </span>
+                  </div>
+
+                  <p className="mt-5 text-sm leading-relaxed text-white/65">
                     {plan.tagline}
                   </p>
-
-                  <div className="font-mono-code mt-6 border-y border-white/10 py-4 text-xs tracking-wider text-white/80 uppercase">
-                    {plan.priceNote}
-                  </div>
 
                   <ul className="mt-6 space-y-3.5">
                     {plan.features.map((feature) => (
@@ -902,12 +989,12 @@ export default function SlarkLanding() {
         </div>
       </section>
 
-      {/* 8. FAQ Interativo */}
+      {/* 9. FAQ Interativo */}
       <section className="border-t border-white/10 bg-[#0A0A0A] py-24 sm:py-32">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="text-center">
             <span className="font-mono-code text-xs tracking-[0.2em] text-[#5B82FF] uppercase">
-              05 / PERGUNTAS FREQUENTES
+              06 / PERGUNTAS FREQUENTES
             </span>
             <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Tudo o que gestores perguntam antes de começar.
