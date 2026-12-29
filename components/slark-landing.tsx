@@ -736,7 +736,7 @@ export default function SlarkLanding() {
             transition={{ duration: 0.6 }}
             className="mt-8 max-w-5xl text-[clamp(28px,4vw,58px)] font-medium leading-[1.12] tracking-[-0.035em] text-[#080B18]"
           >
-            Somos uma plataforma de educação personalizada para o Ensino Médio.{" "}
+            Somos um método de educação personalizada para o Ensino Médio.{" "}
             <span className="inline-flex -space-x-2 align-middle">
               {[
                 { label: "O", bg: "#2E5BFF" },
