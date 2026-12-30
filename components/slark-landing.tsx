@@ -160,27 +160,35 @@ const RUNAWAY_STEPS = [
 const VOICES = [
   {
     quote:
-      "Quando o aluno enxerga o próprio papel dentro do time e resolve problemas reais, estudar deixa de ser obrigação e vira desafio.",
-    author: "Método Slark",
-    role: "Aprendizagem Ativa no Ensino Médio",
-    initials: "MS",
+      "Antes a gente só descobria que um aluno estava ficando para trás no conselho de classe. Com o Radar de Atenção e a Ficha 360°, conseguimos agir na mesma semana e conversar com a família com dados claros.",
+    author: "Mariana Alencar",
+    role: "Diretora Pedagógica · Ensino Médio",
+    initials: "MA",
+    tag: "Dashboard Administrativo",
+  },
+  {
+    quote:
+      "A turma mudou de postura na primeira semana de Slark Live. Quando eles trabalham em quartetos com papéis complementares, até quem nunca levantava a mão começa a puxar a resolução dos problemas.",
+    author: "Prof. Ricardo Nogueira",
+    role: "Professor de Geografia · 2º e 3º Ano",
+    initials: "RN",
+    tag: "Aula Slark & Slark Live",
+  },
+  {
+    quote:
+      "Não parece só mais um site de tarefa. Ver meu perfil, competir com meu time no Slark Live e acompanhar minhas trilhas faz a aula passar muito mais rápido — dá vontade real de entender a matéria.",
+    author: "Lucas Ferreira",
+    role: "Estudante · 2º Ano do Ensino Médio",
+    initials: "LF",
     tag: "App Slark",
   },
   {
     quote:
-      "Em vez de descobrir a dificuldade só no conselho de classe, o Termômetro de Engajamento e o Radar de Atenção mostram quem precisa de apoio hoje.",
-    author: "Gestão Pedagógica",
-    role: "Radar de Atenção & Ficha 360°",
-    initials: "GP",
-    tag: "Dashboard",
-  },
-  {
-    quote:
-      "Importar turmas inteiras pela Planilha Nativa e exportar chamadas em Excel tirou horas de trabalho manual da nossa equipe docente.",
-    author: "Operação Escolar",
-    role: "Planilha Nativa & Chamada .XLSX",
-    initials: "OE",
-    tag: "Aula Slark",
+      "Subir todas as salas pela Planilha Nativa, puxar a chamada em Excel e disparar comunicados com confirmação de leitura tirou horas de retrabalho da nossa equipe toda semana.",
+    author: "Camila Tavares",
+    role: "Coordenadora Escolar · Gestão Operacional",
+    initials: "CT",
+    tag: "Planilha Nativa & Mural",
   },
 ]
 
@@ -1124,7 +1132,7 @@ export default function SlarkLanding() {
         <div className="relative mx-auto max-w-[1240px] px-5 sm:px-10">
           <div className="flex items-center gap-3 text-[13px] font-medium text-white/70">
             <span className="font-semibold text-[#5B82FF]">( ✦ )</span>
-            <span>Na prática escolar</span>
+            <span>Depoimentos</span>
           </div>
 
           <div className="mt-10 min-h-[210px] sm:min-h-[230px]">
