@@ -385,6 +385,8 @@ export default function SlarkLanding() {
   const displayHeroProgressRef = useRef(0)
 
   const [videoReady, setVideoReady] = useState(false)
+  const [stage1Active, setStage1Active] = useState(true)
+  const [stage3Active, setStage3Active] = useState(false)
   const [openService, setOpenService] = useState<number>(0)
   const [hoveredService, setHoveredService] = useState<number | null>(null)
   const [activeVoice, setActiveVoice] = useState<number>(0)
@@ -520,6 +522,8 @@ export default function SlarkLanding() {
         const pHero = Math.min(1, Math.max(0, -rect.top / scrollableHero))
         targetHeroProgressRef.current = pHero
         heroRaw.set(pHero)
+        setStage1Active(pHero < 0.26)
+        setStage3Active(pHero > 0.72)
       }
     }
 
@@ -540,18 +544,22 @@ export default function SlarkLanding() {
   // Synchronized hero stages
   const stage1Opacity = useTransform(heroProgress, [0, 0.18, 0.27], [1, 1, 0])
   const stage1Y = useTransform(heroProgress, [0, 0.27], [0, -40])
-  const stage1PointerEvents = useTransform(heroProgress, (v) => (v < 0.26 ? "auto" : "none"))
 
   const stage2Opacity = useTransform(heroProgress, [0.32, 0.42, 0.58, 0.68], [0, 1, 1, 0])
   const stage2Y = useTransform(heroProgress, [0.32, 0.48, 0.68], [32, 0, -28])
 
   const stage3Opacity = useTransform(heroProgress, [0.74, 0.85, 1], [0, 1, 1])
   const stage3Y = useTransform(heroProgress, [0.74, 0.86, 1], [32, 0, 0])
-  const stage3PointerEvents = useTransform(heroProgress, (v) => (v > 0.72 ? "auto" : "none"))
 
   const bottomVeilOpacity = useTransform(heroProgress, [0.82, 1], [0, 1])
 
-  const previewServiceIndex = hoveredService ?? openService
+  const safeServiceIndex =
+    hoveredService !== null && hoveredService >= 0
+      ? hoveredService
+      : openService >= 0
+      ? openService
+      : 0
+  const previewService = METHOD_SERVICES[safeServiceIndex] ?? METHOD_SERVICES[0]
 
   return (
     <div
@@ -640,10 +648,11 @@ export default function SlarkLanding() {
             style={{
               opacity: stage1Opacity,
               y: stage1Y,
-              pointerEvents: stage1PointerEvents,
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
+            className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center ${
+              stage1Active ? "pointer-events-auto" : "pointer-events-none"
+            }`}
           >
             <h1 className="max-w-5xl text-3xl font-medium italic leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[58px]">
               O método de educação que faz o aluno querer estudar
@@ -686,10 +695,11 @@ export default function SlarkLanding() {
             style={{
               opacity: stage3Opacity,
               y: stage3Y,
-              pointerEvents: stage3PointerEvents,
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 text-center sm:px-8 sm:pb-24"
+            className={`absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 text-center sm:px-8 sm:pb-24 ${
+              stage3Active ? "pointer-events-auto" : "pointer-events-none"
+            }`}
           >
             <div className="max-w-3xl">
               <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)] sm:text-5xl">
@@ -817,14 +827,14 @@ export default function SlarkLanding() {
             {/* Subtle floating preview card (Overstory hover preview motif) */}
             <div className="hidden w-[250px] shrink-0 rounded-2xl border border-[#080B18]/10 bg-white p-4 shadow-[0_14px_34px_rgba(8,11,24,0.07)] lg:block">
               <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.16em] text-[#2E5BFF] uppercase">
-                <span>{METHOD_SERVICES[previewServiceIndex].previewLabel}</span>
-                <span>{METHOD_SERVICES[previewServiceIndex].code}</span>
+                <span>{previewService.previewLabel}</span>
+                <span>{previewService.code}</span>
               </div>
               <div className="mt-2 text-base font-semibold tracking-tight text-[#080B18]">
-                {METHOD_SERVICES[previewServiceIndex].previewStat}
+                {previewService.previewStat}
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {METHOD_SERVICES[previewServiceIndex].chips.slice(0, 3).map((chip) => (
+                {previewService.chips.slice(0, 3).map((chip) => (
                   <span
                     key={chip}
                     className="rounded-full bg-[#F4F6FB] px-2.5 py-0.5 text-[10px] font-medium text-[#4A5368]"
@@ -1170,6 +1180,7 @@ export default function SlarkLanding() {
                   key={v.author}
                   type="button"
                   aria-label={`Depoimento ${idx + 1}`}
+                  aria-pressed={activeVoice === idx}
                   onClick={() => setActiveVoice(idx)}
                   className="relative h-[3px] w-12 overflow-hidden rounded-full bg-white/20"
                 >
